@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fcc1991.github.io/Proltc/sitemap.xml
