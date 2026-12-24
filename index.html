@@ -3874,7 +3874,7 @@
         const p = dcPay(it.f);
         return '<details class="hc-item ps-item" data-k="' + esc((it.c + ' ' + it.n + ' ' + it.k + ' ' + it.s + ' ' + it.w).toLowerCase()) + '">' +
           '<summary><span class="ps-sum"><span class="ps-name"><span class="hc-code">' + esc(it.c) + '</span> ' + it.e + ' ' + esc(it.n) + '</span><span class="ps-scene">適合：' + esc(it.s) + '</span></span></summary>' +
-          '<div class="hc-body"><p class="hc-plain">' + esc(it.w) + '</p>' +
+          '<div class="hc-body">' + itemImgs(it) + '<p class="hc-plain">' + esc(it.w) + '</p>' +
           '<h6>會做哪些事</h6><ul>' + it.d.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' +
           '<h6>使用小提醒</h6><ul>' + it.t.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' +
           '<div class="hc-price"><b>💰 費用參考</b><span>給付價格：' + it.f.toLocaleString() + ' 元（' + esc(it.u) + '）</span><span>您的自付額約：低收入戶 0 元｜中低收入戶 ' + p.c2 + ' 元｜一般戶 ' + p.c3 + ' 元</span>' + priceGo('care', it.c) + '</div></div></details>';
