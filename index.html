@@ -6044,8 +6044,8 @@
         out.push({ title, sub, body: detailText ? body + ' ' + detailText : body, kw: '', go: () => openInfoModal(title, body, icon) });
       });
 
-      // (A2) 34 則常見問題
-      document.querySelectorAll('.faq-item').forEach(el => {
+      // (A2) 34 則常見問題（只取 FAQ 頁內的題目；照顧技巧 13 篇也是 faq-item class，另見 A3）
+      document.querySelectorAll('#faqView .faq-item').forEach(el => {
         const n = el.id.replace('faq-', '');
         const q = el.querySelector('.fq-q');
         out.push({ title: q ? q.textContent.trim() : ('FAQ ' + n), sub: '常見問題 FAQ',
@@ -6056,6 +6056,39 @@
       out.push({ title: '常見問題 FAQ（家屬最常問的 34 題）', sub: '常見問題 FAQ',
         body: '申請與評估、費用與額度、服務使用、長照3.0新制、照顧者與生活、防詐提醒。',
         kw: 'FAQ 問答 常見問題 家屬', go: () => navigateTo('faq') });
+
+      // (A3) 照顧技巧 13 篇
+      const CARE_KW = {
+        bathing: '洗澡 水溫 擦澡 洗頭 洗臉 刷牙 刮鬍子 剪指甲 沐浴 身體清潔',
+        toileting: '尿布 換尿布 會陰 沖洗 導尿管 尿袋 大小便 失禁 排泄 如廁',
+        dressing: '穿衣服 穿脫衣 偏癱 中風 患側 更衣 穿衣',
+        eating: '吃飯 餵食 餵飯 坐姿 服藥 用藥 進食',
+        turning: '翻身 拍背 壓瘡 褥瘡 壓傷 預防肺炎 關節 被動運動 臥床',
+        'transfer-aids': '移位 輪椅 上下床 助行器 柺杖 手杖 坐下 離座 散步 轉位',
+        measuring: '血壓 量血壓 生命徵象 體溫 脈搏 呼吸 測量',
+        housework: '打掃 清潔 洗衣 就醫 陪診 垃圾 寢具 家務',
+        emergency: '跌倒 哽塞 哈姆立克 CPR 心肺復甦 急救 噎到 異物',
+        ethics: '尊重 隱私 分工 吵架 家庭會議 照顧倫理 溝通',
+        tubes: '管路 鼻胃管 灌食 導尿管 尿管 固定 清潔 甘油球 通便 傷口',
+        swallowing: '吞嚥 嗆到 嗆咳 增稠劑 餵食 防嗆 吞嚥困難',
+        'dementia-care': '失智 重複問話 日落症候群 走失 日夜顛倒 溝通 愛的手鍊 愛心布標'
+      };
+      document.querySelectorAll('#care-skills details').forEach(el => {
+        const id = el.id;
+        const q = el.querySelector('.fq-q');
+        const title = q ? q.textContent.trim() : id;
+        const body = (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 4000);
+        out.push({ title, sub: '照顧技巧',
+          body,
+          kw: '照顧技巧 ' + (CARE_KW[id] || ''),
+          go: () => {
+            navigateTo('home', '#' + id);
+            setTimeout(() => {
+              const d = document.getElementById(id);
+              if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); flashEl(d); }
+            }, 150);
+          } });
+      });
 
       // (B) 頁面與區塊
       out.push({ title: '照顧及專業服務額度試算（計算機）', sub: '額度/費用試算',
