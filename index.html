@@ -4242,7 +4242,7 @@
   <div class="modal-overlay" id="searchModal" role="dialog" aria-modal="true" aria-label="全站搜尋">
     <div class="search-box-wrap">
       <div class="search-top">
-        <input type="search" id="searchInput" placeholder="搜尋：喘息、輪椅、外籍看護、BA05…" aria-label="輸入搜尋關鍵字" autocomplete="off">
+        <input type="search" id="searchInput" placeholder="搜尋：洗澡、嗆到、失智、翻身、鼻胃管、喘息…" aria-label="輸入搜尋關鍵字" autocomplete="off">
         <button type="button" onclick="closeSearch()" aria-label="關閉搜尋">✕</button>
       </div>
       <div class="search-chips" id="searchChips"></div>
@@ -6015,7 +6015,9 @@
       '褥瘡': '氣墊床', '壓瘡': '氣墊床', '壓傷': '氣墊床',
       '健忘': '失智', '電話': '聯絡', '客服': '聯絡', '諮詢': '聯絡',
       '扶手': '無障礙', '斜坡': '無障礙',
-      '就醫': '接送'
+      '就醫': '接送',
+      '嗆到': '吞嚥困難', '噎住': '哽塞', '迷路': '走失',
+      '發燒': '體溫', '便秘': '甘油球', '拍痰': '翻身', '餵藥': '服藥'
     };
 
     function buildSearchIndex() {
@@ -6059,19 +6061,19 @@
 
       // (A3) 照顧技巧 13 篇
       const CARE_KW = {
-        bathing: '洗澡 水溫 擦澡 洗頭 洗臉 刷牙 刮鬍子 剪指甲 沐浴 身體清潔',
-        toileting: '尿布 換尿布 會陰 沖洗 導尿管 尿袋 大小便 失禁 排泄 如廁',
-        dressing: '穿衣服 穿脫衣 偏癱 中風 患側 更衣 穿衣',
-        eating: '吃飯 餵食 餵飯 坐姿 服藥 用藥 進食',
-        turning: '翻身 拍背 壓瘡 褥瘡 壓傷 預防肺炎 關節 被動運動 臥床',
-        'transfer-aids': '移位 輪椅 上下床 助行器 柺杖 手杖 坐下 離座 散步 轉位',
-        measuring: '血壓 量血壓 生命徵象 體溫 脈搏 呼吸 測量',
-        housework: '打掃 清潔 洗衣 就醫 陪診 垃圾 寢具 家務',
-        emergency: '跌倒 哽塞 哈姆立克 CPR 心肺復甦 急救 噎到 異物',
-        ethics: '尊重 隱私 分工 吵架 家庭會議 照顧倫理 溝通',
-        tubes: '管路 鼻胃管 灌食 導尿管 尿管 固定 清潔 甘油球 通便 傷口',
-        swallowing: '吞嚥 嗆到 嗆咳 增稠劑 餵食 防嗆 吞嚥困難',
-        'dementia-care': '失智 重複問話 日落症候群 走失 日夜顛倒 溝通 愛的手鍊 愛心布標'
+        bathing: '洗澡 水溫 擦澡 洗頭 洗臉 刷牙 刮鬍子 剪指甲 沐浴 身體清潔 臥床洗澡 床上洗澡 沐浴椅 洗澡椅 水溫幾度 怕冷 著涼 清潔順序 假牙',
+        toileting: '尿布 換尿布 會陰 沖洗 導尿管 尿袋 大小便 失禁 排泄 如廁 包尿布 尿失禁 大便 便盆椅 看護墊 尿道發炎 皮膚紅腫 會陰沖洗 尿袋漏',
+        dressing: '穿衣服 穿脫衣 偏癱 中風 患側 更衣 穿衣 穿褲子 穿鞋 穿襪子 扣子 衣服 換衣服',
+        eating: '吃飯 餵食 餵飯 坐姿 服藥 用藥 進食 餵藥 吃藥 慢慢吃 軟質食物 逆流 坐姿30度',
+        turning: '翻身 拍背 壓瘡 褥瘡 壓傷 預防肺炎 關節 被動運動 臥床 拍痰 咳痰 關節僵硬 側躺 褥瘡預防 壓瘡預防',
+        'transfer-aids': '移位 輪椅 上下床 助行器 柺杖 手杖 坐下 離座 散步 轉位 抱起來 扶起來 床到輪椅 煞車 腳踏板 散步陪伴 柺杖長度',
+        measuring: '血壓 量血壓 生命徵象 體溫 脈搏 呼吸 測量 血壓機 耳溫 發燒 心跳 呼吸不順 紀錄本',
+        housework: '打掃 清潔 洗衣 就醫 陪診 垃圾 寢具 家務 煮飯 備餐 買菜 洗衣服 曬衣服 倒垃圾 掛號 拖地',
+        emergency: '跌倒 哽塞 哈姆立克 CPR 心肺復甦 急救 噎到 異物 叫救護車 119 昏倒 噎住 骨折 地震 火災 滅火器',
+        ethics: '尊重 隱私 分工 吵架 家庭會議 照顧倫理 溝通 照顧壓力 很累 手足分工 情緒 尊嚴 隱私保密',
+        tubes: '管路 鼻胃管 灌食 導尿管 尿管 固定 清潔 甘油球 通便 傷口 灌食量 反抽 胃液 營養品 便秘 甘油球怎麼用 傷口換藥 管子堵住 拉到管子',
+        swallowing: '吞嚥 嗆到 嗆咳 增稠劑 餵食 防嗆 吞嚥困難 吞不下去 流口水 咳嗽 增稠粉 語言治療 吸入性肺炎 布丁狀 蜂蜜狀',
+        'dementia-care': '失智 重複問話 日落症候群 走失 日夜顛倒 溝通 愛的手鍊 愛心布標 阿茲海默 健忘 迷路 找不到路 黃昏症候群 半夜不睡 幻覺 重複問 找不到回家的路'
       };
       document.querySelectorAll('#care-skills details').forEach(el => {
         const id = el.id;
