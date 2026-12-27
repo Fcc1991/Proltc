@@ -1020,10 +1020,10 @@
       .ltc-table th.col-freeze-name { z-index: 25; background: #f8fafc; }
     }
 
-    /* 手機直式：預估花費與剩餘額度移到表格上方，表格可左右滑動 */
+    /* 手機直式：服務項目表格在前，預估花費與剩餘額度在後（2026-12-27 用戶決定） */
     @media (max-width: 1023px) {
       .ltc-calc-container { gap: 14px; }
-      .ltc-side-panel { order: -1; flex: 1 1 100%; }
+      .ltc-side-panel { flex: 1 1 100%; }
       .ltc-table-scroll { flex: 1 1 100%; }
     }
     @media (max-width: 640px) {
