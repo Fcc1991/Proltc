@@ -3377,7 +3377,7 @@
               <h4>🧭 用量檢查（互斥／上限）</h4>
               <label for="calcCms" style="font-size:.88rem;">長輩的 CMS 等級（選填，可檢查日照型別與沐浴車）</label>
               <select id="calcCms" class="rule-sel" onchange="recalculate()">
-                <option value="0">不指定</option><option value="2">第 2 級</option><option value="3">第 3 級</option><option value="4">第 4 級</option><option value="5">第 5 級</option><option value="6">第 6 級</option><option value="7">第 7 級</option><option value="8">第 8 級</option>
+                <option value="0">不指定</option><option value="1">第 1 級</option><option value="2">第 2 級</option><option value="3">第 3 級</option><option value="4">第 4 級</option><option value="5">第 5 級</option><option value="6">第 6 級</option><option value="7">第 7 級</option><option value="8">第 8 級</option>
               </select>
               <button type="button" onclick="setUnknownCms()" style="margin-top:6px;padding:4px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#334155;cursor:pointer;font-size:.85rem;">我還不知道是第幾級</button>
               <span id="unknownCmsNote" class="note-text" style="display:none;margin-top:4px;">先以第 4 級試算（最常見的級數），實際級數以照管中心評估為準；也可以打 <a href="tel:1966">1966</a> 問問看。</span>
@@ -5401,7 +5401,9 @@
       const bbBC = bb.some(i => i.code.startsWith('BB')) && bb.some(i => i.code.startsWith('BC'));
       if (bbBC) add('orange', '日間照顧(BB)與家庭托顧(BC)同一天只能擇一使用，請確認是不同天使用。（法源需查證）');
       if (dayTotal > 31) add('red', '日間照顧／家庭托顧每月次數合計 ' + dayTotal + '，超過一個月 31 天（全日、半日皆一天只能用一次）。');
-      if (cms) {
+      if (cms === 1) {
+        add('red', '第 1 級（身體或心智未失能者）不符合長照補助資格，實際情形以地方政府機關評估為主。');
+      } else if (cms) {
         const okN = (cms - 2) * 2 + 1;
         bb.forEach(i => { const n = parseInt(i.code.slice(2)); if (n !== okN && n !== okN + 1) add('red', i.code + ' 的型別不符 CMS 第 ' + cms + ' 級（第 ' + cms + ' 級應使用 ' + i.code.slice(0, 2) + ('0' + okN).slice(-2) + '／' + ('0' + (okN + 1)).slice(-2) + '）。'); });
         if (cms < 5 && (g('BA09') || g('BA09a'))) add('red', '到宅沐浴車 BA09／BA09a 僅限 CMS 第 5～8 級使用。');
