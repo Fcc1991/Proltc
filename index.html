@@ -6062,6 +6062,11 @@
         const cap = skip[it.code] || 1;
         if (st.qty > cap) add('orange', it.code + ' ' + it.name + ' 購置 ' + st.qty + ' 件：同一項輔具在最低使用年限(' + it.years + ' 年)內通常只給付 1 件' + (cap > 1 ? '（雙側可加倍為 ' + cap + ' 件）' : '') + '，除非有特殊評估。');
       });
+      currentData.forEach(it => {
+        if (it.cat !== 'FA') return;
+        const st = (itemStates[currentGroup] || {})[it.code]; if (!st || st.qty < 2 || st.mode === 'rent') return;
+        add('orange', it.code + ' ' + it.name + ' 購置 ' + st.qty + ' 件：依附表四通則四，同一改善處在最低使用年限(' + it.years + ' 年)內不得重複申請；若是不同改善處才可分別申請。');
+      });
       const rank = { red: 0, orange: 1 }; out.sort((a, b) => rank[a[0]] - rank[b[0]]);
       box.innerHTML = out.map(r => '<div class="rule-item ' + r[0] + '">' + (r[0] === 'red' ? '⛔ ' : '⚠️ ') + esc(r[1]) + '</div>').join('');
     }
