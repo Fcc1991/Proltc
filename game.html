@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
 <title>長照好厝邊｜照顧之路大冒險</title>
-<meta name="description" content="一款 RPG 互動對話小遊戲：選擇個案、家屬、照顧服務員、居家督導、個管人員或醫事人員，陪林家走一趟長照之路，快速認識 1966、評估、四包錢與多重窗口。">
+<meta name="description" content="一款 RPG 互動對話小遊戲：10 種身分任選——個案、家屬、失智家屬、照顧服務員、居家督導、個管人員、醫事人員、照管專員、醫院出院準備小組、失智共照中心個管師，陪林家與王家走一趟長照之路，認識 1966、評估、四包錢與多重窗口。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
@@ -159,6 +159,37 @@ section.block{padding:38px 0 6px}
 .help .btn{box-shadow:4px 4px 0 rgba(0,0,0,.45)}
 .help .btn small{display:block; font-size:.76rem; font-weight:700; opacity:.85}
 .help .btn .col{display:flex; flex-direction:column; align-items:flex-start; line-height:1.3}
+
+/* 三種「管」分工對照表（求助區完整版＋知識卡精簡版，共用同一份資料） */
+.compare{margin-top:20px; background:var(--surface); color:var(--ink);
+  border:2.5px solid var(--line); border-radius:18px; padding:18px 20px;
+  box-shadow:4px 4px 0 rgba(0,0,0,.45); text-align:left}
+.compare-title{font-family:"Noto Serif TC",serif; font-size:1.24rem; font-weight:900; line-height:1.35}
+.compare .compare-sub{color:var(--ink2); font-size:.94rem; margin:4px 0 8px}
+.compare table{width:100%; border-collapse:collapse; font-size:.96rem; line-height:1.6}
+.compare th,.compare td{text-align:left; vertical-align:top; padding:11px 12px 11px 0}
+.compare thead th{font-size:.84rem; color:var(--ink2); padding-bottom:2px}
+.compare tbody th,.compare tbody td{border-top:2px dashed color-mix(in srgb, var(--ink) 22%, transparent)}
+.compare tbody th{width:23%; padding-right:16px}
+.compare td.duty{width:40%; padding-right:18px}
+.role-chip{display:inline-block; color:#fff; background:var(--role-color); border:2px solid var(--line);
+  border-radius:999px; padding:2px 13px; font-weight:900; line-height:1.4}
+.compare .org{display:block; margin-top:6px; font-size:.83rem; font-weight:700; color:var(--ink2)}
+.compare .compare-flow{margin-top:14px; background:var(--orange-soft); color:var(--ink);
+  border:2px dashed var(--orange); border-radius:12px; padding:10px 14px; font-weight:700; font-size:.95rem}
+.compare-flow b{color:var(--orange-d)}
+.compare--mini{margin-top:14px; background:var(--surface2); box-shadow:none; padding:14px 16px}
+.compare--mini .compare-title{font-size:1.05rem; margin-bottom:2px}
+.compare--mini table{font-size:.91rem}
+.compare--mini thead{display:none}
+.compare--mini table,.compare--mini tbody,.compare--mini tr,.compare--mini th,.compare--mini td{display:block; width:auto}
+.compare--mini tbody tr{padding:9px 0 3px; border-top:2px dashed color-mix(in srgb, var(--ink) 22%, transparent)}
+.compare--mini tbody th,.compare--mini tbody td{border-top:none; padding:2px 0; width:auto}
+.compare--mini td.duty{width:auto; padding-right:0}
+.compare--mini td::before{content:attr(data-label); display:inline-block; margin-right:8px;
+  font-size:.8rem; font-weight:900; color:var(--teal-d); background:var(--teal-soft);
+  border:1.5px solid var(--line); border-radius:999px; padding:0 9px; line-height:1.7; vertical-align:1px}
+.compare--mini .compare-flow{font-size:.9rem; padding:8px 12px}
 footer{padding:34px 0 44px; color:var(--ink2); font-size:.9rem}
 footer .fine{border-top:2px dashed var(--ink2); padding-top:16px; display:grid; gap:6px}
 
@@ -201,9 +232,10 @@ footer .fine{border-top:2px dashed var(--ink2); padding-top:16px; display:grid; 
 @keyframes bobC{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-7px)}}
 .actor .nametag{display:inline-block; margin-top:-8px; position:relative; z-index:2; background:var(--surface);
   border:2.2px solid var(--line); border-radius:999px; padding:2px 13px; font-weight:900; font-size:.88rem;
-  box-shadow:2.5px 2.5px 0 rgba(34,51,46,.85)}
-.actor .nametag small{color:var(--ink2); font-weight:700}
-.you-flag{position:absolute; bottom:42px; left:50%; transform:translateX(-50%) rotate(-4deg); z-index:3;
+  box-shadow:2.5px 2.5px 0 rgba(34,51,46,.85); word-break:keep-all}
+.actor .nametag small{color:var(--ink2); font-weight:700; white-space:nowrap}
+.actor.has-you .nametag{margin-top:0}
+.you-flag{display:block; width:fit-content; margin:-16px auto 5px; transform:rotate(-4deg); position:relative; z-index:3;
   background:var(--orange); color:#fff; border:2px solid var(--line); border-radius:8px;
   font-size:.76rem; font-weight:900; padding:1px 9px; white-space:nowrap}
 
@@ -211,7 +243,7 @@ footer .fine{border-top:2px dashed var(--ink2); padding-top:16px; display:grid; 
   background:var(--surface); border:3px solid var(--line); border-radius:20px; box-shadow:var(--shadow);
   padding:26px 26px 20px; min-height:148px}
 .speaker{position:absolute; top:-17px; left:22px; background:var(--teal); color:#fff; border:2.5px solid var(--line);
-  border-radius:11px; padding:3px 16px; font-weight:900; font-size:1rem; box-shadow:3px 3px 0 rgba(34,51,46,.85)}
+  border-radius:11px; padding:3px 16px; font-weight:900; font-size:1rem; box-shadow:3px 3px 0 rgba(34,51,46,.85); white-space:nowrap}
 .speaker small{font-weight:700; opacity:.85; font-size:.8rem}
 .dtext{font-size:1.16rem; line-height:1.85; min-height:3.1em; font-weight:500}
 .dtext .caret{display:inline-block; width:.55em; height:1em; background:var(--orange); margin-left:2px;
@@ -248,13 +280,14 @@ footer .fine{border-top:2px dashed var(--ink2); padding-top:16px; display:grid; 
 .feedback p{font-size:1.05rem}
 .lesson{margin-top:14px; background:var(--teal-soft); border:2px dashed var(--teal); border-radius:14px; padding:13px 16px}
 .lesson b{color:var(--teal-d)}
-.card-unlock{margin-top:14px; display:flex; gap:14px; align-items:center; background:var(--orange-soft);
+.card-unlock{margin-top:14px; display:flex; gap:14px; align-items:flex-start; background:var(--orange-soft);
   border:2.5px solid var(--line); border-radius:14px; padding:13px 16px}
 .card-unlock .cicon{flex:none; width:52px; height:66px; border:2.5px solid var(--line); border-radius:9px;
   background:linear-gradient(160deg,var(--gold),var(--orange)); display:grid; place-items:center;
   color:#fff; font-family:"Noto Serif TC",serif; font-weight:900; font-size:1.4rem; box-shadow:3px 3px 0 rgba(34,51,46,.85)}
 .card-unlock b{display:block}
-.card-unlock span{font-size:.92rem; color:var(--ink2)}
+.card-unlock-text{flex:1; min-width:0}
+.card-unlock-text>span{font-size:.92rem; color:var(--ink2)}
 .feedback .btn{margin-top:18px; width:100%}
 
 /* drawer / modal */
@@ -313,9 +346,9 @@ footer .fine{border-top:2px dashed var(--ink2); padding-top:16px; display:grid; 
 
 .toast{position:fixed; left:50%; bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   transform:translateX(-50%) translateY(80px); background:var(--ink); color:var(--bg); font-weight:900;
-  border-radius:999px; padding:11px 24px; z-index:80; transition:transform .3s; box-shadow:0 8px 24px rgba(0,0,0,.3);
-  max-width:92vw; text-align:center}
-.toast.show{transform:translateX(-50%) translateY(0)}
+  border-radius:999px; padding:11px 24px; z-index:80; transition:transform .3s, opacity .3s, visibility .3s; box-shadow:0 8px 24px rgba(0,0,0,.3);
+  max-width:92vw; text-align:center; opacity:0; visibility:hidden; pointer-events:none}
+.toast.show{transform:translateX(-50%) translateY(0); opacity:1; visibility:visible}
 
 @media (max-width:900px){
   .role-grid.staff{grid-template-columns:repeat(2,1fr)}
@@ -346,8 +379,23 @@ footer .fine{border-top:2px dashed var(--ink2); padding-top:16px; display:grid; 
   .stat .lbl{display:none}
   .hud-btn{padding:6px 12px; font-size:.88rem}
   .actor{bottom:36px}
+  .actor .nametag{font-size:.82rem; padding:2px 10px}
   .sheet{padding:20px 16px 30px}
   .end-card{padding:28px 18px}
+  .help{padding:22px 18px}
+  .compare{padding:16px}
+  .compare:not(.compare--mini) thead{display:none}
+  .compare:not(.compare--mini) table,.compare:not(.compare--mini) tbody,
+  .compare:not(.compare--mini) tr,.compare:not(.compare--mini) th,
+  .compare:not(.compare--mini) td{display:block; width:auto}
+  .compare:not(.compare--mini) tbody tr{padding:10px 0 4px;
+    border-top:2px dashed color-mix(in srgb, var(--ink) 22%, transparent)}
+  .compare:not(.compare--mini) tbody th,.compare:not(.compare--mini) tbody td{border-top:none; padding:2px 0; width:auto}
+  .compare:not(.compare--mini) td.duty{width:auto; padding-right:0}
+  .card-unlock{flex-direction:column; gap:10px}
+  .compare:not(.compare--mini) td::before{content:attr(data-label); display:inline-block; margin-right:8px;
+    font-size:.8rem; font-weight:900; color:var(--teal-d); background:var(--teal-soft);
+    border:1.5px solid var(--line); border-radius:999px; padding:0 9px; line-height:1.7; vertical-align:1px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001s!important; transition-duration:.001s!important}
@@ -364,12 +412,12 @@ footer .fine{border-top:2px dashed var(--ink2); padding-top:16px; display:grid; 
       <div>
         <span class="eyebrow"><span class="dot"></span>長照好厝邊・互動小遊戲</span>
         <h1>照顧之路<br><span class="hl">大冒險</span></h1>
-        <p class="lede">78 歲的林玉蘭阿嬤中風出院後，家裡突然多了好多窗口、好多電話、好多聽不懂的名詞。<b>你想用誰的身分，陪林家走這一趟？</b>選一個角色，用對話和選擇，5 分鐘搞懂長照服務怎麼運作。</p>
+        <p class="lede">78 歲的林玉蘭阿嬤中風出院後，家裡突然多了好多窗口、好多電話、好多聽不懂的名詞；王明德伯伯開始忘東忘西，太太淑芬也走進了失智照顧的迷宮。<b>你想用誰的身分，陪他們走這一趟？</b>選一個角色，用對話和選擇，5 分鐘搞懂長照服務怎麼運作。</p>
         <div class="chips">
-          <span class="chip"><b>6</b> 種身分</span>
+          <span class="chip"><b>10</b> 種身分</span>
           <span class="chip">每條故事約 <b>5 分鐘</b></span>
           <span class="chip">每條線收集<b>專屬知識卡</b></span>
-          <span class="chip">同一個林家故事</span>
+          <span class="chip">林家＋王家兩個故事</span>
         </div>
         <a class="btn btn-primary" href="#choose">選擇身分，開始冒險 ↓</a>
       </div>
@@ -386,11 +434,11 @@ footer .fine{border-top:2px dashed var(--ink2); padding-top:16px; display:grid; 
       <p class="sec-sub">同一個故事，從不同位置看完全不一樣。先玩你最接近的那個，再換別人的身分重玩一次，你會發現：原來每個人都在為難、也都在努力。</p>
 
       <div class="faction">
-        <div class="faction-title"><h3>我是長照使用者</h3><span class="tag">個案與家屬</span><span class="bar"></span></div>
+        <div class="faction-title"><h3>我是長照使用者</h3><span class="tag">個案・家屬・失智家屬</span><span class="bar"></span></div>
         <div class="role-grid" id="roles-user"></div>
       </div>
       <div class="faction">
-        <div class="faction-title"><h3>我是長照從業人員</h3><span class="tag">服務員・居家督導・個管・醫事人員</span><span class="bar"></span></div>
+        <div class="faction-title"><h3>我是長照從業人員</h3><span class="tag">服務員・居家督導・個管・醫事人員・照管專員・出院準備・失智共照</span><span class="bar"></span></div>
         <div class="role-grid staff" id="roles-staff"></div>
       </div>
     </section>
@@ -403,7 +451,7 @@ footer .fine{border-top:2px dashed var(--ink2); padding-top:16px; display:grid; 
 
     <section class="block">
       <div class="sec-head"><span class="no">03</span><h2>誰是誰？多重窗口一次分清</h2></div>
-      <p class="sec-sub">長照最讓人頭昏的，就是一直有人打電話來，卻搞不清誰負責什麼。記住這句話就好：<b>評估找照管專員、計畫找個管、排班找居督、服務找照服員、專業問題找醫事人員。</b></p>
+      <p class="sec-sub">長照最讓人頭昏的，就是一直有人打電話來，卻搞不清誰負責什麼。記住這句話就好：<b>出院銜接找醫院出院準備小組、評估找照管專員、計畫找個管、排班找居督、服務找照服員、專業問題找醫事人員；失智確診與照護諮詢，找失智共照中心。</b></p>
       <div class="who-grid" id="who-grid"></div>
     </section>
 
@@ -418,9 +466,11 @@ footer .fine{border-top:2px dashed var(--ink2); padding-top:16px; display:grid; 
       <div class="help">
         <h3>如果你家現在就用得上</h3>
         <p>遊戲裡的故事是虛構的，但求助的路是真的。家裡有人失能、需要照顧，先打 1966 就對了；如果你是照顧者、快撐不住了，也有專線陪你說話。</p>
+        <div id="compare-help"></div>
         <div class="help-btns">
           <a class="btn btn-primary" href="tel:1966"><span class="col"><span>打 1966 長照專線</span><small>申請長照服務的第一步</small></span></a>
           <a class="btn" href="tel:0800507272"><span class="col"><span>0800-507272</span><small>家庭照顧者關懷專線・週一至週五 9:00–18:00</small></span></a>
+          <a class="btn" href="tel:0800474580"><span class="col"><span>0800-474-580</span><small>失智症關懷專線・週一至週五 9:00–21:00</small></span></a>
           <a class="btn" href="https://fcc1991.github.io/Proltc/" target="_blank" rel="noopener"><span class="col"><span>長照好厝邊網站</span><small>額度試算・家屬常見問題・身邊資源</small></span></a>
         </div>
       </div>
@@ -527,6 +577,11 @@ const CHARS = {
   afen:     {name:"阿芬",   title:"照顧服務員", skin:"#e8b184", hair:"#33261d", style:"bun",     shirt:"#ffffff", vest:"#2a9d8f", glasses:false, color:"#2a9d8f"},
   zhou:     {name:"周子庭", title:"職能治療師", skin:"#f6cfa8", hair:"#3a2c22", style:"pony",    shirt:"#ffffff", vest:"#d96c7b", glasses:false, color:"#d96c7b"},
   narrator: {name:"旁白",   title:"",           skin:"#f4c69c", hair:"#888",    style:"short",   shirt:"#999",    vest:"#999",    glasses:false, color:"#54655e"},
+  chubei:   {name:"許雅婷", title:"醫院出院準備小組", skin:"#f6cfa8", hair:"#6b3a2a", style:"bob", shirt:"#ffffff", vest:"#4a7c59", glasses:false, color:"#4a7c59"},
+  gongzhao: {name:"吳佳蓉", title:"失智共照中心個管師", skin:"#f2c49b", hair:"#22201e", style:"pony", shirt:"#ffffff", vest:"#8e6bb5", glasses:true, color:"#8e6bb5"},
+  shufen:   {name:"王淑芬", title:"太太・68歲", skin:"#f4c69c", hair:"#cfc8bd", style:"bun", shirt:"#f6e3c8", vest:"#b56576", glasses:true, color:"#b56576"},
+  mingde:   {name:"王明德", title:"先生・72歲", skin:"#eebd93", hair:"#d8d2c4", style:"short", shirt:"#fdf6e9", vest:"#5a6b7a", glasses:true, color:"#5a6b7a"},
+  doctor:   {name:"高醫師", title:"神經內科醫師", skin:"#eebd93", hair:"#2e2a26", style:"short", shirt:"#ffffff", vest:"#dfe9ec", glasses:true, color:"#3d7ea6"},
   phone:    {name:"電話那頭", title:"自稱長照中心", skin:"#d9c9b8", hair:"#555",  style:"cap",     shirt:"#666",    vest:"#444",    glasses:false, color:"#8a4a3a"}
 };
 
@@ -578,6 +633,9 @@ const ROLES = [
   {id:"family", faction:"user", char:"xiaoling", title:"長照使用者・家屬", name:"林小玲（女兒）",
    desc:"48 歲，上有媽媽、下有孩子，還要上班。電話一支接一支，你只想知道：<b>到底要先找誰？</b>",
    tags:["1966 入口","多重窗口","喘息服務"]},
+  {id:"dementiaFamily", faction:"user", char:"shufen", title:"長照使用者・失智家屬", name:"王淑芬（太太）",
+   desc:"68 歲，先生明德開始忘東忘西、半夜起來找東西。你最怕的，是<b>他走出門回不了家</b>，也怕自己先倒下。",
+   tags:["失智確診","共照中心","走失安全"]},
   {id:"caregiver", faction:"staff", char:"afen", title:"從業人員・照顧服務員", name:"阿芬",
    desc:"每天到林家協助洗澡、備餐、陪走路。你是離阿嬤最近的人，也最常遇到<b>「順便幫一下」的為難</b>。",
    tags:["服務界線","異常通報","自立支援"]},
@@ -589,13 +647,22 @@ const ROLES = [
    tags:["擬計畫","額度規劃","追蹤復評"]},
   {id:"medical", faction:"staff", char:"zhou", title:"從業人員・醫事人員", name:"周子庭（職能治療師）",
    desc:"提供專業服務，目標不是「幫她做完」，而是<b>讓阿嬤一步步自己來</b>。家屬的期待，卻常常不一樣。",
-   tags:["復能目標","輔具建議","居家安全"]}
+   tags:["復能目標","輔具建議","居家安全"]},
+  {id:"assessor", faction:"staff", char:"zhaozhuan", title:"從業人員・照管專員", name:"陳怡君",
+   desc:"在縣市照顧管理中心工作，到宅評估功能、核定等級與額度。你是長照的<b>守門人</b>，也是很多家庭遇到的第一個人。",
+   tags:["CMS 評估","核定等級","公平把關"]},
+  {id:"discharge", faction:"staff", char:"chubei", title:"從業人員・醫院出院準備小組", name:"許雅婷",
+   desc:"在醫院裡陪病人與家屬準備回家：盤點照顧需求、轉介長照、教會照護技巧，讓出院不是<b>把問題丟回家</b>。",
+   tags:["出院銜接","家庭會議","照護衛教"]},
+  {id:"dementiaMgr", faction:"staff", char:"gongzhao", title:"從業人員・失智共照中心個管師", name:"吳佳蓉",
+   desc:"陪疑似失智的家庭完成確診，連結社區據點與長照服務，在每個階段<b>陪照顧者一起想辦法</b>。",
+   tags:["協助確診","連結據點","照顧者支持"]}
 ];
 
 /* ================= 資料：知識卡 ================= */
 const CARDS = {
   apply:{icon:"申", color:"#e86a2c", title:"申請入口：1966", body:"家裡有人失能需要照顧，先打 1966 長照專線，或在住院時找醫院出院準備小組轉介。申請後，縣市照顧管理中心會派照管專員到家評估，不是打完電話就馬上有人來服務。"},
-  who:{icon:"誰", color:"#3d7ea6", title:"誰是誰：五個窗口", body:"照管專員（照管中心）負責評估定等級；個管人員（A單位）擬照顧計畫、媒合服務；居家督導（B單位）派案排班、督導照服員；照顧服務員到宅提供服務；醫事人員提供復能、護理指導等專業服務。"},
+  who:{icon:"誰", color:"#3d7ea6", title:"誰是誰：窗口分工", body:"照管專員（照管中心）負責評估定等級，評估完交棒給個管人員（A單位）擬照顧計畫、連結服務並追蹤；居家督導（B單位）派案排班、督導照服員；照顧服務員到宅提供服務；醫事人員提供復能、護理指導等專業服務。失智就醫與社區資源找失智共照中心個管師，但他不取代長照評估。"},
   cms:{icon:"評", color:"#0e6b62", title:"評估與等級（CMS）", body:"照管專員用照顧管理評估量表到宅評估，看的是吃飯、洗澡、如廁、走路等日常生活功能，核定長照需要等級 2–8 級；第 1 級（未失能）不符合補助資格。等級越高，額度越高。"},
   packs:{icon:"包", color:"#c24f16", title:"四包錢", body:"①照顧及專業服務（每月 10,020–36,180 元，依等級）②交通接送（每月約 1,680–2,400 元，就醫／復健／洗腎）③輔具及居家無障礙（三年 4 萬元，智慧科技輔具租賃組三年 6 萬元擇一）④喘息服務（每年 32,340 或 48,510 元）。四包專款專用、不能互挪。"},
   copay:{icon:"付", color:"#7a5aa0", title:"自付額怎麼算", body:"照顧及專業服務、喘息：一般戶自付 16%、第二類 5%、第一類（低收等）0%。交通接送一般戶約 21–30%，輔具及居家無障礙一般戶 30%。超過核定額度的部分全額自費；自付額由服務單位在服務後收取，不能私下減免。"},
@@ -603,45 +670,48 @@ const CARDS = {
   aids:{icon:"輔", color:"#d96c7b", title:"輔具與居家無障礙", body:"洗澡椅、扶手、輪椅、助行器等，先經輔具評估人員評估、核定後，到特約單位購買或租賃，多數採代償墊付——你只付自付額。扶手裝對位置，比買貴的更重要。"},
   support:{icon:"伴", color:"#e9a13b", title:"照顧者也有人陪", body:"家庭照顧者關懷專線 0800-507272（週一至週五 9:00–18:00）；各縣市有家庭照顧者支持服務據點，提供諮詢、課程與喘息活動；受僱者也可向雇主申請家庭照顧假。照顧者先穩住，照顧才走得久。"},
   fraud:{icon:"詐", color:"#8a4a3a", title:"防詐：查證再說", body:"長照人員到宅會配戴識別證、依計畫服務，不會要求匯款、操作 ATM 或交付存摺印章。接到可疑電話先掛斷，撥 1966 查證服務，或打 165 反詐騙專線。"},
-  reassess:{icon:"變", color:"#2a9d8f", title:"狀況變了：復評與調整", body:"個案身體或家庭狀況改變（變好或變差），可聯繫個管人員或照管中心申請重新評估，調整等級與計畫。服務時間、人員不合適，先找居家督導協調；想換服務單位，可透過個管人員處理。"}
+  reassess:{icon:"變", color:"#2a9d8f", title:"狀況變了：復評與調整", body:"個案身體或家庭狀況改變（變好或變差），可聯繫個管人員或照管中心申請重新評估，調整等級與計畫。服務時間、人員不合適，先找居家督導協調；想換服務單位，可透過個管人員處理。"},
+  dementia:{icon:"智", color:"#8e6bb5", title:"失智症：先確診，再找資源", body:"忘東忘西不一定只是老化。失智共同照護中心（多設在醫院）能協助疑似個案完成就醫診斷，並提供個案管理、照護諮詢與轉介；確診後再連結失智社區服務據點與長照服務。共照中心不取代長照評估，長照等級仍由照管專員評估核定（打 1966 申請）。失智症關懷專線 0800-474-580（週一至週五 9:00–21:00）。"},
+  community:{icon:"社", color:"#4a7c59", title:"失智社區服務據點", body:"據點提供認知促進、緩和失智課程、安全看視，也為照顧者辦支持團體與照顧訓練課程。疑似或已確診失智者與照顧者都可參加，通常由失智共照中心轉介；先去看看、試上一次，不用一次決定。"},
+  safety:{icon:"安", color:"#b56576", title:"預防走失：三重守護", body:"有走失之虞的長輩，可向戶籍地縣市政府社會局（處）或區公所申請愛心手鍊，上面有編號與協尋專線；也可帶長輩到警察局（刑事鑑識中心或分局偵查隊）做指紋捺印建檔。衣服口袋放緊急聯絡卡、讓鄰里知道，多一層守護。真的走失，立刻報警，不用等 24 小時。"}
 };
 const CARD_ORDER = Object.keys(CARDS);
 /* 同一主題在不同故事線有專屬版本：計數與圖鑑都以單條故事線為單位，不跨角色共用。
    key 為該線的幕次索引（0 起算），icon／color 沿用主題卡，title／body 依角色改寫。 */
 const CARD_VARIANTS = {
 case:{
- 0:{title:"申請入口：阿嬤先打 1966", body:"從阿嬤的位置看，申請長照不是被送去住機構，而是先打 1966、或住院時找出院準備小組轉介，再由照管專員到家評估。服務以居家和社區為主，目的是讓你留在自己家裡生活。"},
- 1:{title:"評估不是考試：照實說就好", body:"照管專員看的是吃飯、洗澡、如廁、走路這些日常生活功能，用照顧管理評估量表（CMS）核定長照需要等級 2–8 級；第 1 級未失能不符合補助資格。評估不用錢，說得越具體，之後的服務越貼近你。"},
- 2:{title:"誰是誰：阿嬤有事找誰", body:"評估定等級找照管專員；排照顧計畫找個管人員；改服務時間、換照服員找居家督導；每天到家幫忙的是照顧服務員；復能、護理指導找醫事人員。阿嬤不用自己記全部，記得先找個管或小玲一起問就好。"},
- 3:{title:"四包錢：阿嬤的額度怎麼用", body:"四包錢不是現金，是專款專用的額度：①照顧及專業服務（每月 10,020–36,180 元，依等級）②交通接送（每月約 1,680–2,400 元）③輔具及居家無障礙（三年 4 萬元）④喘息服務（每年 32,340 或 48,510 元）。各包分開用，不能互挪。"},
+ 0:{title:"阿嬤先打 1966：申請長照第一步", body:"從阿嬤的位置看，申請長照不是被送去住機構，而是先打 1966、或住院時找出院準備小組轉介，再由照管專員到家評估。服務以居家和社區為主，目的是讓你留在自己家裡生活。"},
+ 1:{title:"照實說就好：評估不是考試", body:"照管專員看的是吃飯、洗澡、如廁、走路這些日常生活功能，用照顧管理評估量表（CMS）核定長照需要等級 2–8 級；第 1 級未失能不符合補助資格。評估不用錢，說得越具體，之後的服務越貼近你。"},
+ 2:{title:"阿嬤的求助地圖：有事找誰", body:"評估定等級找照管專員；排照顧計畫找個管人員；改服務時間、換照服員找居家督導；每天到家幫忙的是照顧服務員；復能、護理指導找醫事人員。阿嬤不用自己記全部，記得先找個管或小玲一起問就好。"},
+ 3:{title:"阿嬤的額度怎麼用：四包分開花", body:"四包錢不是現金，是專款專用的額度：①照顧及專業服務（每月 10,020–36,180 元，依等級）②交通接送（每月約 1,680–2,400 元）③輔具及居家無障礙（三年 4 萬元）④喘息服務（每年 32,340 或 48,510 元）。各包分開用，不能互挪。"},
  4:{title:"洗澡安全：扶手與洗澡椅", body:"洗澡椅、扶手、防滑處理，先經輔具評估人員評估核定，再到特約單位購買或租賃，多數採代償墊付，你只付自付額。扶手裝在你伸手就扶得到的位置，比買貴的更重要。"},
  6:{title:"防詐：阿嬤先掛電話再查證", body:"長照人員到宅會配戴識別證、依計畫服務，不會要求匯款、操作 ATM 或交付存摺印章。接到可疑電話先掛斷，自己打 1966 查證服務，或撥 165 反詐騙專線，不要用對方給的號碼回撥。"},
  7:{title:"進步了，也能調整計畫", body:"身體變好或變差，都可以聯繫個管人員或照管中心申請重新評估，調整等級與計畫。進步不是把服務收走，而是把額度換成你現在真正需要的支持。"}
 },
 family:{
- 0:{title:"申請入口：出院前先銜接", body:"家屬的第一步，是在住院時找醫院出院準備小組轉介，或打 1966 申請。申請後照管專員會到家評估，不是打完電話就馬上有人來；先把銜接排好，回家才不會手忙腳亂。"},
- 1:{title:"誰是誰：電話來時先分窗口", body:"照管專員負責評估定等級；個管人員擬照顧計畫、媒合服務；居家督導派案排班；照顧服務員到宅服務；醫事人員提供復能與護理指導。家屬先分清窗口，就知道每件事要找誰。"},
+ 0:{title:"出院前先銜接：家屬申請入口", body:"家屬的第一步，是在住院時找醫院出院準備小組轉介，或打 1966 申請。申請後照管專員會到家評估，不是打完電話就馬上有人來；先把銜接排好，回家才不會手忙腳亂。"},
+ 1:{title:"小玲分窗口：電話來時先找誰", body:"照管專員負責評估定等級；個管人員擬照顧計畫、媒合服務；居家督導派案排班；照顧服務員到宅服務；醫事人員提供復能與護理指導。家屬先分清窗口，就知道每件事要找誰。"},
  2:{title:"評估日：家屬照實、具體地說", body:"評估看的是日常生活功能，核定等級 2–8 級，第 1 級不符合補助資格。家屬把洗澡要扶、夜裡如廁要陪這類日常情境說具體，專員才能準確核定；這不是丟臉，是爭取資源。"},
- 3:{title:"自付額：小玲這樣算", body:"照顧及專業服務、喘息：一般戶自付 16%、第二類 5%、第一類（低收等）0%；交通接送一般戶約 21–30%，輔具及居家無障礙一般戶 30%。用多少付多少，超過核定額度的部分全額自費，四包錢不能互挪。"},
- 6:{title:"喘息服務：給照顧者的假", body:"喘息是讓主要照顧者休息的服務，可選居家、日間照顧或機構住宿喘息；每年額度 32,340 元（2–6 級）或 48,510 元（7–8 級）。把休息排進計畫，照顧才走得久。"},
- 7:{title:"照顧者也有人陪：小玲版", body:"家庭照顧者關懷專線 0800-507272（週一至週五 9:00–18:00）；各縣市有家庭照顧者支持服務據點，提供諮詢、課程與喘息活動；受僱者也可向雇主申請家庭照顧假。你先穩住，媽媽的照顧才穩得住。"}
+ 3:{title:"小玲這樣算自付額：用多少付多少", body:"照顧及專業服務、喘息：一般戶自付 16%、第二類 5%、第一類（低收等）0%；交通接送一般戶約 21–30%，輔具及居家無障礙一般戶 30%。用多少付多少，超過核定額度的部分全額自費，四包錢不能互挪。"},
+ 6:{title:"給照顧者的假：小玲排喘息", body:"喘息是讓主要照顧者休息的服務，可選居家、日間照顧或機構住宿喘息；每年額度 32,340 元（2–6 級）或 48,510 元（7–8 級）。把休息排進計畫，照顧才走得久。"},
+ 7:{title:"小玲也有人陪：照顧者支持資源", body:"家庭照顧者關懷專線 0800-507272（週一至週五 9:00–18:00）；各縣市有家庭照顧者支持服務據點，提供諮詢、課程與喘息活動；受僱者也可向雇主申請家庭照顧假。你先穩住，媽媽的照顧才穩得住。"}
 },
 caregiver:{
- 0:{title:"誰是誰：阿芬站在哪裡", body:"你走進門時，阿嬤的手緊緊抓著椅子扶手——你先放慢腳步，才開始說話。你的位置是到宅提供計畫內的服務；排班與派案找居家督導，計畫調整找個管人員，評估定等級是照管專員，復能與護理指導是醫事人員。"},
- 3:{title:"自付額：阿芬不私下收", body:"紅包的邊角被小玲捏得有點皺，你把手收回來，心裡其實也心疼她。自付額依法由服務單位在服務後收取，一般戶 16%、第二類 5%、第一類 0%，不能私下減免，也不能私下接案；假日服務請家屬透過居督排班，才有紀錄與保險。"},
+ 0:{title:"阿芬站在哪裡：第一線的位置", body:"你走進門時，阿嬤的手緊緊抓著椅子扶手——你先放慢腳步，才開始說話。你的位置是到宅提供計畫內的服務；排班與派案找居家督導，計畫調整找個管人員，評估定等級是照管專員，復能與護理指導是醫事人員。"},
+ 3:{title:"阿芬不私下收：自付額依法收取", body:"紅包的邊角被小玲捏得有點皺，你把手收回來，心裡其實也心疼她。自付額依法由服務單位在服務後收取，一般戶 16%、第二類 5%、第一類 0%，不能私下減免，也不能私下接案；假日服務請家屬透過居督排班，才有紀錄與保險。"},
  4:{title:"輔具也保護照服員的腰", body:"洗澡椅高度、扶手位置、移位腰帶這類輔具，先經評估核定再購置或租賃。輔具不只幫阿嬤安全，也保護你的腰；轉移位吃力時先回報居督討論技巧與派案，不要硬撐。"},
  5:{title:"當阿嬤說不想活：阿芬不要一個人扛", body:"這張卡是寫給照顧服務員的：先陪她說話、不批判，把食慾、睡眠、情緒變化記錄下來，通報居家督導與個管人員，請家屬陪同就醫評估；有立即危險時撥 110 或 1925 安心專線。家庭照顧者專線 0800-507272 可以轉知小玲；你自己的情緒，也要找督導說，不要一個人扛著秘密工作。"},
  7:{title:"你的觀察，能啟動調整", body:"阿嬤狀況變好或變差，你的日常觀察先回報居家督導，再由個管人員評估調整計畫、必要時申請復評。你不用在會議上評斷計畫好不好，把現場看到的吃飯、洗澡、走路與情緒說清楚，就是最重要的貢獻。"}
 },
 supervisor:{
- 0:{title:"誰是誰：居督是橋樑", body:"轉介單上寫著「怕生、說台語」，你先在派案表旁把這幾個字圈起來。居家督導負責派案、排班與督導照服員；評估定等級是照管專員，擬計畫與媒合是個管人員，到宅服務是照服員，專業問題找醫事人員。你是現場與團隊之間的橋樑。"},
+ 0:{title:"居督是橋樑：現場與團隊之間", body:"轉介單上寫著「怕生、說台語」，你先在派案表旁把這幾個字圈起來。居家督導負責派案、排班與督導照服員；評估定等級是照管專員，擬計畫與媒合是個管人員，到宅服務是照服員，專業問題找醫事人員。你是現場與團隊之間的橋樑。"},
  4:{title:"狀況改變：居督先彙整再回報", body:"阿芬傳來的訊息你看了兩遍：阿嬤走路穩了，夜裡如廁還是要人陪。居督不能自行變更核定額度與計畫；把第一線觀察彙整回報個管人員，討論調整服務組合，必要時申請復評，計畫才能跟著個案走。"},
- 6:{title:"自付額：明細說清楚，不私下打折", body:"自付額是法定部分負擔：一般戶 16%、第二類 5%、第一類 0%，特約單位不得任意減免。居督要出示服務明細逐項說明；家屬經濟困難時，協助了解福利身分或連結社福資源，而不是私下打折。"},
+ 6:{title:"明細說清楚：自付額不私下打折", body:"自付額是法定部分負擔：一般戶 16%、第二類 5%、第一類 0%，特約單位不得任意減免。居督要出示服務明細逐項說明；家屬經濟困難時，協助了解福利身分或連結社福資源，而不是私下打折。"},
  7:{title:"跨單位會議：每個人帶什麼來", body:"照管專員帶來等級與額度，個管人員帶來計畫目標，醫事人員帶來專業評估；居家督導帶來第一線服務觀察與家屬的排班需求。把現場的真實狀況帶進會議，服務才不會各做各的。"}
 },
 casemgr:{
  0:{title:"等級到手，計畫才開始", body:"評估資料裡「洗澡需扶」四個字，你多看了一眼，先在筆記旁寫下小玲的上班時間。照管專員用 CMS 評估核定等級 2–8 級（第 1 級不符合資格）；個管人員接手後先家訪談需求與目標，再把額度排成照顧計畫。"},
- 1:{title:"四包錢：志明排優先順序", body:"餐桌上小玲把需求清單攤得滿滿的，茶都涼了她還沒發現。四包錢專款專用、不能互挪：①照顧及專業服務每月 10,020–36,180 元（阿嬤第 5 級是 24,100 元）②交通接送每月約 1,680–2,400 元 ③輔具及居家無障礙三年 4 萬元 ④喘息每年 32,340 或 48,510 元。個管的功力，是依目標排優先順序。"},
+ 1:{title:"志明排優先順序：四包不能互挪", body:"餐桌上小玲把需求清單攤得滿滿的，茶都涼了她還沒發現。四包錢專款專用、不能互挪：①照顧及專業服務每月 10,020–36,180 元（阿嬤第 5 級是 24,100 元）②交通接送每月約 1,680–2,400 元 ③輔具及居家無障礙三年 4 萬元 ④喘息每年 32,340 或 48,510 元。個管的功力，是依目標排優先順序。"},
  2:{title:"媒合時，誰負責什麼", body:"個管人員媒合居家、日照、專業、交通與輔具等 B 單位，並確認時段銜接與服務品質；居家督導負責派案排班，照服員到宅服務，醫事人員提供專業服務。家屬參與決策，不必自己跑窗口。"},
  4:{title:"想換單位，先找個管", body:"家屬有選擇服務單位的權利。個管先了解是排班、品質還是溝通問題，能改善的先改善；決定更換時協助媒合新單位、安排交接，確保服務不中斷。"},
  5:{title:"喘息要主動排進計畫", body:"追蹤時不只看個案，也要看照顧者。喘息每年 32,340 元（2–6 級）或 48,510 元（7–8 級），可選居家、日照或機構住宿喘息；再連結 0800-507272 與照顧者支持據點，計畫才不會垮在照顧者身上。"},
@@ -649,19 +719,92 @@ casemgr:{
  7:{title:"照顧者支持，也是計畫的一部分", body:"從個管的位置看，家庭照顧者專線 0800-507272、支持服務據點與家庭照顧假，都是計畫要主動連結的資源。個案與家屬的目標，永遠是照顧計畫的核心。"}
 },
 medical:{
- 0:{title:"誰是誰：治療師在團隊的位置", body:"醫事人員提供復能、護理指導等專業服務，目標是讓個案恢復自立；評估定等級是照管專員，擬計畫與媒合是個管人員，排班是居家督導，日常照顧是照服員。你的訓練要能被團隊接續下去。"},
+ 0:{title:"治療師在團隊的位置：專業服務找誰", body:"醫事人員提供復能、護理指導等專業服務，目標是讓個案恢復自立；評估定等級是照管專員，擬計畫與媒合是個管人員，排班是居家督導，日常照顧是照服員。你的訓練要能被團隊接續下去。"},
  1:{title:"浴室先安全，訓練才開始", body:"你蹲下來摸了摸地板，濕滑又冰涼，阿嬤扶牆的手還在微微發抖。扶手、防滑、洗澡椅這類輔具及居家無障礙，先經輔具評估人員評估核定（三年 4 萬元額度），到特約單位購置、多採代償墊付。環境安全了，復能訓練才站得穩。"},
  4:{title:"輔具選合適，不選最貴", body:"輔具依個案功能與目標選擇，經輔具評估確認規格與補助。太早用輪椅可能讓步行能力退化；合適的助行器反而促進活動。選對輔具，是自立生活的加速器。"},
- 6:{title:"四包錢：專業服務從哪一包來", body:"小玲看著月曆，數你一個月能來的日子，手指停在那幾個圈圈上。從醫事人員的位置看：你的專業服務和居家、日照同屬第一包「照顧及專業服務」（每月 10,020–36,180 元，依等級），次數依計畫核定，所以日常練習更重要；交通接送、輔具及居家無障礙、喘息是另外三包，專款專用、不能互挪。"},
+ 6:{title:"專業服務從哪一包來：醫事人員看額度", body:"小玲看著月曆，數你一個月能來的日子，手指停在那幾個圈圈上。從醫事人員的位置看：你的專業服務和居家、日照同屬第一包「照顧及專業服務」（每月 10,020–36,180 元，依等級），次數依計畫核定，所以日常練習更重要；交通接送、輔具及居家無障礙、喘息是另外三包，專款專用、不能互挪。"},
  7:{title:"結案回報與下一個目標", body:"專業服務告一段落，要評估成效、回報個管人員，留下居家練習與追蹤建議；個案狀況改變時，由個管評估調整計畫或申請復評。進步被記錄下來，下一個目標才訂得出來。"}
 }
+,
+assessor:{
+ 0:{title:"怡君接的單：申請進照管中心", body:"申請單上「洗澡需扶」四個字，你多看了一眼。家屬打 1966 或經醫院出院準備小組轉介後，照管中心派照管專員到宅評估；先在電話裡確認基本狀況、約好時間，並請家屬在場、備好用藥與就醫資料，評估才準確。"},
+ 2:{title:"怡君這樣看評估：不是考試", body:"照管專員用照顧管理評估量表（CMS）看吃飯、洗澡、如廁、走路等日常生活功能，也看認知、情緒與家庭支持，核定長照需要等級 2–8 級；第 1 級未失能不符合補助資格。觀察、詢問、家屬補充三者對照，不逞強也不誇大。評估資料會帶回照管中心依量表核定等級，再通知家屬結果與下一步，不會當場定級；核定後由個管人員接手排照顧計畫。"},
+ 4:{title:"怡君說明額度：核定的不是現金", body:"核定的是額度、不是現金：①照顧及專業服務（每月 10,020–36,180 元，依等級；林阿嬤第 5 級是 24,100 元）②交通接送（每月約 1,680–2,400 元）③輔具及居家無障礙（三年 4 萬元）④喘息服務（每年 32,340 或 48,510 元）。四包專款專用、不能互挪，之後由個管人員排成照顧計畫。"},
+ 5:{title:"怡君交棒給誰：評估之後找個管", body:"照管專員評估定等級；個管人員（A單位）擬照顧計畫、媒合服務；居家督導（B單位）派案排班；照顧服務員到宅服務；醫事人員提供專業服務；出院銜接找醫院出院準備小組，失智諮詢找共照中心。交接時把目標、風險與家庭狀況說清楚，家屬就不用重講一遍。"},
+ 6:{title:"復評：進步了也能調整", body:"個案功能變好或變差，可聯繫個管人員或照管中心申請重新評估，調整等級與計畫。復評不是把服務收走，而是讓額度對準現在的需求；對核定有疑問，先向照管中心詢問評估依據。"},
+ 7:{title:"怡君會提醒：照顧者別硬撐", body:"評估時不只看個案，也看照顧者撐不撐得住。家庭照顧者關懷專線 0800-507272（週一至週五 9:00–18:00）、各縣市家庭照顧者支持服務據點，都是照管專員會主動提醒家屬的資源。"}
+},
+discharge:{
+ 0:{title:"住院就能先銜接：不用等回家", body:"不用等出院回家才手忙腳亂：住院期間找醫院出院準備小組，評估出院後的照顧需求，轉介照管中心安排評估，讓長照服務在回家前後接上；也可以直接打 1966 申請。"},
+ 1:{title:"雅婷先盤點：家人不用全扛", body:"家庭會議先盤點：誰能照顧、誰要上班、夜裡誰陪。家庭照顧者關懷專線 0800-507272（週一至週五 9:00–18:00）、支持服務據點與家庭照顧假，都是出院前就該讓家屬知道的資源，不要預設某個家人辭職全扛。"},
+ 2:{title:"雅婷負責銜接：出院後找誰", body:"醫院出院準備小組評估出院需求、轉介長照；照管專員到宅（或出院前）評估定等級；個管人員擬計畫媒合服務；居家督導排班派案；照服員到宅服務；醫事人員提供專業服務。出院準備的任務，是讓這條鏈在回家那天就接得上。"},
+ 4:{title:"輔具先評估，回家才安全", body:"洗澡椅、扶手、助行器先經輔具評估人員評估核定，再到特約單位購買或租賃，多數採代償墊付、只付自付額。出院前先確認浴室環境與動線，回家第一天洗澡才不冒險。"},
+ 5:{title:"雅婷出院前先講清：回家前算費用", body:"長照補助是四包專款專用的額度、不是現金：①照顧及專業服務（每月 10,020–36,180 元，依等級）②交通接送（每月約 1,680–2,400 元）③輔具及居家無障礙（三年 4 萬元）④喘息服務（每年 32,340 或 48,510 元）。一般戶自付 16%，出院前先講清楚，家屬才排得出計畫。"},
+ 6:{title:"出院後追蹤：服務有沒有到位", body:"出院後追蹤電話確認：服務開始了嗎、照護技巧還順嗎、回診交通安排好了嗎？狀況改變時聯繫個管人員調整計畫，必要時申請復評。出院準備不是送到門口就結束。"}
+},
+dementiaMgr:{
+ 0:{title:"佳蓉陪你確診：疑似失智先檢查", body:"疑似失智先別自己嚇自己，也別當成老化拖著。失智共同照護中心協助安排就醫診斷、說明檢查流程，確診後提供個案管理與照護諮詢，再轉介社區據點與長照服務。失智症關懷專線 0800-474-580（週一至週五 9:00–21:00）。"},
+ 2:{title:"失智也能申請長照：佳蓉轉介評估", body:"失智者身體看似還好，但需要看顧、提醒與陪同，這些都算照顧需求。轉介照管中心做 CMS 評估，依認知與日常生活功能核定等級 2–8 級。轉介後要等照管中心聯絡約評估時間，核定結果再以通知告知；等級確定後，個管人員才會排照顧計畫。等待期間先把看顧、安全與回診安排好，有問題隨時找共照中心。"},
+ 3:{title:"佳蓉這樣介紹據點：不是把人送走", body:"據點提供認知促進、緩和失智課程與安全看視，照顧者有支持團體與照顧訓練課程。由共照中心轉介；據點名額有限，通常要先登記排隊、等通知試上，不是申請完馬上就能進去。先試上、慢慢熟悉，據點不是把人送走，是讓他有地方去、讓照顧者有時間喘口氣。"},
+ 4:{title:"佳蓉的安全計畫：走失預防這樣做", body:"愛心手鍊向戶籍地縣市政府社會局（處）或區公所申請，警察局可做指紋捺印建檔，口袋放緊急聯絡卡，並讓鄰里與常去的店家知道。傍晚躁動想出門時，先陪走一段、轉移注意；真的走失立刻報警，不用等 24 小時。"},
+ 5:{title:"情緒行為症狀：先理解，再處理", body:"傍晚躁動、懷疑東西被偷、重複問同一句話，是失智常見的情緒行為症狀。先不爭辯、順著情緒回應，檢查是不是餓了、痛了、想上廁所；規律作息與白天活動有幫助，症狀明顯時回診請醫師評估。"},
+ 6:{title:"給淑芬的假：佳蓉排喘息", body:"喘息讓主要照顧者休息：居家、日間照顧或機構住宿喘息都可以，每年額度 32,340 元（2–6 級）或 48,510 元（7–8 級）。再加上據點的照顧者支持團體與 0800-507272，照顧者先穩住，照顧才走得久。"},
+ 7:{title:"提前規劃：趁他還能表達", body:"失智照顧要提前談：財產與重要文件整理、意定監護或輔助宣告的諮詢、預立醫療決定，都趁他還能表達意願時慢慢談，必要時諮詢律師與法院。狀況改變時，也可申請復評調整長照計畫。"}
+},
+dementiaFamily:{
+ 0:{title:"淑芬的第一步：鑰匙在冰箱裡", body:"鑰匙放進冰箱、同一句話問五遍，不一定只是老化。先到神經內科或精神科檢查，或找失智共同照護中心協助安排確診；越早知道，越能提前規劃。失智症關懷專線 0800-474-580（週一至週五 9:00–21:00）。"},
+ 1:{title:"失智照顧找誰：淑芬的窗口地圖", body:"失智共照中心協助確診、個案管理與照護諮詢；失智社區服務據點上認知促進課程、辦照顧者支持團體；長照評估找照管專員（打 1966）；照顧計畫找個管人員。淑芬不用自己跑窗口，共照中心個管師會陪你連結。"},
+ 3:{title:"需要看顧也算需求：淑芬的評估日", body:"明德走路還穩，但會忘記關瓦斯、出門找不到路。CMS 評估看的不只是身體，也看認知與需要看顧的程度，核定等級 2–8 級。評估完要等核定通知，不會當場知道等級；通知來了，個管人員才依額度排計畫。評估時把日常狀況照實、具體地說，等待期間有疑問打 1966 或問共照中心。"},
+ 4:{title:"淑芬的據點時光：他下棋、我喘口氣", body:"據點有認知促進、緩和失智課程與安全看視，照顧者有支持團體與照顧訓練。據點名額有限，要先登記排隊、等通知試上，不是核定完馬上就能進去；先陪他試上幾次、從他喜歡的活動開始；他在據點的兩小時，就是你買菜、看醫生、喘口氣的時間。"},
+ 5:{title:"淑芬的三重守護：預防他找不到路", body:"向戶籍地縣市政府社會局（處）或區公所申請愛心手鍊，帶他到警察局做指紋捺印建檔，口袋放緊急聯絡卡，讓鄰居和巷口店家知道。真的走失立刻報警，不用等 24 小時。"},
+ 6:{title:"淑芬也需要睡覺：喘息不是丟下他", body:"夜裡起來找東西、傍晚躁動，是失智常見的情緒行為症狀；先安撫、不爭辯，規律作息有幫助，嚴重時回診評估。喘息服務每年 32,340 元（第 4 級）能安排居家或日照喘息，讓你睡個好覺——休息不是丟下他。"},
+ 7:{title:"狀況變了：復評與調整", body:"失智是慢慢變化的路：功能或行為改變時，聯繫個管人員調整計畫，必要時申請復評；共照中心個管師會陪你看每個階段需要什麼。提前談財產、意定監護與醫療決定，也趁他還能表達的時候。"}
+}
+
 };
 
+
+/* ================= 資料：三種「管」分工對照表 =================
+   同一份資料用在求助區（完整版）與相關知識卡（精簡版）：
+   每條故事線各一張——「誰是誰」卡，失智共照線沒有該卡，改附在失智確診卡。 */
+const COMPARE_ROWS = [
+  {role:"照管專員", org:"縣市照顧管理中心", color:"#3d7ea6",
+   duty:"<b>評估與核定等級</b>：到宅評估功能，核定長照需要等級與額度；評估完成後，<b>交棒給個管人員</b>。",
+   first:"還沒申請長照、想知道符不符合資格或等級多少——先打 <b>1966</b>，由照管中心派專員評估。"},
+  {role:"個管人員", org:"社區整合型服務中心（A單位）", color:"#0e6b62",
+   duty:"<b>擬定照顧計畫、連結服務、追蹤</b>：把核定的額度排成計畫，媒合居家、日照、專業、喘息等單位，並持續追蹤調整。",
+   first:"等級已經核定，要開始排服務；或計畫想調整、想換服務單位——找個管人員。"},
+  {role:"失智共照中心個管師", org:"失智共同照護中心（多設在醫院）", color:"#8e6bb5",
+   duty:"專注<b>失智確診後的就醫協助</b>（也協助疑似個案完成確診）、<b>轉介與社區資源串接、照顧者支持</b>。<b>不取代長照評估</b>——長照等級仍由照管專員評估核定。",
+   first:"疑似或已確診失智，需要就醫協助、社區據點或照顧者支持資源——找共照中心個管師；同時要申請長照服務，仍打 1966 走評估。"}
+];
+const COMPARE_CARD_KEYS = new Set([
+  "case:2","family:1","caregiver:0","supervisor:0","casemgr:2",
+  "medical:0","assessor:5","discharge:2","dementiaMgr:0","dementiaFamily:1"
+]);
+function compareHTML(mini){
+  const rows = COMPARE_ROWS.map(r=>`
+      <tr>
+        <th scope="row"><span class="role-chip" style="--role-color:${r.color}">${r.role}</span><span class="org">${r.org}</span></th>
+        <td class="duty" data-label="主責">${r.duty}</td>
+        <td data-label="先找他">${r.first}</td>
+      </tr>`).join("");
+  return `<div class="compare${mini?" compare--mini":""}">
+    <h4 class="compare-title">三種「管」，先找誰？分工對照表</h4>
+    ${mini?"":`<p class="compare-sub">名字很像，分工完全不同。先分清這三個，就不會打錯電話、等錯人。</p>`}
+    <table aria-label="照管專員、個管人員、失智共照中心個管師分工對照表">
+      <thead><tr><th scope="col">角色</th><th scope="col">主責什麼</th><th scope="col">什麼時候先找他</th></tr></thead>
+      <tbody>${rows}
+      </tbody>
+    </table>
+    <p class="compare-flow">一句話記住：<b>評估找照管專員 → 計畫找個管人員</b>；失智找共照中心個管師陪跑，但長照評估還是走 <b>1966</b>。</p>
+  </div>`;
+}
 
 /* ================= 資料：首頁 ================= */
 const JOURNEY = [
   {t:"發現需求", d:"洗澡、走路、吃飯開始需要人幫忙", who:"個案・家屬"},
-  {t:"打 1966", d:"申請長照服務，或住院時找出院準備轉介", who:"1966 專線"},
+  {t:"打 1966", d:"申請長照服務，或住院時找出院準備轉介；失智疑慮找共照中心", who:"1966・出院準備・共照中心"},
   {t:"到宅評估", d:"照管專員評估功能，核定等級 2–8 級", who:"照管專員"},
   {t:"擬照顧計畫", d:"依四包錢額度，排定需要的服務", who:"個管人員"},
   {t:"開始服務", d:"居家、日照、專業、喘息、輔具、交通", who:"居督・照服員・醫事"},
@@ -673,7 +816,9 @@ const WHO = [
   {char:"judu", org:"居家式服務單位（B單位）", d:"負責派照服員、排班表、督導服務品質。照服員請假、時間要改、對服務有意見，第一個找他。", find:"改時間、換人員、服務問題 → <b>居家督導</b>"},
   {char:"afen", org:"居家式服務單位（B單位）", d:"實際到家裡協助洗澡、備餐、陪同活動的人。服務內容依照顧計畫的項目進行，超出計畫的事要先回報督導。", find:"當天服務細節 → <b>照服員</b>；超出計畫 → <b>居督</b>"},
   {char:"zhou", org:"專業服務單位（B單位）", d:"治療師、護理師、營養師等醫事人員，提供復能訓練、護理指導、營養與吞嚥照護等，目標是讓個案恢復自立能力。", find:"復健、傷口、營養問題 → <b>醫事人員／個管轉介</b>"},
-  {char:"xiaoling", org:"家庭照顧者", d:"照顧不是一個人的事。家屬也是團隊的一員：提供個案的生活習慣、參與計畫討論，也需要喘息與支持。", find:"照顧者快撐不住 → <b>0800-507272</b>"}
+  {char:"xiaoling", org:"家庭照顧者", d:"照顧不是一個人的事。家屬也是團隊的一員：提供個案的生活習慣、參與計畫討論，也需要喘息與支持。", find:"照顧者快撐不住 → <b>0800-507272</b>"},
+  {char:"chubei", org:"醫院出院準備小組", d:"住院期間就開始盤點出院後的照顧需求：轉介長照評估、教照護技巧、確認輔具與回診安排，讓回家第一天就接得上。", find:"住院中、快出院了 → <b>出院準備小組</b>"},
+  {char:"gongzhao", org:"失智共同照護中心", d:"協助疑似失智者完成確診，提供個案管理與照護諮詢，轉介失智社區服務據點與長照評估，陪照顧者走每個階段。", find:"忘東忘西、疑似失智 → <b>共照中心／0800-474-580</b>"}
 ];
 const PACKS = [
   {cls:"pack1", no:"第一包", t:"照顧及專業服務", d:"居家照顧、日間照顧、家庭托顧、專業服務（復能、護理指導等）都從這包扣，是最大的一包。", amt:"每月 10,020–36,180 元"},
@@ -1133,6 +1278,308 @@ medical: [
         ["叫家屬繼續自費找我訓練。",1,"後續需求先透過個管評估，是否續用長照專業服務或轉介其他資源；不要私下招攬，避免利益衝突。",0]],
   card:"reassess", lesson:"專業服務結案要回報個管；進步被看見，下一個目標才訂得出來。"}
 ]
+,
+assessor: [
+ {loc:"照顧管理中心", bg:"office", title:"接到林家的申請單", cast:["zhaozhuan","narrator"],
+  lines:[["narrator","桌上新進一張申請單：林玉蘭，78 歲，中風出院，左側無力。女兒小玲在電話那頭很急。"],
+         ["zhaozhuan","小玲您好，我是照管中心的怡君。申請收到了，我先跟您確認媽媽的狀況，再約到家裡評估的時間。"]],
+  q:"小玲問「明天就有人來幫忙洗澡嗎」，你怎麼回應？",
+  opts:[["「沒問題，明天就派人過去。」先安撫再說。",0,"不能這樣承諾。申請後要先評估核定等級，才能由個管人員排計畫、媒合服務。把流程講清楚，家屬才不會空等又失望。",-1],
+        ["說明流程：先到宅評估核定等級，再由個管排計畫，並約好評估時間。",2,"正確。順便請家屬評估當天在場，備好用藥清單與就醫資料，並先問洗澡、如廁、夜裡起床這些日常狀況，評估會更準確。",0],
+        ["「等通知就好，時間到自然會去。」",1,"太被動了。家屬正慌，先給一個明確的時間與準備事項，焦慮就少一半，評估品質也更好。",0]],
+  card:"apply", lesson:"申請後先評估、再排計畫；把流程與時間講清楚，是照管專員的第一課。"},
+
+ {loc:"林家門口", bg:"street", title:"敲門之前", cast:["zhaozhuan","ama"],
+  lines:[["narrator","你站在林家門口，聽見裡面阿嬤的聲音：「我自己可以啦，不用評估什麼……」"],
+         ["ama","小姐，你是來幹嘛的？我沒有要去住安養院喔。"]],
+  q:"阿嬤明顯戒備，你怎麼開場？",
+  opts:[["「阿嬤，我是來評估您夠不夠格申請補助的。」",0,"「夠不夠格」聽起來像考試，阿嬤只會更逞強。先建立信任，說明評估是為了配到合適的服務，讓她留在自己家裡生活。",-1],
+        ["自我介紹，說明評估是了解日常需要，讓服務配得上、住得安心。",2,"很好。配戴識別證、說明來意、邀請家屬一起談，阿嬤放下戒心，後面的評估才問得到真實狀況。",0],
+        ["直接拿出量表，一題一題開始問。",1,"效率有了，信任沒了。評估問的是生活，不是填表；先聊天、看環境，答案自然浮出來。",0]],
+  card:null, lesson:"評估先建立信任；讓個案知道評估是為了留在家裡好好生活，不是考試。"},
+
+ {loc:"林家客廳", bg:"home", title:"評估進行中", cast:["zhaozhuan","ama"],
+  lines:[["zhaozhuan","阿嬤，洗澡的時候，您都怎麼洗？"],
+         ["ama","我自己慢慢洗就可以了啦……（手卻扶著牆，站得有點晃）"]],
+  q:"阿嬤說可以，身體卻說不行，你怎麼評估？",
+  opts:[["照阿嬤說的記錄：洗澡可自理。",0,"只記表面，等級會被低估，該有的服務拿不到。評估要對照觀察、詢問與家屬補充，扶牆、站不穩都是重要訊息。",-1],
+        ["觀察動作、追問細節，再請小玲補充平常的狀況。",2,"正確。CMS 評估看吃飯、洗澡、如廁、走路等日常生活功能，也看認知、情緒與家庭支持；三方對照，核定才準確。",0],
+        ["當場宣布：「阿嬤您這樣是第 5 級。」",1,"不要當場定級。評估資料要帶回照管中心依量表核定，當場說了又變卦，家屬信任就沒了。",0]],
+  card:"cms", lesson:"評估對照觀察、詢問與家屬補充；不當場定級，核定依量表辦理。"},
+
+ {loc:"林家餐桌", bg:"home", title:"家屬的拜託", cast:["zhaozhuan","xiaoling"],
+  lines:[["xiaoling","怡君，我媽真的很辛苦……等級能不能幫我們核高一點？服務多一點，我比較放心。"],
+         ["zhaozhuan","我理解您的擔心。我把評估的依據說給您聽。"]],
+  q:"家屬拜託核高一點，你怎麼回應？",
+  opts:[["「好，我盡量幫你們爭取。」私下通融。",0,"不行。等級依量表客觀核定，通融對其他家庭不公平，也讓制度失去信任。你的把關，保護的是所有人。",-1],
+        ["說明核定依據與額度用法，提醒狀況改變可申請復評。",2,"專業又溫暖：等級怎麼來、額度怎麼用、有疑問向照管中心詢問、狀況改變申請復評——家屬聽懂了，就能安心等計畫。",0],
+        ["「規定就是規定，沒辦法。」轉身離開。",1,"原則沒錯，但話太硬。家屬拜託的背後是害怕照顧不好；把依據講清楚，比一句沒辦法更有力量。",0]],
+  card:null, lesson:"等級依量表核定、不通融；把依據與復評管道講清楚，家屬才安心。"},
+
+ {loc:"林家客廳", bg:"home", title:"核定結果說明", cast:["zhaozhuan","xiaoling"],
+  lines:[["zhaozhuan","媽媽核定長照需要等級第 5 級。接下來我說明四包錢的額度，還有誰會聯絡你們。"],
+         ["xiaoling","第 5 級……那是每個月匯錢給我們嗎？"]],
+  q:"你怎麼向小玲說明額度？",
+  opts:[["「對，每個月 24,100 元匯到帳戶。」",0,"不是現金。第一包照顧及專業服務每月額度 24,100 元，是服務的額度；用多少、付多少自付額，由個管人員排成計畫。",-1],
+        ["說明四包錢專款專用、一般戶自付 16%，並告知個管人員將聯繫排計畫。",2,"完整說明：四包分開不能互挪、自付比例、接下來個管家訪排計畫。家屬知道下一步找誰，焦慮就落地了。",0],
+        ["「詳細的之後再說，先簽名。」",1,"核定說明是家屬理解制度的關鍵時刻，跳過它，後面每個窗口都要重講一遍。",0]],
+  card:"packs", lesson:"核定後講清四包錢與自付額，並交代下一步由個管接手。"},
+
+ {loc:"照顧管理中心", bg:"office", title:"交棒給個管人員", cast:["zhaozhuan","gegan"],
+  lines:[["gegan","怡君，林阿嬤的案子轉給我了。評估時有什麼要特別注意的？"],
+         ["zhaozhuan","我把重點整理好了，正要跟你交接。"]],
+  q:"交接時，你最該傳遞什麼？",
+  opts:[["只傳等級和額度，其他讓個管自己問。",1,"數字之外，家屬要再講一遍故事，信任就耗損了。目標、風險、家庭狀況一起交接，服務才接得順。",0],
+        ["阿嬤的目標、跌倒風險、小玲的上班時間與照顧壓力。",2,"這就是好的交接：阿嬤想自己洗澡、浴室沒扶手、小玲白天上班。個管一接手就能排對計畫，家屬不用重講。",0],
+        ["提醒個管：這家很難搞，要小心。",0,"貼標籤只會讓下一個人帶著偏見進門。傳遞事實與需求，不傳情緒評價。",-1]],
+  card:"who", lesson:"交接傳遞目標、風險與家庭狀況；窗口之間接得好，家屬不用重講故事。"},
+
+ {loc:"林家客廳・三個月後", bg:"home", title:"復評申請", cast:["zhaozhuan","ama"],
+  lines:[["ama","怡君，我現在可以扶扶手自己洗澡了。可是……服務會不會就被收走了？"],
+         ["zhaozhuan","阿嬤，進步是好事。我們來看看現在需要什麼，計畫跟著調整。"]],
+  q:"阿嬤進步了，家屬怕服務被收走，你怎麼做？",
+  opts:[["「進步就不用服務了，結案。」",0,"進步不是結案的理由。重新評估現在的功能與需求，調整等級與計畫，把額度換成她現在真正需要的支持。",-1],
+        ["說明復評是調整不是懲罰，依現況重新核定與排計畫。",2,"正確。復評讓服務跟著人走：洗澡進步了，額度可以轉到日照、專業服務或喘息，陪她挑戰下一個目標。",0],
+        ["維持原等級不變，免得家屬不高興。",1,"不依現況核定，額度就用不到刀口上，也排擠其他家庭。誠實評估、講清理由，才是長久的信任。",0]],
+  card:"reassess", lesson:"復評是調整、不是懲罰進步；服務要跟著個案的現況走。"},
+
+ {loc:"社區街道", bg:"street", title:"下一個家庭", cast:["zhaozhuan","narrator"],
+  lines:[["narrator","離開林家，你的手機又響了：下一個申請案，是一位照顧失智先生的太太，聲音很疲憊。"],
+         ["zhaozhuan","您好，我是照管中心的怡君。我們先慢慢說，您先生平常的狀況……"]],
+  q:"回顧這趟評估之路，你最大的體會是？",
+  opts:[["「評估就是把量表填完，蓋章核定。」",1,"量表只是工具。你敲開的每一扇門後面，都是一個怕麻煩家人、怕撐不下去的家；先聽懂人，數字才有意義。",0],
+        ["「評估是開門：讓對的服務，進到對的家。」",2,"正是如此。從申請單上的「洗澡需扶」，到阿嬤自己走到巷口——你核定的不只是等級，是一個家庭繼續生活下去的機會。",1],
+        ["「家屬都很難搞，防著點就好。」",0,"家屬的急與拜託，背後多半是害怕。把流程講清楚、依據說明白，多數家庭都會成為合作的夥伴。",-1]],
+  card:"support", lesson:"照管專員是長照的守門人，也是開門的人；評估的終點是家庭的生活。"}
+]
+,
+discharge: [
+ {loc:"醫院病房", bg:"hospital", title:"出院倒數三天", cast:["chubei","xiaoling"],
+  lines:[["narrator","林玉蘭阿嬤中風住院，醫師說三天後可以出院。女兒小玲站在床邊，手機裡是公司訊息和孩子的接送提醒。"],
+         ["chubei","小玲您好，我是醫院出院準備小組的雅婷。媽媽三天後出院，我們先一起把回家後的生活排一排，您不用一個人想。"],
+         ["xiaoling","雅婷，媽媽回家之後洗澡、吃飯、回診……我一個人，真的撐得起來嗎？"]],
+  q:"出院準備的第一步，你先做什麼？",
+  opts:[["「出院當天再說，回家自然就會了。」",0,"回家才發現沒人幫忙洗澡、輔具沒準備，家屬最容易崩潰。出院準備就是在住院期間先盤點需求、銜接資源。",-1],
+        ["評估出院後照顧需求，盤點家庭支持，並啟動長照轉介。",2,"正確。先看阿嬤的功能、家裡誰能照顧、夜裡誰陪，再轉介照管中心評估，讓服務在回家前後接上。",0],
+        ["建議小玲先辭職，回家專心照顧。",1,"不要預設家人辭職。先把長照、喘息、家庭照顧假這些資源找齊，照顧與工作才可能並行。",0]],
+  card:"apply", lesson:"住院期間就啟動出院準備：盤點需求、轉介長照，回家才接得上。"},
+
+ {loc:"醫院會議室", bg:"office", title:"家庭會議", cast:["chubei","xiaoling"],
+  lines:[["chubei","我們一起把回家後的生活排排看：白天誰在、夜裡誰陪、洗澡誰幫忙。"],
+         ["xiaoling","我白天要上班，孩子也要接……我弟在外縣市，假日才能回來。"]],
+  q:"家庭支持有限，你怎麼協助規劃？",
+  opts:[["「那就全部由你負責，女兒本來就該照顧。」",0,"把照顧全壓在一個人身上，是家庭崩潰的開始。出院準備要連結長照服務與照顧者資源，分擔而不是指定犧牲者。",-1],
+        ["連結居家服務、日照與喘息，假日由弟弟輪替，並告知照顧者專線。",2,"很好的規劃：長照服務補白天、家人輪替假日、0800-507272 與支持據點陪小玲。照顧是團隊的事，不是女兒一個人的事。",0],
+        ["「那就直接送機構，比較省事。」",1,"住宿機構是選項之一，但先把居家與社區服務的組合排出來，阿嬤想回家、家屬也想陪，值得先試。",0]],
+  card:"support", lesson:"家庭會議盤點支持、連結資源；不預設某個家人全扛。"},
+
+ {loc:"醫院護理站", bg:"hospital", title:"銜接長照評估", cast:["chubei","zhaozhuan"],
+  lines:[["zhaozhuan","雅婷，林阿嬤的轉介收到了。我安排出院前先了解狀況，回家後到宅評估。"],
+         ["chubei","太好了，我把住院期間的功能變化與用藥資料整理給你。"]],
+  q:"轉介照管中心時，你要交接什麼？",
+  opts:[["只給姓名電話，其他讓他們自己問。",1,"家屬又要重講一遍。住院病程、功能狀況、家庭支持一起交接，評估才準確、銜接才快。",0],
+        ["病程、功能、家庭狀況與出院日期，讓評估與服務及時銜接。",2,"正確。出院準備小組是醫院與長照之間的橋：資料交接完整，照管專員評估順利，個管排計畫也快。",0],
+        ["等阿嬤出院一個月後再轉介，比較穩定。",0,"太晚了。回家第一週最需要服務，銜接要在出院前啟動，空窗期越短，家屬越安心。",-1]],
+  card:"who", lesson:"出院準備是醫院與長照的橋；提早轉介、完整交接，服務不空窗。"},
+
+ {loc:"醫院病房", bg:"hospital", title:"照護技巧衛教", cast:["chubei","ama"],
+  lines:[["chubei","阿嬤、小玲，我們來練習從床邊站起來、扶著走去廁所。慢慢來，我在旁邊。"],
+         ["ama","我左邊沒力，站起來會怕……"]],
+  q:"教照護技巧時，什麼方法最有效？",
+  opts:[["發一張衛教單張，回家自己看。",1,"單張有幫助，但不夠。移位、洗澡、餵藥這些事，要實際練習、回示教，回家才做得出來。",0],
+        ["示範後請小玲回示教，確認姿勢與步驟，並留下聯絡方式。",2,"正確。回示教能發現錯誤姿勢，保護阿嬤也保護小玲的腰；出院後有疑問，也知道要打給誰。",0],
+        ["「這些照服員都會，你們不用學。」",0,"照服員不是 24 小時在場。夜裡如廁、假日照顧還是家人，基本技巧一定要學會。",-1]],
+  card:null, lesson:"照護衛教要示範加回示教；家人學得會，回家才安全。"},
+
+ {loc:"醫院病房・電話旁", bg:"phone", title:"家裡準備好了嗎", cast:["chubei","xiaoling"],
+  lines:[["xiaoling","雅婷，我想先去買洗澡椅和扶手，明天就裝好。"],
+         ["chubei","先等一下，我們確認浴室環境，也看看輔具補助怎麼申請。"]],
+  q:"輔具與居家環境，你怎麼建議？",
+  opts:[["「買最貴的，安全最重要。」",0,"貴不等於合適，位置裝錯更危險。輔具先經評估核定，規格與位置對了，還能用第三包額度補助。",-1],
+        ["先確認浴室動線，協助申請輔具評估，核定後到特約單位購置。",2,"正確。第三包輔具及居家無障礙三年 4 萬元額度，多採代償墊付。先評估再買，回家第一天洗澡就安全。",0],
+        ["「回家再慢慢想，扶牆洗就好。」",1,"浴室是跌倒熱點，扶牆正是風險。出院前先把洗澡椅、扶手、防滑安排好，不要拿安全賭運氣。",0]],
+  card:"aids", lesson:"輔具先評估再購置；出院前確認居家環境，回家第一天就安全。"},
+
+ {loc:"醫院大廳", bg:"hospital", title:"出院當天", cast:["chubei","xiaoling"],
+  lines:[["narrator","出院當天，小玲手裡捏著出院文件，站在醫院大廳深吸一口氣。阿嬤已經先由家人陪著在車邊等她。"],
+         ["xiaoling","雅婷，回家之後，服務什麼時候開始？錢要怎麼算？"]],
+  q:"出院當天，你最後確認什麼？",
+  opts:[["「文件都在袋子裡，回家看就好。」",1,"家屬最慌的就是這一刻。把服務開始時間、個管聯絡方式、自付額講清楚，她才敢帶媽媽回家。",0],
+        ["確認評估與服務銜接時程、個管聯絡方式，並說明四包錢與自付額。",2,"完整的出院準備：知道誰會來、何時來、付多少、有事找誰。阿嬤回家，是團隊一起接住，不是丟回家。",0],
+        ["「有問題打醫院總機轉分機就好。」",0,"太模糊了。給明確的窗口：個管人員、照管中心 1966、照顧者專線 0800-507272，家屬才找得到人。",-1]],
+  card:"packs", lesson:"出院當天確認銜接時程與聯絡窗口；知道找誰，家屬才安心回家。"},
+
+ {loc:"醫院辦公室・電話追蹤", bg:"phone", title:"回家一週後", cast:["chubei","xiaoling"],
+  lines:[["chubei","小玲，我是雅婷。媽媽回家一週了，服務有開始嗎？洗澡還順利嗎？"],
+         ["xiaoling","照服員來了，媽媽慢慢接受了。就是夜裡起來上廁所，我還是睡不好……"]],
+  q:"追蹤發現夜裡照顧吃力，你怎麼處理？",
+  opts:[["「出院了就不歸醫院管了。」",0,"出院準備包含追蹤銜接。把狀況回報個管人員，討論喘息或服務調整，橋要搭到對岸才算完成。",-1],
+        ["記錄狀況，聯繫個管人員討論喘息與計畫調整。",2,"正確。夜裡照顧是照顧者耗竭的主因，喘息服務與計畫調整能幫上忙；你的追蹤，讓問題被看見。",0],
+        ["建議小玲晚上把媽媽綁在床上，比較安全。",0,"絕對不行。約束會造成傷害與恐慌。夜裡如廁要靠環境改善、夜燈、便盆椅與服務調整來解決。",-1]],
+  card:"reassess", lesson:"出院後追蹤服務是否到位；狀況改變，聯繫個管調整計畫。"},
+
+ {loc:"醫院走廊", bg:"hospital", title:"下一位病人", cast:["chubei","narrator"],
+  lines:[["narrator","走廊盡頭，下一位病人家屬正拿著出院通知，表情和小玲三天前一模一樣。"],
+         ["chubei","您好，我是出院準備小組的雅婷。我們先坐下來，慢慢把回家後的生活排一遍。"]],
+  q:"回顧這趟出院之路，你最大的體會是？",
+  opts:[["「出院就是把病人送到門口。」",1,"出院準備的終點不是醫院大門，是病人家裡的餐桌與浴室。銜接做得好，回家才是復原的開始。",0],
+        ["「出院不是結束，是把照顧交棒給社區團隊。」",2,"正是如此。從小玲問「我一個人撐得起來嗎」，到她知道每個窗口找誰——你搭的橋，讓林家穩穩走回家。",1],
+        ["「家屬自己會想辦法，不用管太多。」",0,"多數家屬是第一次面對照顧，慌張又自責。先陪他們盤點與連結，照顧之路就少很多眼淚。",-1]],
+  card:null, lesson:"出院準備是交棒：醫院、長照與家庭接力，回家才是復原的開始。"}
+]
+
+,
+dementiaMgr: [
+ {loc:"失智共照中心", bg:"office", title:"疑似失智的轉介", cast:["gongzhao","shufen"],
+  lines:[["narrator","王淑芬太太坐在你對面，手裡捏著一張社區篩檢單：先生明德，72 歲，記憶力異常。"],
+         ["shufen","佳蓉，他只是老了啦……一定要檢查嗎？我怕檢查出來，我們的日子就變了。"]],
+  q:"家屬抗拒確診，你怎麼陪她走第一步？",
+  opts:[["「不檢查，之後什麼資源都申請不到。」",0,"用資源威脅，只會讓她更害怕。先理解她的恐懼：確診不是貼標籤，是知道發生什麼事、提前規劃。",-1],
+        ["說明檢查流程與確診的意義，陪她一步一步安排就醫。",2,"正確。共照中心協助疑似個案完成就醫診斷：先陪家屬理解、安排神經內科或精神科檢查，確診後再連結據點與長照。",0],
+        ["「那先回家觀察一年再說。」",1,"拖延會錯過早期介入的時機。記憶問題也可能來自其他可治療原因，越早檢查，選擇越多。",0]],
+  card:"dementia", lesson:"疑似失智先陪家屬理解，再協助確診；確診是規劃的開始，不是標籤。"},
+
+ {loc:"醫院門診外", bg:"hospital", title:"確診那一天", cast:["gongzhao","shufen"],
+  lines:[["narrator","高醫師說明檢查結果：明德是輕度失智症。淑芬走出診間，在走廊的椅子上坐了很久。"],
+         ["shufen","佳蓉……他以後會不會不認得我？"]],
+  q:"確診後家屬情緒低落，你先做什麼？",
+  opts:[["立刻發一疊資源單張，叫她回去慢慢看。",1,"資訊重要，但時機不對。先陪她把情緒放下來，再一項一項說明接下來能做的事。",0],
+        ["陪她坐一會兒，說明病程與現在能做的事，約好下一次討論。",2,"很好的陪伴。失智是慢慢變化的路：藥物與非藥物治療、規律生活、據點課程、長照服務，一步一步來，她不是一個人。",0],
+        ["「不會啦，輕度而已，沒什麼好擔心的。」",0,"輕描淡寫會讓她覺得不被理解。誠實說明病程、保留希望、給具體下一步，才是支持。",-1]],
+  card:null, lesson:"確診後先陪情緒，再談資源；一步一步，家屬才走得下去。"},
+
+ {loc:"王家客廳", bg:"home", title:"連結長照服務", cast:["gongzhao","shufen"],
+  lines:[["shufen","佳蓉，他身體還很好，走路也穩。長照不是給臥床的人嗎？我們申請得到嗎？"],
+         ["gongzhao","需要看顧和提醒，也算照顧需求。我協助你們申請評估。"],
+         ["gongzhao","不過先說好：轉介後要等照管中心聯絡約評估時間，核定結果也會再通知，不是今天申請、明天就有服務。等待的這段時間，我陪你們先把日常照顧排好。"]],
+  q:"失智家庭申請長照，你怎麼協助？",
+  opts:[["「身體還好就不用申請，等嚴重再說。」",0,"等到走失或照顧者倒下就太晚了。失智者的看顧、陪同、認知促進都是需求，越早連結越好。",-1],
+        ["轉介照管中心做 CMS 評估，並提醒評估時照實說明日常狀況。",2,"正確。評估看認知與日常生活功能；轉介後先等照管中心約訪、評估，再等核定通知，之後個管人員才排計畫。等待期間，共照中心先陪家屬把看顧與安全安排好，不讓他們空等。",0],
+        ["直接幫她決定所有服務，不用評估。",1,"服務要經評估核定、依計畫安排。你的角色是陪她走流程、連結資源，不是代替她做決定。",0]],
+  card:"cms", lesson:"失智也算長照需求；申請後要等約訪與核定通知，等待期間先安排看顧，服務才配得上。"},
+
+ {loc:"失智社區服務據點", bg:"daycare", title:"第一次去據點", cast:["gongzhao","mingde"],
+  lines:[["narrator","申請後等了約訪、評估與核定通知，據點又排了些日子，才排到今天的試上。明德核定第 4 級，第一包每月 18,580 元、喘息每年 32,340 元。據點裡有音樂、有笑聲，明德站在門口，手插在口袋裡，不肯進去。"],
+         ["mingde","我又沒病，來這裡幹嘛？這是給老人家來的。"]],
+  q:"明德抗拒據點，你怎麼介紹？",
+  opts:[["「醫生說你要來上課，進去就對了。」",0,"用命令只會激起反抗。失智者保有自尊與選擇感，從他喜歡的事切入，慢慢熟悉環境。",-1],
+        ["從他喜歡的下棋和老歌切入，先參觀、試上一次看看。",2,"正確。據點有認知促進、緩和失智課程與安全看視；先試上、陪幾次，多數長輩會慢慢找到自己的位置。",0],
+        ["「不來就算了，回家看電視也一樣。」",1,"放棄太可惜。據點的社交與認知活動延緩退化，也讓淑芬有喘息時間，值得慢慢試。",0]],
+  card:"community", lesson:"據點要先登記排隊、等通知試上，從興趣切入；認知促進與社交，延緩退化也支持家屬。"},
+
+ {loc:"王家巷口・傍晚", bg:"street", title:"走失驚魂", cast:["gongzhao","shufen"],
+  lines:[["narrator","傍晚，淑芬打來電話，聲音在抖：明德說要去買報紙，一小時了還沒回來。鄰居在公園找到他，他說找不到回家的路。"],
+         ["shufen","佳蓉，我嚇死了……以後我是不是要把門鎖起來，不讓他出門？"]],
+  q:"走失事件後，你怎麼協助做安全計畫？",
+  opts:[["「對，鎖門最安全，不要讓他自己出門。」",0,"鎖門會讓他更躁動，也侵犯他的生活。安全計畫是多層守護，不是把人關起來。",-1],
+        ["申請愛心手鍊、警局指紋捺印、緊急聯絡卡，並讓鄰里知道。",2,"正確。愛心手鍊向社會局或區公所申請，警察局可做指紋捺印建檔；傍晚陪走一段、轉移注意。真的走失立刻報警，不用等 24 小時。",0],
+        ["「下次注意一點就好，應該不會再發生。」",1,"走失通常會再發生。一次驚魂就是提醒，安全措施要趁現在建立起來。",0]],
+  card:"safety", lesson:"預防走失靠多層守護：手鍊、指紋、聯絡卡與鄰里；走失立刻報警。"},
+
+ {loc:"王家客廳・黃昏", bg:"home", title:"傍晚的躁動", cast:["gongzhao","mingde"],
+  lines:[["mingde","我的錢包呢？是不是被偷走了？我要回家，這裡不是我家！"],
+         ["shufen","佳蓉，他傍晚就變這樣，我怎麼解釋他都不聽……"]],
+  q:"情緒行為症狀出現，你教淑芬怎麼應對？",
+  opts:[["「錢包在抽屜，你自己放的，講幾遍了？」跟他爭辯。",0,"爭辯只會升高衝突。他的恐懼是真的，先安撫情緒、陪他一起找，轉移注意，比講道理有用。",-1],
+        ["先安撫、不爭辯，檢查餓了痛了想如廁，並記錄發生時間回診討論。",2,"正確。傍晚躁動、懷疑被偷是常見的情緒行為症狀；規律作息、白天活動有幫助，症狀明顯時請醫師評估。",0],
+        ["叫淑芬去買鎮靜劑給他吃，比較安靜。",0,"不能自行給藥。用藥要由醫師評估，非藥物方法先行，藥物是醫師權衡後的選項。",-1]],
+  card:"dementia", lesson:"情緒行為症狀先理解再處理：安撫、不爭辯、找原因，必要時回診。"},
+
+ {loc:"失智社區服務據點", bg:"daycare", title:"照顧者也需要照顧", cast:["gongzhao","shufen"],
+  lines:[["narrator","據點的照顧者支持團體結束後，淑芬留下來，眼眶紅紅的。"],
+         ["shufen","佳蓉，我好久沒睡好覺了。可是把他交給別人，我又覺得對不起他。"]],
+  q:"照顧者快撐不住，你怎麼協助？",
+  opts:[["「你是太太，照顧他是應該的，再忍忍。」",0,"這句話最傷人。照顧者倒下，兩個人都沒人顧。喘息與支持團體，就是設計給她的。",-1],
+        ["安排喘息服務，邀請她參加支持團體與照顧訓練課程。",2,"正確。喘息每年 32,340 元額度，居家或日照喘息都可以；支持團體裡有走過同樣路的人，0800-507272 也能陪她說話。",1],
+        ["「那就送去住機構，你就輕鬆了。」",1,"住宿是選項之一，但先把喘息、據點、居家服務組合起來，壓力降下來再冷靜評估長遠安排。",0]],
+  card:"respite", lesson:"照顧者需要喘息與同伴；休息不是丟下他，是讓照顧走得久。"},
+
+ {loc:"王家客廳・三個月後", bg:"home", title:"提前規劃未來", cast:["gongzhao","shufen"],
+  lines:[["shufen","佳蓉，他現在會自己去據點下棋了。雖然還是會忘東忘西……但我好像比較不怕了。"],
+         ["gongzhao","淑芬姐，我們趁他還能表達，慢慢把未來的事也談一談。"]],
+  q:"狀況穩定後，你建議家庭提前做什麼？",
+  opts:[["「現在穩定就好，未來不用想。」",1,"失智是慢慢變化的路，趁他還能表達意願，財產、醫療決定、監護安排先談，之後才不慌亂。",0],
+        ["整理重要文件，諮詢意定監護與預立醫療，並定期追蹤調整計畫。",2,"完整的個案管理：提前規劃法律與醫療事項，狀況改變時申請復評調整服務。你陪的不只是一個病人，是一個家庭的未來。",1],
+        ["叫淑芬把財產全部過戶到自己名下，比較安全。",0,"財產處分要依法、透明，私下過戶可能引發糾紛與法律問題。建議諮詢律師，透過意定監護等制度保護他。",-1]],
+  card:"reassess", lesson:"趁他還能表達，提前規劃財產、監護與醫療決定；計畫隨狀況調整。"}
+]
+,
+dementiaFamily: [
+ {loc:"王家廚房", bg:"home", title:"鑰匙在冰箱裡", cast:["shufen","mingde"],
+  lines:[["narrator","你打開冰箱，看見一串鑰匙躺在雞蛋旁邊。明德站在客廳，第三次問你：「今天星期幾？」"],
+         ["mingde","淑芬，我的鑰匙呢？是不是你收起來了？"]],
+  q:"先生開始忘東忘西，你先做什麼？",
+  opts:[["「老了都這樣啦，不用大驚小怪。」繼續觀察就好。",0,"記憶問題不一定只是老化，也可能是失智或其他可治療原因。越早檢查，越能提前規劃、延緩退化。",-1],
+        ["記錄他的變化，安排神經內科檢查，或找失智共照中心諮詢。",2,"正確的第一步。把忘東忘西、重複問、迷路這些狀況記下來，就醫時給醫師看；共照中心能協助安排確診。",0],
+        ["每天考他：「我昨天說什麼？你記得嗎？」",1,"考問只會讓他挫折、逃避。記錄變化、溫和陪伴，比測驗更能幫助醫師判斷。",0]],
+  card:"dementia", lesson:"忘東忘西不只是老化；記錄變化、就醫檢查，越早越好。"},
+
+ {loc:"醫院神經內科門診", bg:"hospital", title:"聽見診斷那天", cast:["shufen","doctor"],
+  lines:[["doctor","王太太，檢查結果顯示，先生是輕度失智症。我們會用藥物和非藥物治療一起陪他，延緩退化。"],
+         ["shufen","醫生……他以後會不會不認得我？我們的日子，要怎麼過下去？"]],
+  q:"聽見診斷，你先問哪件事？",
+  opts:[["「有沒有特效藥，吃了就會好？」",0,"目前沒有治癒失智的特效藥，誇大的偏方更要小心。藥物與認知訓練、規律生活一起，能延緩退化、維持功能。",-1],
+        ["「接下來我們可以做什麼？有哪些資源可以幫我們？」",2,"問對了。失智共照中心個管師會陪你們：連結社區據點、申請長照評估、照顧者支持，一步一步來，你不是一個人。",0],
+        ["什麼都不問，回家自己想辦法。",1,"情緒需要時間，但資源越早連結越好。把疑問寫下來，下次回診或問共照中心個管師都可以。",0]],
+  card:"who", lesson:"確診後連結共照中心與長照資源；一步一步規劃，不用獨自承受。"},
+
+ {loc:"王家客廳・電話旁", bg:"phone", title:"跟孩子們說", cast:["shufen","narrator"],
+  lines:[["narrator","兒子在外縣市工作，女兒嫁到鄰近城市。你握著電話，猶豫要不要告訴他們爸爸的診斷。"],
+         ["shufen","孩子們都忙……這種事，我自己處理就好，不要讓他們擔心。"]],
+  q:"要不要告訴孩子們，你怎麼決定？",
+  opts:[["先瞞著，等嚴重了再說。",0,"瞞著只會讓你獨自扛，也錯過孩子參與規劃的時機。失智照顧是長路，家人越早知道，越能分工。",-1],
+        ["告訴孩子們診斷與現況，一起討論分工與未來規劃。",2,"正確。誰陪回診、誰假日輪替、財產與醫療決定怎麼談，家人一起面對，你的擔子就輕一半。",0],
+        ["把所有照顧都交給孩子，你退出。",1,"你是最了解他的人，你的陪伴無可取代；但分工是必要的，不要全扛，也不要全放。",0]],
+  card:null, lesson:"失智照顧不要獨自扛；讓家人知道、一起分工與規劃。"},
+
+ {loc:"王家客廳", bg:"home", title:"長照評估日", cast:["shufen","zhaozhuan"],
+  lines:[["zhaozhuan","淑芬姐，我是照管中心的怡君。今天評估明德大哥的日常生活狀況，您平常觀察到的都可以說。"],
+         ["shufen","他走路還很穩，就是會忘記關瓦斯、出門找不到路……這樣申請得到嗎？"],
+         ["zhaozhuan","申請得到，我們今天先評估。核定結果不會今天就出來，照管中心會再通知您，之後個管人員才會聯絡排計畫。這段等待時間，有問題先打 1966 或找佳蓉。"]],
+  q:"評估時，你怎麼說明先生的狀況？",
+  opts:[["「他身體很好，應該不用服務。」",0,"身體好不等於沒需求。需要看顧、提醒、陪同，都是照顧需求；輕描淡寫，等級會被低估。",-1],
+        ["具體說明：忘記關瓦斯、重複問、傍晚躁動、需要人陪。",2,"這樣最好。CMS 評估看認知與日常生活功能；今天評估完，還要等核定通知，之後個管人員才排據點、居家服務與喘息。等待期間先把瓦斯安全與陪同安排好，不用自己空等猜測。",0],
+        ["「你直接問他，他說了算。」",1,"他的意願重要，但他可能說自己都很好。你的日常觀察，是評估的重要依據。",0]],
+  card:"cms", lesson:"需要看顧也算需求；評估照實、具體地說，評估完等核定通知，服務才配得上。"},
+
+ {loc:"失智社區服務據點", bg:"daycare", title:"據點第一天", cast:["shufen","mingde"],
+  lines:[["narrator","核定通知寄到後，又等據點排到名額，才輪到今天試上。明德核定第 4 級，第一包每月 18,580 元。"],
+         ["mingde","淑芬，這裡是幹嘛的？我不要來，我要回家。"],
+         ["shufen","明德，我們先看看嘛……（把他放在這裡，我是不是很狠心？）"]],
+  q:"先生抗拒據點，你怎麼做？",
+  opts:[["「好啦好啦，回家回家。」立刻放棄。",0,"第一次抗拒很常見，放棄太可惜。據點的認知課程與社交延緩退化，也讓你有喘息時間，值得慢慢試。",-1],
+        ["陪他參觀、從下棋和老歌開始，先試上幾次再決定。",2,"很好的做法。從他喜歡的活動切入、你在旁陪幾次，他慢慢找到自己的位置，你也能安心去買菜、看醫生。",0],
+        ["偷偷溜走，讓據點人員處理。",1,"突然發現你不見，他會更焦慮。好好道別、約好來接的時間，信任感建立起來，他才願意再來。",0]],
+  card:"community", lesson:"據點要先登記排隊、等通知試上，從興趣切入；他在據點的時間，也是你的喘息。"},
+
+ {loc:"王家巷口・傍晚", bg:"street", title:"找不到回家的路", cast:["shufen","mingde"],
+  lines:[["narrator","傍晚他說要去買報紙，一小時沒回來。鄰居在公園找到他，他站在路口，說找不到回家的路。"],
+         ["mingde","淑芬……我剛剛，好像迷路了。"]],
+  q:"走失驚魂後，你先做什麼？",
+  opts:[["把門鎖起來，以後不讓他出門。",0,"鎖門會讓他更躁動，也剝奪他的生活。安全靠多層守護：手鍊、指紋、聯絡卡、鄰里守望。",-1],
+        ["申請愛心手鍊、警局指紋捺印，口袋放聯絡卡，讓鄰居知道。",2,"正確。愛心手鍊向社會局或區公所申請，警察局做指紋捺印建檔；傍晚陪他走一段。真的走失立刻報警，不用等 24 小時。",0],
+        ["罵他一頓，讓他記住不要亂跑。",1,"他不是故意的，責罵只會讓他害怕、自責。抱抱他，把安全措施做起來，比責罵有用。",-1]],
+  card:"safety", lesson:"預防走失靠多層守護；走失立刻報警，責罵不如預防。"},
+
+ {loc:"王家臥室・深夜", bg:"home", title:"夜裡不睡的人", cast:["shufen","mingde"],
+  lines:[["narrator","凌晨兩點，明德又起來翻抽屜，說要找他的證件。你坐在床邊，眼睛睜不開。"],
+         ["mingde","我的證件呢？是不是被偷走了？"]],
+  q:"夜裡躁動、你也快累垮，你怎麼做？",
+  opts:[["跟他爭辯：「證件在抽屜，講幾遍了！」",0,"爭辯只會讓兩個人都更激動。他的恐懼是真的，先安撫、陪他一起找，轉移注意。",-1],
+        ["安撫陪找，白天增加活動與據點課程，並申請喘息讓自己休息。",2,"正確。規律作息、白天活動有助夜裡安睡；症狀明顯回診評估。喘息服務每年 32,340 元，讓你睡個好覺。",1],
+        ["咬牙撐下去，太太照顧先生是應該的。",0,"撐到倒下，兩個人都沒人顧。0800-507272、支持團體、喘息服務，都是為你準備的。",-1]],
+  card:"respite", lesson:"情緒行為症狀先安撫不爭辯；照顧者也要睡覺，喘息不是丟下他。"},
+
+ {loc:"王家客廳・三個月後", bg:"home", title:"他還是他", cast:["shufen","mingde"],
+  lines:[["narrator","三個月後，明德會自己去據點下棋，回家還哼著老歌。鑰匙偶爾還是放錯地方，但你已經知道要找誰。"],
+         ["mingde","淑芬，今天下棋我贏了。晚上我們去巷口吃麵，好不好？"]],
+  q:"回顧這三個月，你最大的體會是？",
+  opts:[["「他還是他，只是需要有人陪他慢慢來。」",2,"正是如此。從鑰匙在冰箱裡的慌張，到據點、喘息、共照中心陪你們走——失智改變了生活，但沒有帶走他這個人。",1],
+        ["「早知道就早點檢查，不用自己怕那麼久。」",2,"很多家屬都這樣說。越早確診、越早連結資源，規劃的空間就越大，照顧之路也越不孤單。",1],
+        ["「希望他快點全好，我就不用再管了。」",1,"失智是慢慢變化的路，沒有全好的一天；但你已經建立了團隊與節奏，狀況改變就調整計畫，一步一步陪他走。",0]],
+  card:"reassess", lesson:"失智照顧是長路：會找資源、會休息、提前規劃，陪他慢慢來。"}
+]
+
 };
 /* 每幕在抉擇前多一句心裡話或感官細節：幽默與溫度來自人的感受，不新增場景、不加 NPC 吐槽。 */
 const SCENE_HEART = {
@@ -1196,6 +1643,48 @@ medical:[
  ["zhou","（心想）月曆上圈起來的日子不多，小玲把練習表貼在冰箱上，邊角壓得平平的。"],
  ["zhou","（心想）豆漿攤的蒸氣裡，阿嬤回頭對我笑。這一步，是她自己走到的。"]
 ]
+,
+assessor:[
+ ["zhaozhuan","（心想）申請單上「洗澡需扶」四個字，我多看了一眼。電話那頭小玲的聲音，聽起來好幾天沒睡好了。"],
+ ["zhaozhuan","（心想）門裡傳來阿嬤的聲音，帶著戒備。我把識別證扶正，先讓她看清楚我是誰。"],
+ ["zhaozhuan","（心想）阿嬤扶牆的手微微發抖，嘴上卻說沒問題。我把這一幕，輕輕記進評估裡。"],
+ ["zhaozhuan","（心想）小玲的手一直搓著衣角。她拜託的不是數字，是怕自己照顧不好媽媽。"],
+ ["zhaozhuan","（心想）我把四包錢一包一包畫在紙上，小玲的眉頭，慢慢鬆開了。"],
+ ["zhaozhuan","（心想）交接表上，我把阿嬤想自己洗澡的心願，寫在最上面那一行。"],
+ ["ama","（心想）怡君說進步是好事，我扶著扶手的手，好像更有力氣了。"],
+ ["zhaozhuan","（心想）手機又響了，下一扇門後面，也是一個家庭。我深吸一口氣，接起電話。"]
+],
+discharge:[
+ ["chubei","（心想）小玲站在床邊，手機一直震。她問的那句話，我聽過很多次，每次都心疼。"],
+ ["chubei","（心想）會議室的白板上，我把白天、夜裡、假日一格一格畫出來，讓照顧不再只壓在一個人身上。"],
+ ["chubei","（心想）轉介單送出去的那一刻，我在心裡默念：要接上啊，不要讓他們回家等不到人。"],
+ ["ama","（心想）雅婷的手穩穩扶著我，小玲在旁邊學。原來站起來，要這樣慢慢來。"],
+ ["chubei","（心想）電話那頭，小玲已經在查洗澡椅的價格了。先評估再買，才不會花冤枉錢。"],
+ ["chubei","（心想）阿嬤捏著出院文件的手慢慢放鬆了。知道誰會來、何時來，回家就不可怕了。"],
+ ["chubei","（心想）電話裡小玲打了個哈欠。夜裡那一趟，我要幫她想辦法。"],
+ ["chubei","（心想）走廊盡頭那位家屬的表情，和三天前的小玲一模一樣。我走過去，先陪她坐下來。"]
+],
+dementiaMgr:[
+ ["gongzhao","（心想）淑芬捏著篩檢單的邊角，捏得都皺了。她怕的不是檢查，是日子從此不一樣。"],
+ ["gongzhao","（心想）診間外的走廊很安靜，淑芬盯著自己的手。我陪她坐著，先不說話。"],
+ ["gongzhao","（心想）王家客廳的相框裡，是他們年輕時的合照。申請送出去了，接下來要等約評估、等核定通知——等待最磨人，我得陪淑芬把這段日子排好，不要讓她覺得被丟下。"],
+ ["mingde","（心想）等了這麼久才排到試上，裡面有下棋的聲音，還有老歌……進去看看，好像也沒那麼丟臉。"],
+ ["gongzhao","（心想）電話那頭淑芬的聲音還在抖。等評估、等核定、等據點名額的那幾週，她都撐過來了；這次先讓她把眼淚擦乾，我們再一項一項把安全做起來。"],
+ ["gongzhao","（心想）黃昏的光斜斜照進客廳，明德的手緊抓著口袋。他的害怕，是真的。"],
+ ["gongzhao","（心想）支持團體散場後，淑芬留下來。有些話，要等大家都走了才說得出口。"],
+ ["gongzhao","（心想）明德哼著老歌去下棋，淑芬在門口揮手。提前規劃，是給未來的禮物。"]
+],
+dementiaFamily:[
+ ["shufen","（心想）冰箱裡的鑰匙冰冰的，我站在廚房，忽然有點想哭。他以前，從來不會這樣。"],
+ ["shufen","（心想）醫師的話我聽進去了，又好像沒聽進去。走出診間，我先找了張椅子坐下。"],
+ ["shufen","（心想）電話拿起來又放下。孩子們知道了，會不會也跟我一樣害怕？佳蓉說，申請長照後還要等約評估、等核定通知，不是馬上就有服務——等待的日子，我們得輪流陪他。"],
+ ["shufen","（心想）怡君把鞋子整齊放在玄關。我決定把忘記關瓦斯的事，也老實說出來。評估完還要等核定通知……等待的日子，我先陪他把每天過好。"],
+ ["shufen","（心想）等核定、等據點名額，等了好些日子才走到這扇門。據點裡有老歌的聲音。明德站在門口，我握著他的手，陪他慢慢走進去。"],
+ ["shufen","（心想）他在路口站著的背影，我一輩子忘不了。抱住他的時候，我的手還在抖。"],
+ ["shufen","（心想）凌晨兩點的抽屜聲又響了。我看著天花板，想睡一個完整的覺，真的不過分吧。"],
+ ["shufen","（心想）他哼著老歌，說晚上去巷口吃麵。他還是他，只是需要我陪他慢慢來。"]
+]
+
 };
 Object.keys(SCENE_HEART).forEach(roleId=>{
   STORIES[roleId].forEach((sc,i)=>{
@@ -1229,6 +1718,24 @@ const ENDINGS = {
   echo:"開頭轉介單上的目標是「自己洗澡、走到巷口」；現在阿嬤站在豆漿攤前回頭對你笑。那行字，變成了她真的走到的地方。",
   thanks:"阿嬤說：「子庭，謝謝妳沒有全部幫我做完。原來我還做得到，只是需要有人陪我慢慢來。」",
   step:"明天把居家練習縮成一個動作，寫下來貼在冰箱上；陪個案做完，就一起打個勾。"}
+,
+  assessor:{heading:"怡君打開了長照的門", story:"你從申請單上的「洗澡需扶」開始，到宅評估、核定第 5 級、交棒個管，再陪阿嬤復評調整。照管專員把關的是公平，打開的是家庭繼續生活下去的機會。",
+  echo:"開頭申請單上寫著「洗澡需扶」，小玲在電話那頭問明天有沒有人來；現在阿嬤扶著扶手自己洗澡，走到巷口買豆漿。你核定的不只是等級，是一個家庭的日常。",
+  thanks:"小玲說：「怡君，謝謝妳把流程一項一項講清楚。我們不用再自己猜，下一步要找誰了。」",
+  step:"明天接到申請單時，先在電話裡多問一句：夜裡誰陪？照顧者還撐得住嗎？"},
+  discharge:{heading:"雅婷把林家穩穩送回家", story:"你盤點需求、開家庭會議、轉介評估、教照護技巧、確認輔具與銜接時程，出院後還追蹤到位。出院準備搭的橋，讓回家成為復原的開始。",
+  echo:"開頭小玲站在病床邊問：「我一個人，真的撐得起來嗎？」現在她知道每個窗口找誰，服務也接上了。出院不是把問題丟回家，是團隊一起接住。",
+  thanks:"小玲說：「雅婷，謝謝妳在出院前陪我們把生活排了一遍。回家那天，我沒有那麼怕了。」",
+  step:"明天巡房時，先找一位快出院的病人家屬，問他：回家後最擔心的是什麼？"},
+  dementiaMgr:{heading:"佳蓉陪王家走進不怕的日子", story:"你陪淑芬面對確診、連結長照與據點、建立走失安全計畫、處理情緒行為症狀，也讓她學會喘息與提前規劃。共照中心個管師，是失智家庭的同行者。",
+  echo:"開頭淑芬捏著篩檢單說「他只是老了啦」；現在明德會自己去據點下棋，淑芬說她比較不怕了。確診不是標籤，是規劃的開始。",
+  thanks:"淑芬說：「佳蓉，謝謝妳從檢查那天就陪著我們。原來這條路，有人陪著走，真的不一樣。」",
+  step:"明天追蹤一位個案時，先問照顧者：昨晚睡得好嗎？最近有沒有讓你害怕的事？"},
+  dementiaFamily:{heading:"淑芬陪明德，慢慢來", story:"你從冰箱裡的鑰匙開始，陪他檢查確診、申請長照、去據點、做走失預防，也學會喘息與提前規劃。失智改變了生活，但他還是他，你也還是你。",
+  echo:"開頭你在冰箱裡看見鑰匙，站在廚房有點想哭；現在他哼著老歌，約你晚上去巷口吃麵。他還是他，只是需要有人陪他慢慢來——而你，也有人陪了。",
+  thanks:"明德說：「淑芬，謝謝妳沒有把我鎖在家裡。去據點下棋，我贏了，晚上請妳吃麵。」",
+  step:"明天把緊急聯絡卡放進他的口袋，再確認愛心手鍊戴好了；然後，給自己排一個下午的休息。"}
+
 };
 
 /* ================= 場景背景 ================= */
@@ -1374,13 +1881,15 @@ $("#who-grid").innerHTML = WHO.map(w=>{
 }).join("");
 $("#pack-grid").innerHTML = PACKS.map(p=>`
   <article class="pack ${p.cls}"><span class="pno">${p.no}</span><h4>${p.t}</h4><p>${p.d}</p><span class="amt">${p.amt}</span></article>`).join("");
+$("#compare-help").innerHTML = compareHTML(false);
 renderHome();
 
 /* ================= 知識卡圖鑑 ================= */
 function cardVariant(roleId, sceneIdx, topic){
   const base = CARDS[topic];
   const v = (CARD_VARIANTS[roleId] || {})[sceneIdx] || {};
-  return {icon:base.icon, color:base.color, title:v.title || base.title, body:v.body || base.body};
+  return {icon:base.icon, color:base.color, title:v.title || base.title, body:v.body || base.body,
+          compare:COMPARE_CARD_KEYS.has(roleId+":"+sceneIdx)};
 }
 function lineCards(roleId){
   return STORIES[roleId]
@@ -1402,7 +1911,8 @@ function renderCards(){
     return `<article class="kcard ${got?"":"locked"}">
       <div class="ktop"><span class="kicon" style="${got?`background:${c.color}`:""}">${got?c.icon:"？"}</span>
       <h4>${got?c.title:"尚未解鎖"}</h4></div>
-      <p>${got?c.body:"在這條故事線後面的幕做出選擇，就能解鎖這一版；不同身分看到的說法會不一樣。"}</p></article>`;
+      <p>${got?c.body:"在這條故事線後面的幕做出選擇，就能解鎖這一版；不同身分看到的說法會不一樣。"}</p>
+      ${got && c.compare ? compareHTML(true) : ""}</article>`;
   }).join("");
   $("#st-cards").textContent = cardCountText();
 }
@@ -1435,12 +1945,28 @@ function show(id){
   ["#home","#game","#end"].forEach(s=>$(s).classList.toggle("hidden", s!==id));
   window.scrollTo({top:0, behavior:"instant"});
 }
+/* 選項順序每局打亂：最佳選項（原第 2 個）的位置在 A/B/C 之間平衡分布，不固定在 B */
+function makeOptionOrders(total){
+  const positions = [];
+  while(positions.length < total){
+    const trio = [0,1,2];
+    for(let i=trio.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [trio[i],trio[j]] = [trio[j],trio[i]]; }
+    positions.push(...trio);
+  }
+  return positions.slice(0,total).map(bestPos=>{
+    const rest = Math.random() < .5 ? [0,2] : [2,0];
+    const order = [];
+    for(let pos=0; pos<3; pos++) order.push(pos===bestPos ? 1 : rest.shift());
+    return order;
+  });
+}
 function startGame(roleId){
   const role = ROLES.find(r=>r.id===roleId);
   G = {role, scene:0, line:0, know:0, trust:5, energy:7, log:[], lessons:[], best:0,
-       cards:new Set(), cardTotal:STORIES[role.id].filter(sc=>sc.card).length};
+       cards:new Set(), cardTotal:STORIES[role.id].filter(sc=>sc.card).length,
+       optionOrders:makeOptionOrders(STORIES[role.id].length)};
   $("#hud-avatar").innerHTML = avatarSVG(CHARS[role.char]);
-  $("#hud-role").textContent = {case:"個案",family:"家屬",caregiver:"照顧服務員",supervisor:"居家督導",casemgr:"個管人員",medical:"醫事人員"}[role.id];
+  $("#hud-role").textContent = {case:"個案",family:"家屬",dementiaFamily:"失智家屬",caregiver:"照顧服務員",supervisor:"居家督導",casemgr:"個管人員",medical:"醫事人員",assessor:"照管專員",discharge:"出院準備小組",dementiaMgr:"失智共照個管師"}[role.id];
   $("#hud-name").textContent = role.name;
   show("#game");
   renderScene();
@@ -1475,9 +2001,9 @@ function renderActors(sc, speakerId){
   $("#actors").innerHTML = cast.map((id,i)=>{
     const c = CHARS[id], speaking = id===speakerId;
     const isYou = id===G.role.char;
-    return `<div class="actor ${pos[i]} ${speaking?"speaking":"dim"}">
-      ${isYou?`<span class="you-flag">你・${c.name}</span>`:""}
+    return `<div class="actor ${pos[i]} ${speaking?"speaking":"dim"}${isYou?" has-you":""}">
       ${avatarSVG(c,true)}
+      ${isYou?`<span class="you-flag">你・${c.name}</span>`:""}
       <span class="nametag">${c.name} <small>${c.title}</small></span></div>`;
   }).join("");
 }
@@ -1486,10 +2012,12 @@ function renderLine(){
   const [who, text] = sc.lines[G.line];
   const c = CHARS[who];
   const sp = $("#speaker");
-  sp.innerHTML = who==="narrator" ? "旁白" : `${c.name} <small>${c.title}</small>`;
-  sp.style.background = c.color;
+  const isThought = text.startsWith("（心想）");
+  sp.innerHTML = isThought ? `旁白 <small>內心獨白</small>`
+               : who==="narrator" ? "旁白" : `${c.name} <small>${c.title}</small>`;
+  sp.style.background = isThought ? CHARS.narrator.color : c.color;
   renderActors(sc, who);
-  G.log.push({who: who==="narrator"?"旁白":c.name, text});
+  G.log.push({who: isThought ? "旁白（內心獨白）" : who==="narrator" ? "旁白" : c.name, text});
   fullText = text;
   const el = $("#dtext");
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1530,13 +2058,14 @@ function renderChoices(sc){
   const box = $("#choices");
   box.classList.remove("hidden");
   const keys = ["A","B","C"];
-  box.innerHTML = `<p class="q">${sc.q}</p>` + sc.opts.map((o,i)=>
-    `<button class="choice" type="button" data-opt="${i}"><span class="key">${keys[i]}</span><span>${o[0]}</span></button>`).join("");
+  const order = (G.optionOrders && G.optionOrders[G.scene]) || sc.opts.map((_,i)=>i);
+  box.innerHTML = `<p class="q">${sc.q}</p>` + order.map((optIdx,pos)=>
+    `<button class="choice" type="button" data-opt="${optIdx}" data-pos="${pos}"><span class="key">${keys[pos]}</span><span>${sc.opts[optIdx][0]}</span></button>`).join("");
   box.querySelectorAll("[data-opt]").forEach(b =>
-    b.addEventListener("click", ()=> choose(sc, Number(b.dataset.opt))));
+    b.addEventListener("click", ()=> choose(sc, Number(b.dataset.opt), Number(b.dataset.pos))));
   box.scrollIntoView({behavior:"smooth", block:"nearest"});
 }
-function choose(sc, idx){
+function choose(sc, idx, pos){
   const [text, score, fb, energyDelta] = sc.opts[idx];
   const knowGain = score*5;
   const trustDelta = score===2 ? 2 : score===1 ? 1 : -1;
@@ -1545,12 +2074,12 @@ function choose(sc, idx){
   G.energy = Math.max(0, Math.min(10, G.energy + (energyDelta||0)));
   if(score===2) G.best++;
   G.lessons.push(sc.lesson);
-  G.log.push({who:"你的選擇", text, cls:"choice-log"});
+  G.log.push({who:`你的選擇（${["A","B","C"][pos]}）`, text, cls:"choice-log"});
   jingle(score===2 ? true : score===0 ? false : undefined);
 
-  document.querySelectorAll("#choices .choice").forEach((b,i)=>{
+  document.querySelectorAll("#choices .choice").forEach(b=>{
     b.disabled = true;
-    if(i===idx) b.classList.add(score===2?"picked-best":score===1?"picked-ok":"picked-poor");
+    if(Number(b.dataset.opt)===idx) b.classList.add(score===2?"picked-best":score===1?"picked-ok":"picked-poor");
   });
 
   let cardHtml = "";
@@ -1560,7 +2089,8 @@ function choose(sc, idx){
     G.cards.add(cardKey);
     const c = cardVariant(G.role.id, G.scene, sc.card);
     cardHtml = `<div class="card-unlock"><span class="cicon">${c.icon}</span>
-      <span><b>${isNew?"解鎖知識卡":"知識卡"}：${c.title}</b><span>${c.body}</span></span></div>`;
+      <div class="card-unlock-text"><b>${isNew?"解鎖知識卡":"知識卡"}：${c.title}</b><span>${c.body}</span>
+      ${c.compare ? compareHTML(true) : ""}</div></div>`;
   }
   const badge = score===2 ? `<span class="fb-badge best">很好的選擇</span>`
               : score===1 ? `<span class="fb-badge ok">可以，但有更好的做法</span>`
@@ -1612,7 +2142,7 @@ function endGame(){
     <span class="stat energy"><span class="ic">●</span>體力 ${G.energy}</span>
     <span class="stat">最佳選擇 ${G.best} / ${total}</span>
     <span class="stat">本線知識卡 ${G.cards.size} / ${G.cardTotal}</span>
-    <span class="stat">完成身分 ${finished.size} / 6</span>`;
+    <span class="stat">完成身分 ${finished.size} / ${ROLES.length}</span>`;
   $("#end-review").innerHTML = G.lessons.map(l=>`<li>${l}</li>`).join("");
   show("#end");
   jingle(true); setTimeout(()=>jingle(true), 260);
@@ -1631,7 +2161,7 @@ function endGame(){
       card.appendChild(d);
     }
   }
-  if(finished.size===6) toast("六種身分全部完成，你是真正的長照好厝邊！");
+  if(finished.size===ROLES.length) toast("十種身分全部完成，你是真正的長照好厝邊！");
   else if(G.cards.size===G.cardTotal) toast("這條線的知識卡全收集完成！");
 }
 $("#btn-quit").addEventListener("click", ()=>{ jingle(); show("#home"); document.querySelector("#choose").scrollIntoView({behavior:"smooth"}); });
