@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
 <title>長照好厝邊｜照顧之路大冒險</title>
-<meta name="description" content="一款 RPG 互動對話小遊戲：19 種身分任選——個案、家屬、失智家屬、照顧服務員、居家督導、個管人員、職能治療師、醫師、中醫師、物理治療師、語言治療師、護理師、心理師、藥師、呼吸治療師、營養師、照管專員、醫院出院準備小組、失智共照中心個管師，陪林家與王家走一趟長照之路，認識 1966、評估、四包錢與多重窗口。">
+<meta name="description" content="一款 RPG 互動對話小遊戲：22 種身分任選——個案、家屬、失智家屬、身障家屬、精神障礙家屬、照顧服務員、居服員、居家督導、個管人員、職能治療師、醫師、中醫師、物理治療師、語言治療師、護理師、心理師、藥師、呼吸治療師、營養師、照管專員、醫院出院準備小組、失智共照中心個管師，陪林家、王家、何家與謝家走一趟長照之路，認識 1966、評估、四包錢與多重窗口。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
@@ -239,7 +239,7 @@ footer .fine{border-top:2px dashed var(--ink2); padding-top:16px; display:grid; 
   background:var(--orange); color:#fff; border:2px solid var(--line); border-radius:8px;
   font-size:.76rem; font-weight:900; padding:1px 9px; white-space:nowrap}
 
-.dialogue{position:relative; margin-top:-34px; margin-left:18px; margin-right:18px; z-index:6;
+.dialogue{position:relative; margin-top:-10px; margin-left:18px; margin-right:18px; z-index:6;
   background:var(--surface); border:3px solid var(--line); border-radius:20px; box-shadow:var(--shadow);
   padding:26px 26px 20px; min-height:148px; cursor:pointer}
 .speaker{position:absolute; top:-17px; left:22px; background:var(--teal); color:#fff; border:2.5px solid var(--line);
@@ -412,12 +412,12 @@ footer .fine{border-top:2px dashed var(--ink2); padding-top:16px; display:grid; 
       <div>
         <span class="eyebrow"><span class="dot"></span>長照好厝邊・互動小遊戲</span>
         <h1>照顧之路<br><span class="hl">大冒險</span></h1>
-        <p class="lede">78 歲的林玉蘭阿嬤中風出院後，家裡突然多了好多窗口、好多電話、好多聽不懂的名詞；王明德伯伯開始忘東忘西，太太淑芬也走進了失智照顧的迷宮。<b>你想用誰的身分，陪他們走這一趟？</b>選一個角色，用對話和選擇，5 分鐘搞懂長照服務怎麼運作。</p>
+        <p class="lede">78 歲的林玉蘭阿嬤中風出院後，家裡突然多了好多窗口、好多電話、好多聽不懂的名詞；王明德伯伯開始忘東忘西，太太淑芬也走進了失智照顧的迷宮。何家先生車禍後坐上輪椅，謝家兒子出院回家慢慢找回生活節奏。<b>你想用誰的身分，陪他們走這一趟？</b>選一個角色，用對話和選擇，5 分鐘搞懂長照服務怎麼運作。</p>
         <div class="chips">
-          <span class="chip"><b>19</b> 種身分</span>
+          <span class="chip"><b>22</b> 種身分</span>
           <span class="chip">每條故事約 <b>5 分鐘</b></span>
           <span class="chip">每條線收集<b>專屬知識卡</b></span>
-          <span class="chip">林家＋王家兩個故事</span>
+          <span class="chip">林家、王家、何家、謝家四個故事</span>
         </div>
         <a class="btn btn-primary" href="#choose">選擇身分，開始冒險 ↓</a>
       </div>
@@ -434,11 +434,11 @@ footer .fine{border-top:2px dashed var(--ink2); padding-top:16px; display:grid; 
       <p class="sec-sub">同一個故事，從不同位置看完全不一樣。先玩你最接近的那個，再換別人的身分重玩一次，你會發現：原來每個人都在為難、也都在努力。</p>
 
       <div class="faction">
-        <div class="faction-title"><h3>我是長照使用者</h3><span class="tag">個案・家屬・失智家屬</span><span class="bar"></span></div>
+        <div class="faction-title"><h3>我是長照使用者</h3><span class="tag">個案・家屬・失智家屬・身障家屬・精神障礙家屬</span><span class="bar"></span></div>
         <div class="role-grid" id="roles-user"></div>
       </div>
       <div class="faction">
-        <div class="faction-title"><h3>我是長照從業人員</h3><span class="tag">服務員・居家督導・個管・醫事人員・照管專員・出院準備・失智共照</span><span class="bar"></span></div>
+        <div class="faction-title"><h3>我是長照從業人員</h3><span class="tag">照服員・居服員・居家督導・個管・醫事人員・照管專員・出院準備・失智共照</span><span class="bar"></span></div>
         <div class="role-grid staff" id="roles-staff"></div>
       </div>
     </section>
@@ -572,29 +572,34 @@ footer .fine{border-top:2px dashed var(--ink2); padding-top:16px; display:grid; 
 const CHARS = {
   ama:      {name:"林玉蘭", title:"阿嬤・78歲", skin:"#f4c69c", hair:"#e8e4da", style:"graybun", shirt:"#e8863b", vest:"#f6e3c8", glasses:true,  color:"#e86a2c"},
   xiaoling: {name:"林小玲", title:"女兒・48歲", skin:"#f6cfa8", hair:"#4a3125", style:"pony",    shirt:"#f2e3c9", vest:"#e8863b", glasses:false, color:"#c24f16"},
-  zhaozhuan:{name:"陳怡君", title:"照管專員",   skin:"#f2c49b", hair:"#2e2a26", style:"bob",     shirt:"#ffffff", vest:"#3d7ea6", glasses:true,  color:"#3d7ea6"},
-  gegan:    {name:"王志明", title:"個管人員",   skin:"#eebd93", hair:"#26221f", style:"short",   shirt:"#ffffff", vest:"#0e6b62", glasses:true,  color:"#0e6b62"},
-  judu:     {name:"李美惠", title:"居家督導",   skin:"#f4c69c", hair:"#5a3a28", style:"bun",     shirt:"#ffffff", vest:"#7a5aa0", glasses:false, color:"#7a5aa0"},
-  afen:     {name:"阿芬",   title:"照顧服務員", skin:"#e8b184", hair:"#33261d", style:"bun",     shirt:"#ffffff", vest:"#2a9d8f", glasses:false, color:"#2a9d8f"},
-  zhou:     {name:"周子庭", title:"職能治療師", skin:"#f6cfa8", hair:"#3a2c22", style:"pony",    shirt:"#ffffff", vest:"#d96c7b", glasses:false, color:"#d96c7b"},
+  zhaozhuan:{staff:true, name:"陳怡君", title:"照管專員",   skin:"#f2c49b", hair:"#2e2a26", style:"bob",     shirt:"#ffffff", vest:"#3d7ea6", glasses:true,  color:"#3d7ea6"},
+  gegan:    {staff:true, name:"王志明", title:"個管人員",   skin:"#eebd93", hair:"#26221f", style:"short",   shirt:"#ffffff", vest:"#0e6b62", glasses:true,  color:"#0e6b62"},
+  judu:     {staff:true, name:"李美惠", title:"居家督導",   skin:"#f4c69c", hair:"#5a3a28", style:"bun",     shirt:"#ffffff", vest:"#7a5aa0", glasses:false, color:"#7a5aa0"},
+  afen:     {staff:true, name:"阿芬",   title:"照顧服務員", skin:"#e8b184", hair:"#33261d", style:"bun",     shirt:"#ffffff", vest:"#2a9d8f", glasses:false, color:"#2a9d8f"},
+  zhou:     {staff:true, name:"周子庭", title:"職能治療師", skin:"#f6cfa8", hair:"#3a2c22", style:"pony",    shirt:"#ffffff", vest:"#d96c7b", glasses:false, color:"#d96c7b"},
   narrator: {name:"旁白",   title:"",           skin:"#f4c69c", hair:"#888",    style:"short",   shirt:"#999",    vest:"#999",    glasses:false, color:"#54655e"},
-  chubei:   {name:"許雅婷", title:"醫院出院準備小組", skin:"#f6cfa8", hair:"#6b3a2a", style:"bob", shirt:"#ffffff", vest:"#4a7c59", glasses:false, color:"#4a7c59"},
-  gongzhao: {name:"吳佳蓉", title:"失智共照中心個管師", skin:"#f2c49b", hair:"#22201e", style:"pony", shirt:"#ffffff", vest:"#8e6bb5", glasses:true, color:"#8e6bb5"},
+  chubei:   {staff:true, name:"許雅婷", title:"醫院出院準備小組", skin:"#f6cfa8", hair:"#6b3a2a", style:"bob", shirt:"#ffffff", vest:"#4a7c59", glasses:false, color:"#4a7c59"},
+  gongzhao: {staff:true, name:"吳佳蓉", title:"失智共照中心個管師", skin:"#f2c49b", hair:"#22201e", style:"pony", shirt:"#ffffff", vest:"#8e6bb5", glasses:true, color:"#8e6bb5"},
   shufen:   {name:"王淑芬", title:"太太・68歲", skin:"#f4c69c", hair:"#cfc8bd", style:"bun", shirt:"#f6e3c8", vest:"#b56576", glasses:true, color:"#b56576"},
   mingde:   {name:"王明德", title:"先生・72歲", skin:"#eebd93", hair:"#d8d2c4", style:"short", shirt:"#fdf6e9", vest:"#5a6b7a", glasses:true, color:"#5a6b7a"},
-  doctor:   {name:"高醫師", title:"神經內科醫師", skin:"#eebd93", hair:"#2e2a26", style:"short", shirt:"#ffffff", vest:"#dfe9ec", glasses:true, color:"#3d7ea6"},
+  doctor:   {staff:true, name:"高醫師", title:"神經內科醫師", skin:"#eebd93", hair:"#2e2a26", style:"short", shirt:"#ffffff", vest:"#dfe9ec", glasses:true, color:"#3d7ea6"},
   phone:    {name:"電話那頭", title:"自稱長照中心", skin:"#d9c9b8", hair:"#555",  style:"cap",     shirt:"#666",    vest:"#444",    glasses:false, color:"#8a4a3a"},
-  tcm:      {name:"沈醫師", title:"中醫師",     skin:"#f0c39a", hair:"#5b5248", style:"swept",   shirt:"#fdf6e9", vest:"#5f6c37", glasses:false, color:"#5f6c37", face:"long", eyes:"arc", mouth:"flat", mole:true},
-  pt:       {name:"郭家豪", title:"物理治療師", skin:"#e8b184", hair:"#26221f", style:"short",   shirt:"#ffffff", vest:"#227c9d", glasses:false, color:"#227c9d", brows:"thick", mouth:"open", blush:false},
-  slp:      {name:"黃思穎", title:"語言治療師", skin:"#f6cfa8", hair:"#7a4a2b", style:"pony",    shirt:"#ffffff", vest:"#9c6644", glasses:true,  color:"#9c6644", eyes:"arc", mouth:"open", earring:true},
-  nurse:    {name:"張雅筑", title:"護理師",     skin:"#f4c69c", hair:"#1f1b18", style:"bun",     shirt:"#ffffff", vest:"#bc4749", glasses:false, color:"#bc4749", cap:true, freckles:true},
-  psychologist:{name:"蘇郁婷", title:"心理師",  skin:"#f2c49b", hair:"#3a2c22", style:"bob",     shirt:"#ffffff", vest:"#6a4c93", glasses:false, color:"#6a4c93", eyes:"arc", mouth:"flat", earring:true},
-  pharmacist:{name:"蔡承恩", title:"藥師",      skin:"#eebd93", hair:"#26221f", style:"short",   shirt:"#ffffff", vest:"#264653", glasses:true,  color:"#264653", brows:"thick", mouth:"flat", beard:true, blush:false},
-  respiratory:{name:"鄭宜蓁", title:"呼吸治療師", skin:"#f4c69c", hair:"#6b3a2a", style:"pony",  shirt:"#ffffff", vest:"#118ab2", glasses:false, color:"#118ab2", eyes:"arc", freckles:true},
-  dietitian:{name:"劉子瑄", title:"營養師",     skin:"#f6cfa8", hair:"#3a2c22", style:"bun",     shirt:"#ffffff", vest:"#588157", glasses:true,  color:"#588157", mouth:"open", earring:true}
+  tcm:      {staff:true, name:"沈醫師", title:"中醫師",     skin:"#f0c39a", hair:"#5b5248", style:"swept",   shirt:"#fdf6e9", vest:"#5f6c37", glasses:false, color:"#5f6c37", face:"long", eyes:"arc", mouth:"flat", mole:true},
+  pt:       {staff:true, name:"郭家豪", title:"物理治療師", skin:"#e8b184", hair:"#26221f", style:"short",   shirt:"#ffffff", vest:"#227c9d", glasses:false, color:"#227c9d", brows:"thick", mouth:"open", blush:false},
+  slp:      {staff:true, name:"黃思穎", title:"語言治療師", skin:"#f6cfa8", hair:"#7a4a2b", style:"pony",    shirt:"#ffffff", vest:"#9c6644", glasses:true,  color:"#9c6644", eyes:"arc", mouth:"open", earring:true},
+  nurse:    {staff:true, name:"張雅筑", title:"護理師",     skin:"#f4c69c", hair:"#1f1b18", style:"bun",     shirt:"#ffffff", vest:"#bc4749", glasses:false, color:"#bc4749", cap:true, freckles:true},
+  psychologist:{staff:true, name:"蘇郁婷", title:"心理師",  skin:"#f2c49b", hair:"#3a2c22", style:"bob",     shirt:"#ffffff", vest:"#6a4c93", glasses:false, color:"#6a4c93", eyes:"arc", mouth:"flat", earring:true},
+  pharmacist:{staff:true, name:"蔡承恩", title:"藥師",      skin:"#eebd93", hair:"#26221f", style:"short",   shirt:"#ffffff", vest:"#264653", glasses:true,  color:"#264653", brows:"thick", mouth:"flat", beard:true, blush:false},
+  respiratory:{staff:true, name:"鄭宜蓁", title:"呼吸治療師", skin:"#f4c69c", hair:"#6b3a2a", style:"pony",  shirt:"#ffffff", vest:"#118ab2", glasses:false, color:"#118ab2", eyes:"arc", freckles:true},
+  dietitian:{staff:true, name:"劉子瑄", title:"營養師",     skin:"#f6cfa8", hair:"#3a2c22", style:"bun",     shirt:"#ffffff", vest:"#588157", glasses:true,  color:"#588157", mouth:"open", earring:true},
+  yawen:    {name:"何雅雯", title:"太太・46歲", skin:"#f2c49b", hair:"#7a3b2e", style:"bob",     shirt:"#fdf6e9", vest:"#b5651d", glasses:false, color:"#b5651d", mouth:"open", earring:true},
+  jianhong: {name:"何建宏", title:"先生・52歲", skin:"#e8b184", hair:"#6b6259", style:"short",   shirt:"#eef2f5", vest:"#46617a", glasses:true,  color:"#46617a", face:"long", brows:"thick", beard:true, blush:false},
+  xiuqin:   {name:"謝秀琴", title:"媽媽・63歲", skin:"#f4c69c", hair:"#9a8d7d", style:"bun",     shirt:"#f6e3c8", vest:"#8a5a7a", glasses:false, color:"#8a5a7a", earring:true},
+  mingxuan: {name:"謝明軒", title:"兒子・35歲", skin:"#f6cfa8", hair:"#2e2a26", style:"short",   shirt:"#eef2f5", vest:"#7d9b76", glasses:false, color:"#5d7a54", eyes:"arc", mouth:"flat"},
+  xiaowen:  {staff:true, name:"吳小雯", title:"居服員・32歲", skin:"#f6cfa8", hair:"#8a4a2b", style:"bob",   shirt:"#ffffff", vest:"#e9a13b", glasses:"square",  color:"#c47b12", mouth:"open", freckles:true}
 };
 
-function avatarSVG(c, full){
+function avatarSVG(c, full, variant){
   const hairBack = (c.style==="pony"||c.style==="bob"||c.style==="graybun"||c.style==="bun")
     ? `<path d="M28 78 Q22 30 60 26 Q98 30 92 78 L84 78 Q88 44 60 42 Q32 44 36 78 Z" fill="${c.hair}"/>` : "";
   let hairTop = "";
@@ -611,43 +616,97 @@ function avatarSVG(c, full){
   }else{
     hairTop = `<path d="M34 50 Q36 25 60 24 Q84 25 86 50 Q74 36 60 36 Q46 36 34 50Z" fill="${c.hair}"/>`;
   }
-  const glasses = c.glasses
+  const glasses = c.glasses==="square"
+    ? `<g fill="none" stroke="#33413b" stroke-width="2.8"><rect x="37" y="49" width="21" height="17" rx="4"/><rect x="62" y="49" width="21" height="17" rx="4"/><path d="M58 55h4M37 54l-5-2M83 54l5-2"/></g>`
+    : c.glasses
     ? `<g fill="none" stroke="#33413b" stroke-width="2.6"><circle cx="48" cy="58" r="9"/><circle cx="72" cy="58" r="9"/><path d="M57 58h6M39 56l-6-3M81 56l6-3"/></g>` : "";
-  const body = full ? `
+  /* 員工證徽章只給從業人員；家屬與案主不戴 */
+  const badge = c.staff ? `
+    <rect x="70" y="122" width="15" height="19" rx="2.5" fill="#fffdf7" stroke="#33413b" stroke-width="2"/>
+    <circle cx="77.5" cy="129" r="3.4" fill="${c.color}"/><path d="M73 137h9" stroke="#33413b" stroke-width="2"/>` : "";
+  /* 情境版本：輪椅（建宏）、躺著休息（明軒第 1 幕）、焦慮不安（明軒第 6 幕） */
+  const pillow = (full && variant==="lying") ? `
+    <rect x="14" y="28" width="92" height="58" rx="17" fill="#fffdf7" stroke="#b9c4ba" stroke-width="3"/>
+    <rect x="23" y="37" width="74" height="40" rx="12" fill="none" stroke="#d8e2d5" stroke-width="3"/>` : "";
+  const wheel = cx => `<g fill="none" stroke="#33413b">
+      <ellipse cx="${cx}" cy="123" rx="11" ry="24" stroke-width="5"/>
+      <ellipse cx="${cx}" cy="123" rx="5" ry="15" stroke="#8aa39a" stroke-width="2.6"/>
+      <path d="M${cx} 101v44M${cx-9} 110l18 26M${cx+9} 110l-18 26" stroke="#8aa39a" stroke-width="2.4"/>
+    </g><circle cx="${cx}" cy="123" r="4" fill="#33413b"/>`;
+  const chairBack = (full && variant==="wheelchair") ? `
+    <path d="M30 92 q-9-12-18-11M90 92 q9-12 18-11" stroke="#33413b" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <rect x="27" y="82" width="66" height="46" rx="11" fill="#3d5266"/>${wheel(16)}${wheel(104)}` : "";
+  let body;
+  if(full && variant==="wheelchair"){
+    body = `
+    <path d="M18 130 Q20 104 44 96 L76 96 Q100 104 102 130Z" fill="${c.shirt}"/>
+    <path d="M38 98 L60 118 L82 98 L87 130 L33 130Z" fill="${c.vest}"/>
+    <path d="M52 96 L60 106 L68 96 L64 92 L56 92Z" fill="${c.skin}"/>
+    <rect x="29" y="124" width="62" height="8" rx="4" fill="#33413b"/>
+    <path d="M37 130 h17 l-2 13 h-14Z" fill="#3d5266"/><path d="M66 130 h17 l-1 13 h-14Z" fill="#3d5266"/>
+    <path d="M30 144 h60" stroke="#8aa39a" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="45" cy="145" rx="10" ry="5" fill="#22332e"/><ellipse cx="75" cy="145" rx="10" ry="5" fill="#22332e"/>`;
+  }else if(full && variant==="lying"){
+    body = `
+    <path d="M12 150 L14 114 Q60 96 106 114 L108 150Z" fill="${c.vest}"/>
+    <path d="M14 114 Q60 96 106 114 L104 126 Q60 109 16 126Z" fill="#fffdf7"/>
+    <path d="M24 140 Q60 130 96 140" stroke="rgba(255,255,255,.55)" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <circle cx="38" cy="132" r="7" fill="${c.skin}"/><circle cx="82" cy="132" r="7" fill="${c.skin}"/>`;
+  }else if(full){
+    body = `
     <path d="M18 150 Q20 104 44 96 L76 96 Q100 104 102 150Z" fill="${c.shirt}"/>
     <path d="M38 98 L60 118 L82 98 L88 150 L32 150Z" fill="${c.vest}"/>
-    <path d="M52 96 L60 106 L68 96 L64 92 L56 92Z" fill="${c.skin}"/>
-    <rect x="70" y="122" width="15" height="19" rx="2.5" fill="#fffdf7" stroke="#33413b" stroke-width="2"/>
-    <circle cx="77.5" cy="129" r="3.4" fill="${c.color}"/><path d="M73 137h9" stroke="#33413b" stroke-width="2"/>` : `
+    <path d="M52 96 L60 106 L68 96 L64 92 L56 92Z" fill="${c.skin}"/>${badge}`;
+  }else{
+    body = `
     <path d="M14 120 Q18 92 44 86 L76 86 Q102 92 106 120Z" fill="${c.shirt}"/>
     <path d="M36 88 L60 106 L84 88 L90 120 L30 120Z" fill="${c.vest}"/>`;
+  }
   const faceRx = c.face==="long" ? 24 : 27, faceRy = c.face==="long" ? 32 : 30;
-  const eyes = c.eyes==="arc"
+  const eyes = variant==="anxious"
+    ? `<g><ellipse cx="48" cy="58" rx="6.5" ry="7.5" fill="#fffdf7" stroke="#2b2b2b" stroke-width="2"/><ellipse cx="72" cy="58" rx="6.5" ry="7.5" fill="#fffdf7" stroke="#2b2b2b" stroke-width="2"/>
+       <circle cx="50" cy="56" r="2.7" fill="#2b2b2b"/><circle cx="70" cy="56" r="2.7" fill="#2b2b2b"/></g>`
+    : variant==="lying"
+    ? `<path d="M41 58 Q48 63 55 58M65 58 Q72 63 79 58" stroke="#2b2b2b" stroke-width="2.8" fill="none" stroke-linecap="round"/>`
+    : c.eyes==="arc"
     ? `<path d="M42 59 Q48 53 54 59M66 59 Q72 53 78 59" stroke="#2b2b2b" stroke-width="2.8" fill="none" stroke-linecap="round"/>`
     : `<circle cx="48" cy="58" r="3" fill="#2b2b2b"/><circle cx="72" cy="58" r="3" fill="#2b2b2b"/>`;
-  const mouth = c.mouth==="flat"
+  const brows = variant==="anxious"
+    ? `<path d="M41 49 Q48 43 55 45M65 45 Q72 43 79 49" stroke="#5a4636" stroke-width="3" fill="none" stroke-linecap="round"/>`
+    : `<path d="M42 49 Q48 46 54 49M66 49 Q72 46 78 49" stroke="#5a4636" stroke-width="${c.brows==="thick"?3.8:2.4}" fill="none" stroke-linecap="round"/>`;
+  const mouth = variant==="anxious"
+    ? `<path d="M51 79 q3-3.5 6 0 q3 3.5 6 0" stroke="#a8552f" stroke-width="3" fill="none" stroke-linecap="round"/>`
+    : c.mouth==="flat"
     ? `<path d="M52 77 Q60 80 68 77" stroke="#a8552f" stroke-width="3" fill="none" stroke-linecap="round"/>`
     : c.mouth==="open"
     ? `<path d="M50 74 Q60 87 70 74 Q60 79 50 74Z" fill="#a8552f"/>`
     : `<path d="M50 75 Q60 83 70 75" stroke="#a8552f" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  const sweat = variant==="anxious"
+    ? `<path d="M94 38 q7 11 0 16 q-7-5 0-16Z" fill="#7fc4d8" stroke="#3d7ea6" stroke-width="1.8"/>
+       <path d="M26 46 q5.5 9 0 13 q-5.5-4 0-13Z" fill="#7fc4d8" stroke="#3d7ea6" stroke-width="1.6"/>` : "";
   const beard = c.beard ? `<path d="M38 64 Q41 89 60 91 Q79 89 82 64 Q77 83 60 84 Q43 83 38 64Z" fill="${c.hair}" opacity=".92"/>` : "";
   const mole = c.mole ? `<circle cx="73" cy="71" r="1.9" fill="#6b4a2f"/>` : "";
   const freckles = c.freckles ? `<g fill="#c98d5f"><circle cx="50" cy="66" r="1.3"/><circle cx="55" cy="68" r="1.3"/><circle cx="65" cy="68" r="1.3"/><circle cx="70" cy="66" r="1.3"/></g>` : "";
   const earring = c.earring ? `<circle cx="34" cy="71" r="2.6" fill="#e9a13b" stroke="#33413b" stroke-width="1.2"/><circle cx="86" cy="71" r="2.6" fill="#e9a13b" stroke="#33413b" stroke-width="1.2"/>` : "";
   const nurseCap = c.cap ? `<path d="M39 36 Q60 13 81 36 L76 43 Q60 30 44 43Z" fill="#fffdf7" stroke="#33413b" stroke-width="2.2"/><path d="M60 24v9M55.5 28.5h9" stroke="#bc4749" stroke-width="3" stroke-linecap="round"/>` : "";
-  return `<svg viewBox="0 0 ${full?120:120} ${full?150:120}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${c.name}">
+  const headTilt = variant==="lying" ? ` transform="rotate(-4 60 60)"` : "";
+  return `<svg viewBox="0 0 120 ${full?150:120}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${c.name}">
+    ${pillow}${chairBack}
+    <g${headTilt}>
     ${hairBack}
     <ellipse cx="34" cy="60" rx="6" ry="8" fill="${c.skin}"/><ellipse cx="86" cy="60" rx="6" ry="8" fill="${c.skin}"/>
     <rect x="52" y="78" width="16" height="16" rx="6" fill="${c.skin}"/>
     <ellipse cx="60" cy="58" rx="${faceRx}" ry="${faceRy}" fill="${c.skin}"/>
     ${hairTop}${nurseCap}
     ${eyes}
-    <path d="M42 49 Q48 46 54 49M66 49 Q72 46 78 49" stroke="#5a4636" stroke-width="${c.brows==="thick"?3.8:2.4}" fill="none" stroke-linecap="round"/>
+    ${brows}
     <path d="M60 60 Q58 67 61 69" stroke="#c98d5f" stroke-width="2.2" fill="none" stroke-linecap="round"/>
     ${beard}${mouth}
-    ${c.blush===false?"":`<circle cx="41" cy="69" r="5" fill="#f2a48a" opacity=".65"/><circle cx="79" cy="69" r="5" fill="#f2a48a" opacity=".65"/>`}
+    ${variant==="anxious"||c.blush===false?"":`<circle cx="41" cy="69" r="5" fill="#f2a48a" opacity=".65"/><circle cx="79" cy="69" r="5" fill="#f2a48a" opacity=".65"/>`}
     ${mole}${freckles}${earring}
-    ${glasses}${body}
+    ${glasses}${sweat}
+    </g>
+    ${body}
   </svg>`;
 }
 
@@ -662,9 +721,18 @@ const ROLES = [
   {id:"dementiaFamily", faction:"user", char:"shufen", title:"長照使用者・失智家屬", name:"王淑芬（太太）",
    desc:"68 歲，先生明德開始忘東忘西、半夜起來找東西。你最怕的，是<b>他走出門回不了家</b>，也怕自己先倒下。",
    tags:["失智確診","共照中心","走失安全"]},
+  {id:"disabilityFamily", faction:"user", char:"yawen", title:"長照使用者・身障家屬", name:"何雅雯（太太）",
+   desc:"46 歲，先生建宏車禍出院後坐上輪椅。身障鑑定、長照評估、輔具、交通接送——你只想把日子<b>一格一格排回來</b>。",
+   tags:["身障鑑定","輔具無障礙","交通接送"]},
+  {id:"mentalHealthFamily", faction:"user", char:"xiuqin", title:"長照使用者・精神障礙家屬", name:"謝秀琴（媽媽）",
+   desc:"63 歲，兒子明軒出院回家一個月，慢慢找回生活節奏。你最想知道：<b>他這樣，能申請長照嗎？</b>危機的夜裡，又該找誰？",
+   tags:["長照收案","社區復健","危機求助"]},
   {id:"caregiver", faction:"staff", char:"afen", title:"從業人員・照顧服務員", name:"阿芬",
    desc:"每天到林家協助洗澡、備餐、陪走路。你是離阿嬤最近的人，也最常遇到<b>「順便幫一下」的為難</b>。",
    tags:["服務界線","異常通報","自立支援"]},
+  {id:"homeCareWorker", faction:"staff", char:"xiaowen", title:"從業人員・居服員", name:"吳小雯（新進居服員）",
+   desc:"剛入行三個月，今天接手林阿嬤的居家服務。學姊阿芬交班給你，你想把每一趟服務做穩，也<b>把自己照顧好</b>。",
+   tags:["到宅判斷","家屬配合","情緒照顧"]},
   {id:"supervisor", faction:"staff", char:"judu", title:"從業人員・居家督導", name:"李美惠",
    desc:"負責派案、排班、督導照服員。家屬的要求、人員的請假、服務的品質，<b>全部先到你這裡</b>。",
    tags:["派案排班","客訴處理","跨單位溝通"]},
@@ -893,6 +961,33 @@ dietitian:{
  5:{title:"日照喘息那天，廚房也放假", body:"喘息服務每年 32,340 元（2–6 級）或 48,510 元（7–8 級），可安排居家或日間照顧喘息；去日照那天有午餐和活動，小玲不用備餐。再加上冷凍備餐、一鍋料理與支持服務據點，照顧者從廚房休息一下，餐桌才走得久。實用提醒：日照喘息提前排，那天廚房放假；平時冷凍備餐，忙的時候加熱就好。"},
  6:{title:"體重往下掉：子瑄回報調整計畫", body:"體重持續下降、食慾變差或血糖不穩，要記錄飲食與體重，回診請醫師找原因；營養師依醫師指示調整疾病飲食。狀況改變同時回報個管人員，評估調整照顧計畫，必要時申請復評。不要把體重下降當成正常老化。實用提醒：每週固定時間量體重並記錄，持續下降就帶紀錄回診找原因。"},
  7:{title:"吃得下，才有力氣復健：子瑄的結尾叮嚀", body:"菜單、食物質地與備餐方法留給家人；體重下降、嗆咳發燒、血糖異常，盡快回診評估。家庭照顧者專線 0800-507272 與支持服務據點，是小玲累的時候的後援。吃得下、吃得安全，日子就回來了。實用提醒：菜單與食物質地貼在廚房，家人照著備餐；嗆咳發燒盡快就醫。"}
+},
+disabilityFamily:{
+ 0:{title:"雅雯先跑鑑定：證明和長照是兩條線", body:"身心障礙證明和長照服務是兩套制度：證明先向戶籍地公所申請鑑定表，再到指定醫院鑑定、經審核後核發；長照則是領有證明、且經照管中心 CMS 評估核定等級 2–8 級後，才能使用服務。拿到證明不會自動有人來家裡，長照要另外打 1966 申請。實用提醒：先到戶籍地公所領鑑定表，鑑定完成等證明核發；同時把洗澡、移位、如廁需要多少幫忙記下來，之後評估用得上。"},
+ 1:{title:"建宏的評估日：移位洗澡照實說", body:"照管專員用照顧管理評估量表（CMS）看吃飯、洗澡、如廁、移位與走路等日常生活功能，核定長照需要等級 2–8 級；第 1 級未失能不符合補助資格。評估完要等核定通知，不會當場知道等級；通知來了，個管人員才依額度排照顧計畫。實用提醒：評估時把夜裡如廁、移位要幾個人扶照實、具體地說；等待期間有疑問打 1966。"},
+ 2:{title:"雅雯這樣排自付額：先看明細再決定", body:"何家是一般戶：照顧及專業服務、喘息自付 16%，第二類 5%、第一類（低收等）0%；交通接送一般戶約 21–30%，輔具及居家無障礙一般戶 30%。四包錢專款專用、不能互挪，用多少付多少，超過核定額度的部分全額自費。實用提醒：請個管把每月服務次數與自付額逐項列出來，看著明細排預算，不會月底才嚇一跳。"},
+ 3:{title:"輪椅進得了浴室嗎：何家的無障礙改造", body:"扶手、洗澡椅、門檻斜坡這類輔具及居家無障礙改善，用長照第三包額度（三年 4 萬元），先經輔具評估人員評估核定，再到特約單位購置或施工，多採代償墊付、只付自付額。身障輔具補助是另一條線，同一項目在最低使用年限內不能兩邊重複申請，先問清楚再買。實用提醒：改造前先量輪椅寬度與浴室門寬，評估時把最卡的那一段路指給評估人員看。"},
+ 4:{title:"去復健的車：交通接送從第二包來", body:"長照第二包交通接送（每月約 1,680–2,400 元）用於就醫、復健、洗腎等往返，一般戶自付約 21–30%，要依計畫提前向特約單位預約。各縣市另有復康巴士服務身心障礙者，資格與預約方式依縣市規定，兩條線分清楚，才不會約錯車。實用提醒：回診與復健日期一確定就先約車，約不到立刻告訴個管，不要當天才想辦法。"},
+ 6:{title:"雅雯回辦公室那天：喘息先排好", body:"喘息是讓主要照顧者休息的服務，建宏第 6 級每年額度 32,340 元（2–6 級；7–8 級 48,510 元），可選居家、日間照顧或機構住宿喘息，要主動向個管提出、排進照顧計畫。把休息排進月曆，工作與照顧才排得下去。實用提醒：想用喘息提前跟個管說、排好日期，不要等累垮了才臨時找人。"},
+ 7:{title:"雅雯也有後援：照顧者據點與家庭照顧假", body:"家庭照顧者關懷專線 0800-507272（週一至週五 9:00–18:00）；各縣市家庭照顧者支持服務據點提供諮詢、課程與喘息活動；受僱者也可向雇主申請家庭照顧假。建宏狀況改變時，聯繫個管調整計畫、必要時申請復評。實用提醒：把 0800-507272 存進手機，累的時候先打電話聊聊，再決定下一步。"}
+},
+mentalHealthFamily:{
+ 0:{title:"明軒能申請長照嗎：秀琴先打 1966", body:"精神障礙者領有身心障礙證明、生活功能需要協助時，可以申請長照：打 1966，由照管中心派照管專員到宅做 CMS 評估，核定等級 2–8 級後使用服務。年紀輕、身體能走，不代表沒有照顧需求；需要提醒作息、陪同就醫與看顧，都值得先評估看看。實用提醒：打 1966 前先記下明軒一天的生活：起床、吃藥、洗澡、出門各需要多少提醒，評估時照實說。"},
+ 1:{title:"需要提醒也算需求：明軒的評估日", body:"CMS 評估看的不只是身體，也看認知、情緒與日常生活功能：要提醒吃藥、作息顛倒、不敢出門，這些都是照顧需求。評估完要等核定通知，不會當場知道等級；通知來了，個管人員才依額度排計畫。實用提醒：評估時把最擔心的日常情境說具體，等待期間有疑問打 1966，或聯繫社區心理衛生中心。"},
+ 2:{title:"謝家的窗口地圖：長照、心衛中心、門診", body:"長照評估找照管專員（打 1966），照顧計畫與喘息找個管人員；社區心理衛生中心提供諮詢、關懷訪視與社區支持資源連結；藥物與病情找精神科主治醫師。三邊分工不同、互相配合，秀琴不用自己當總機。實用提醒：把個管、心衛中心與門診的電話寫在同一張紙上，貼在冰箱門。"},
+ 3:{title:"社區復健中心：白天有地方去", body:"社區復健中心是精神復健資源：病情相對穩定的學員白天到中心參加生活管理、社交技巧與復健活動，晚上回家。它不是失智社區服務據點，也不是一般長輩的 C 據點（巷弄長照站，服務健康、亞健康、衰弱與輕度失能失智長輩）。實用提醒：先和主治醫師或心衛中心討論轉介，從試上、短時間開始，慢慢熟悉，不用一次到位。"},
+ 5:{title:"焦慮的夜裡：謝家的安全計畫", body:"明軒焦慮、睡不著、覺得有人在看他時，先確保兩個人安全、降低刺激，溫和陪伴、不爭辯對錯，並聯繫心衛中心或主治團隊討論；有立即傷害自己或他人的危險，撥 110 或 119。秀琴自己快撐不住時，1925 安心專線 24 小時有人接。實用提醒：把夜裡求助順序寫下來——先陪伴、再聯繫誰、什麼情況打 110／119，慌的時候照著做。"},
+ 6:{title:"秀琴放假一天：不是放下明軒", body:"喘息讓主要照顧者休息：明軒第 3 級每年額度 32,340 元（2–6 級；7–8 級 48,510 元），可安排居家或日間照顧喘息，提前向個管提出、排進計畫。媽媽休息一天，明軒的生活照常有人陪，這不是放下，是讓照顧走得久。實用提醒：第一次喘息先短時間試，交班清單寫好吃藥時間與安撫方法，你才出得了門。"},
+ 7:{title:"秀琴在支持團體裡：原來不只我一個", body:"家庭照顧者關懷專線 0800-507272（週一至週五 9:00–18:00），各縣市家庭照顧者支持服務據點有諮詢、課程與支持團體；心衛中心也能連結家屬支持資源。明軒狀況改變時，聯繫個管調整計畫、必要時申請復評。實用提醒：先去支持團體坐一次、聽聽別人的故事，不用急著發言。"}
+},
+homeCareWorker:{
+ 0:{title:"小雯接班第一天：先看交班再進門", body:"居服員到宅前先看照顧計畫與交班紀錄：阿嬤的目標、服務項目、注意事項。排班與派案找居家督導，計畫調整找個管人員，評估定等級是照管專員，復能與護理指導是醫事人員。交班看清楚，進門才不慌。實用提醒：進門前默念三件事——今天的服務項目、阿嬤的目標、上次紀錄的異常。"},
+ 1:{title:"阿嬤說頭暈：小雯先停下來", body:"服務中個案頭暈、臉色不對，先停下活動、扶她坐穩休息，詢問症狀，記錄並通報居家督導、聯繫家屬；胸痛、呼吸喘、意識不清或突然無力，立刻撥 119，不要等服務做完。現場判斷的第一步，是先確保安全。實用提醒：把警訊記在心裡——胸痛、呼吸喘、意識改變、突然無力，先就醫再說。"},
+ 3:{title:"想加時陪散步：費用透過單位算", body:"超出計畫的加時服務，透過單位申請自費加購、依明細收費；長照額度內一般戶自付 16%、第二類 5%、第一類 0%，由服務單位在服務後收取。居服員不私下收現金、不私下約定，服務有紀錄、有保險，對家屬和你都有保障。實用提醒：家屬提出額外需求，先記下來回報居督，不要當場答應或收錢。"},
+ 4:{title:"助行器高度不對：小雯回報不硬撐", body:"洗澡椅高度、扶手位置、助行器握把高度不對，個案不敢用力、你也扶得吃力。輔具先經輔具評估人員評估核定（第三包三年 4 萬元額度）；發現損壞或高度不合，記錄回報居督，協調治療師或輔具單位調整，不要自己改裝。實用提醒：每次服務順手檢查扶手穩不穩、助行器高度對不對，異常寫進紀錄。"},
+ 5:{title:"下班還在想個案：小雯也要被接住", body:"照顧別人的人也會累：下班還放不下個案、睡不好、容易掉淚，先跟居家督導談負荷與排班，找學姊同儕聊聊；情緒快撐不住，1925 安心專線 24 小時有人接。把情緒說出來，不是脆弱，是讓自己做得久。實用提醒：每週留一個真正休息的時段，手機放下、走出門曬曬太陽。"},
+ 6:{title:"小玲放假那兩天：喘息交班清單", body:"喘息服務每年 32,340 元（2–6 級）或 48,510 元（7–8 級），林阿嬤第 5 級是 32,340 元。家屬放假期間的居家喘息，交班要寫清吃藥時間、夜間如廁、飲食與安撫方法；你照清單服務、確實記錄，家屬才放得下心。實用提醒：喘息服務前先確認交班清單與緊急聯絡人，服務後把狀況寫完整。"},
+ 7:{title:"小雯的觀察本：寫給個管的進步", body:"個案功能變好或變差，你的日常觀察先回報居家督導，再由個管人員評估調整計畫、必要時申請復評。吃飯、洗澡、走路與情緒的具體變化，是計畫調整最重要的依據。實用提醒：紀錄寫具體——走幾步、扶幾次、食慾如何，不要只寫「還好」。"}
 }
 
 };
@@ -2378,6 +2473,228 @@ dietitian: [
         ["回報個管，留下備餐方法、質地與體重監測重點，異常回診。",2,"完整的收尾：菜單、質地、備餐方法都留下來；體重下降、嗆咳發燒或血糖異常，盡快回診評估。",1],
         ["默默結束，不用交代。",1,"不交代，方法就斷了。把重點留給家人與團隊，營養照護才延續。",0]],
   card:"support", lesson:"菜單與方法留下來；體重與吞嚥異常回診。"}
+],
+
+disabilityFamily: [
+ {loc:"何家客廳", bg:"home", title:"出院回家兩個月", cast:["yawen","jianhong"], variants:{jianhong:"wheelchair"},
+  lines:[["narrator","先生建宏車禍出院回家兩個月了，下肢無力、坐輪椅，洗澡和移位都要你扶。你請了長假在家，桌上攤著公所領回來的身心障礙鑑定表。"],
+         ["jianhong","雅雯，這張表填完，是不是就有人來家裡幫忙了？"]],
+  q:"身障鑑定和長照服務，你先怎麼安排？",
+  opts:[["先完成鑑定申請，同時記下建宏需要幫忙的日常，證明下來就打 1966 申請長照評估。",2,"正確。向戶籍地公所申請鑑定表、到指定醫院鑑定；領有證明後打 1966，由照管中心評估長照需要等級。先把洗澡、移位、如廁的狀況記下來，評估時用得上。",0],
+        ["「等證明下來，服務應該會自己來吧。」先等就好。",0,"不會自動來。身心障礙證明和長照是兩套制度：證明要跑鑑定流程，長照要另外打 1966 申請、經評估核定等級後才有服務。兩條線都要主動申請。",-1],
+        ["「申請這些會不會被貼標籤？」先不要辦了。",1,"擔心可以理解，但證明是取得資源的鑰匙，不是標籤。先了解流程、一步一步來，建宏需要的協助才進得來。",0]],
+  card:"apply", lesson:"身障證明與長照是兩條線：鑑定跑公所與醫院，長照打 1966 評估。"},
+
+ {loc:"何家客廳", bg:"home", title:"照管專員來評估", cast:["yawen","zhaozhuan"],
+  lines:[["narrator","身心障礙證明核發下來後，你打了 1966。今天照管專員怡君到家裡評估，建宏坐在輪椅上，有點不好意思。"],
+         ["zhaozhuan","雅雯、建宏，我想了解平常移位、洗澡、如廁的狀況，照實說就好，這樣之後的服務才排得準。"]],
+  q:"評估時，你怎麼說明建宏的狀況？",
+  opts:[["「他其實還好，我扶一下就好。」輕描淡寫。",0,"說得太輕，等級可能被低估，該有的服務拿不到。評估看的是日常生活功能，移位要幾個人扶、夜裡如廁幾次，都要照實說。",-1],
+        ["「你們直接給最高等級就好，我們很需要。」",1,"等級依功能評估核定，不是喊價。把日常狀況說具體，就是爭取到合適額度最好的方法。",0],
+        ["照實、具體地說：移位要我扶、洗澡要協助、夜裡如廁也要起來陪。",2,"很好。照管專員用 CMS 量表核定等級 2–8 級，評估完要等核定通知，不會當場知道結果；通知來了，個管人員才依額度排照顧計畫。",0]],
+  card:"cms", lesson:"評估照實說、等核定通知；等級決定額度，個管再排計畫。"},
+
+ {loc:"何家餐桌", bg:"home", title:"額度排成計畫", cast:["yawen","gegan"],
+  lines:[["narrator","核定通知來了：建宏長照需要等級第 6 級。個管人員志明到家裡，和你們一起把額度排成照顧計畫。"],
+         ["gegan","雅雯，我們先排居家服務協助洗澡、專業復能練移位。費用我一項一項列給你看，你再決定次數。"]],
+  q:"面對計畫和自付額，你怎麼做？",
+  opts:[["「全部排滿就好，錢之後再說。」",0,"排滿不一定用得完，自付額也會跟著增加。四包錢專款專用、不能互挪，先依目標排優先順序，明細看清楚再決定。",-1],
+        ["看明細、問清楚自付 16% 怎麼算，依建宏的目標排優先順序。",2,"正確。一般戶照顧及專業服務自付 16%，用多少付多少；把每月次數與自付額逐項列出來，預算排得出來，計畫才走得久。",0],
+        ["「有補助應該不用錢吧？」拒絕付自付額。",1,"長照補助是額度，不是全額免費。自付額依法由服務單位收取；經濟有困難時，告訴個管，協助了解福利身分或社福資源。",0]],
+  card:"copay", lesson:"一般戶自付 16%，看明細排優先順序；四包錢不能互挪。"},
+
+ {loc:"何家浴室門口", bg:"bath", title:"輪椅進不了浴室", cast:["yawen","zhou"],
+  lines:[["narrator","服務開始後，職能治療師子庭到家裡看環境：浴室門太窄，輪椅進不去，門檻又高，建宏每次洗澡都像打仗。"],
+         ["zhou","雅雯，先別急著買東西。我們量好尺寸，扶手、洗澡椅和門檻斜坡一起評估，核定後再施工。"]],
+  q:"輔具與居家無障礙，你怎麼處理？",
+  opts:[["配合輔具評估，確認項目與尺寸；同一項目不和身障輔具補助重複申請。",2,"正確。長照第三包三年 4 萬元額度，先評估核定、多採代償墊付只付自付額；身障輔具是另一條線，同一項目在最低使用年限內不能兩邊重複申請，先問清楚再買。",0],
+        ["「改造太麻煩，抱他進浴室就好。」",1,"抱扶最傷腰，也最容易跌倒。門檻斜坡和扶手裝對位置，建宏自己能做的事變多，你也輕鬆很多。",0],
+        ["先上網買最貴的洗澡椅和扶手，裝了再說。",0,"先買後申請，補助可能拿不到，尺寸不合更危險。輔具及居家無障礙要先經評估核定，再到特約單位購置或施工。",-1]],
+  card:"aids", lesson:"輔具先評估核定再買；長照與身障補助同一項目不重複。"},
+
+ {loc:"何家門口", bg:"street", title:"去復健的車", cast:["yawen","jianhong"], variants:{jianhong:"wheelchair"},
+  lines:[["narrator","浴室改造完成，建宏洗澡輕鬆多了。接下來每週要回醫院復健，你站在門口，看著輪椅發愁怎麼去。"],
+         ["jianhong","雅雯，叫計程車我上不去，妳騎機車載我也不行……"]],
+  q:"往返醫院復健的交通，你怎麼安排？",
+  opts:[["「復健少去幾次沒關係，在家休息就好。」",1,"復健中斷，移位能力會退步。交通排好，復健才持續得下去；約不到車就告訴個管，不要默默取消。",0],
+        ["「我請假開車載你，抱你上下車就好。」",0,"抱扶上下車容易受傷，你也不能一直請假。長照有交通接送額度，各縣市也有復康巴士，先把資源用起來。",-1],
+        ["用長照第二包交通接送提前預約，並問個管復康巴士的資格與約法。",2,"正確。交通接送每月約 1,680–2,400 元額度，用於就醫、復健往返，一般戶自付約 21–30%，要提前向特約單位預約；復康巴士是縣市身障交通資源，資格與預約依縣市規定，兩條線分清楚。",0]],
+  card:"packs", lesson:"交通接送從第二包來、提前預約；復康巴士是另一條線。"},
+
+ {loc:"何家客廳", bg:"home", title:"需要幫忙，不是丟臉", cast:["yawen","jianhong"], variants:{jianhong:"wheelchair"},
+  lines:[["narrator","幾個月下來，建宏移位進步了，卻常常盯著窗外不說話。今天他推著輪椅到門口，又退了回來。"],
+         ["jianhong","雅雯，我這樣拖累妳，連巷口早餐店都去不了……"]],
+  q:"建宏情緒低落，你怎麼陪他往前？",
+  opts:[["「那我辭職全天陪你，你就不會孤單了。」",1,"辭職全扛，經濟和你的身心都會被壓垮。服務、喘息和支持資源一起用，照顧才走得久。",0],
+        ["陪他訂一個小目標——自己推輪椅去巷口買早餐，請個管把專業復能目標一起調整。",2,"很好的陪伴。把大目標切成小步，復能訓練對準他的生活目標；你陪他練、不代勞，他一點一點把日子拿回來。",1],
+        ["「不要亂想，我照顧你就好。」把所有事都接過來。",0,"全部代勞，他會更覺得自己沒用。情緒低落持續時，也要留意睡眠食慾，必要時陪同就醫評估，不要只叫他想開一點。",-1]],
+  card:null, lesson:"陪他訂小目標、不全代勞；情緒持續低落要就醫評估。"},
+
+ {loc:"何家餐桌・月曆旁", bg:"home", title:"雅雯要回辦公室了", cast:["yawen","gegan"],
+  lines:[["narrator","長假快結束了，你要回辦公室上班。志明來追蹤計畫，月曆上你把上班日一格一格圈起來。"],
+         ["gegan","雅雯，上班後白天誰陪建宏，我們先排好。你自己的休息，也要排進來。"]],
+  q:"工作與照顧要同時排，你先做什麼？",
+  opts:[["向個管提出喘息安排，排定居家喘息時段，讓自己安心上班、也留休息日。",2,"正確。建宏第 6 級喘息每年 32,340 元，可選居家、日照或機構住宿喘息；提前排好，你上班安心，建宏也有人陪。",0],
+        ["「我上班前把一切弄好就好，不用休息。」",0,"硬撐的結果通常是先倒下。喘息額度就是為照顧者準備的，要主動排進計畫，不要等累垮才用。",-1],
+        ["「喘息是把他丟給別人，我做不到。」",1,"喘息不是丟下他，是讓照顧的人充電。先短時間試一次，你會發現他被照顧得很好，你也回得來。",0]],
+  card:"respite", lesson:"喘息每年 32,340 元（2–6 級）或 48,510 元（7–8 級），提前排進計畫，工作照顧都排得下。"},
+
+ {loc:"巷口早餐店", bg:"street", title:"早餐是他自己買的", cast:["yawen","jianhong"], variants:{jianhong:"wheelchair"},
+  lines:[["narrator","半年後的一個早晨，建宏自己推著輪椅到巷口早餐店，買了兩份蛋餅回來。你站在門口，眼眶有點熱。"],
+         ["jianhong","雅雯，今天換我買早餐。妳下午不是要去照顧者支持團體嗎？去吧，家裡有我。"]],
+  q:"日子上軌道了，你下一步怎麼安排？",
+  opts:[["「都穩定了，資源就不用再用了。」全部停掉。",0,"穩定是因為資源在支撐。狀況會變，計畫要持續追蹤調整；你的支持團體和休息，也不要停。",-1],
+        ["「我把工作辭了，專心陪他就好。」",1,"日子好不容易排回來，不用再全部推翻。工作、照顧、休息各留一格，才是長久的排法。",0],
+        ["持續用服務與喘息，去支持據點走走；建宏狀況改變時找個管調整、必要時復評。",2,"完整的上軌道：服務持續、照顧者有後援、狀況改變有窗口。家庭照顧者專線 0800-507272 與支持服務據點，都是你的後援。",1]],
+  card:"support", lesson:"上軌道不是停掉資源：持續服務、照顧者後援、狀況改變找個管。"}
+],
+
+mentalHealthFamily: [
+ {loc:"謝家客廳", bg:"home", title:"出院回家一個月", cast:["xiuqin","mingxuan"], variants:{mingxuan:"lying"},
+  lines:[["narrator","兒子明軒因思覺失調症住院治療，出院回家一個月了。他規律回診吃藥，但白天多半躺在床上，起床、洗澡、吃飯都要你提醒。"],
+         ["mingxuan","媽，我身體又沒怎樣，長照不是給老人家的嗎？我這樣也能申請喔？"]],
+  q:"明軒這樣能不能申請長照，你怎麼做？",
+  opts:[["「你還年輕、能走路，應該不行啦。」放棄申請。",0,"年紀輕、身體能走，不代表沒有照顧需求。領有身心障礙證明、生活功能需要協助的人，可以打 1966 申請，由照管中心評估。",-1],
+        ["打 1966 申請評估，把明軒需要提醒作息、陪同就醫的日常說清楚。",2,"正確。精神障礙者領有身心障礙證明、經 CMS 評估核定等級 2–8 級後，就能使用長照服務。先評估，才知道能用什麼。",0],
+        ["「申請了會不會被鄰居知道？」先不要辦。",1,"擔心被標籤很常見，但評估與服務都有保密規範。先打 1966 問清楚流程，你和明軒一起決定。",0]],
+  card:"apply", lesson:"領有身障證明、需要生活協助，就能打 1966 申請長照評估。"},
+
+ {loc:"謝家客廳", bg:"home", title:"照管專員來評估", cast:["xiuqin","zhaozhuan"],
+  lines:[["narrator","你打了 1966，今天照管專員怡君到家裡評估。明軒坐在沙發邊，有點緊張，手一直搓著衣角。"],
+         ["zhaozhuan","秀琴、明軒，我想了解平常起床、吃藥、洗澡、出門的狀況。慢慢說，照實說就好。"]],
+  q:"評估時，你怎麼說明明軒的狀況？",
+  opts:[["「他身體很好，什麼都能自己來。」怕被貼標籤。",0,"說得太輕，需要的協助就排不進來。評估看的是日常生活功能與需要提醒、看顧的程度，照實說才配得到合適的服務。",-1],
+        ["照實、具體地說：要提醒起床吃藥、作息顛倒、不敢自己出門。",2,"很好。CMS 評估也看認知、情緒與日常生活功能，核定等級 2–8 級；評估完等核定通知，個管人員再依額度排計畫。",0],
+        ["把明軒住院的經過全部講給專員聽就好。",1,"病史可以簡要說明，但評估重點是現在的生活功能：哪些事要提醒、哪些事做不到，說具體最有幫助。",0]],
+  card:"cms", lesson:"需要提醒也算需求；評估照實說、等核定通知。"},
+
+ {loc:"謝家餐桌", bg:"home", title:"三個窗口怎麼分", cast:["xiuqin","gegan"],
+  lines:[["narrator","核定通知來了：明軒長照需要等級第 3 級。個管人員志明到家裡排計畫，你桌上還放著社區心理衛生中心的單張。"],
+         ["gegan","秀琴，長照這邊我排居家服務陪明軒整理生活、陪同外出；心衛中心那邊有諮詢和關懷訪視，門診藥物找主治醫師。我們分工，你不用自己當總機。"]],
+  q:"窗口這麼多，你怎麼安排？",
+  opts:[["「全部找志明就好，他應該什麼都能處理。」",0,"個管負責長照計畫與媒合，但藥物調整找醫師、社區支持找心衛中心。分工清楚，每件事才找對人。",-1],
+        ["把三邊電話寫在同一張紙上：計畫找個管、社區支持找心衛中心、藥物找主治醫師。",2,"正確。長照、心衛中心與門診互相配合，你只要知道每件事先找誰，就不用一支一支電話自己猜。",0],
+        ["「太複雜了，我自己顧就好。」全部推掉。",1,"一個人全扛最容易累垮。先從一項服務開始用，慢慢熟悉，團隊會陪你排。",0]],
+  card:"who", lesson:"計畫找個管、社區支持找心衛中心、藥物找主治醫師。"},
+
+ {loc:"社區復健中心門口", bg:"daycare", title:"白天有地方去", cast:["xiuqin","mingxuan"],
+  lines:[["narrator","心衛中心協助轉介社區復健中心，今天你陪明軒來看看。裡面有人在做手工、有人聊天，氣氛比想像中輕鬆。"],
+         ["mingxuan","媽，這裡的人跟我差不多……我可以先試上看看嗎？晚上還是回家睡喔。"]],
+  q:"社區復健中心，你怎麼陪明軒開始？",
+  opts:[["「去了就要每天去，不能半途而廢。」先講好規矩。",0,"壓力太大反而退縮。從試上、短時間開始，慢慢熟悉人和環境，復健的路才走得下去。",-1],
+        ["陪他試上、從短時間開始，和中心與主治醫師保持聯繫，慢慢增加。",2,"正確。社區復健中心白天提供生活管理、社交技巧與復健活動，晚上回家；它不是失智據點，也不是長輩的 C 據點，是精神復健的資源。",0],
+        ["「在家休息就好，不要去給人家看。」",1,"把自己關在家裡，作息更容易顛倒。有地方去、有人互動，是找回生活節奏的重要一步。",0]],
+  card:"community", lesson:"社區復健中心白天活動、晚上回家；試上慢慢來。"},
+
+ {loc:"謝家客廳", bg:"home", title:"他說想停藥", cast:["xiuqin","mingxuan"],
+  lines:[["narrator","明軒去社區復健中心幾週了，作息慢慢穩定。今天他看著藥袋，皺著眉頭。"],
+         ["mingxuan","媽，這藥吃了手會抖、早上爬不起來。我覺得我好了，可以不要吃了吧？"]],
+  q:"明軒想停藥，你怎麼做？",
+  opts:[["「好啊，好了就不用吃，省得受罪。」",0,"自行停藥容易讓病情波動，之前的穩定可能前功盡棄。副作用要記錄下來，帶去門診和醫師討論調整。",-1],
+        ["陪他把手抖、嗜睡的狀況記下來，回診時和主治醫師討論，不自行停藥。",2,"正確。藥物要不要調整、怎麼調整，由醫師評估；你陪他記錄副作用、規律回診，就是最好的銜接。",0],
+        ["偷偷把藥減半，他就不會抖了。",1,"減藥也要醫師評估。私自調整劑量，病情和副作用都可能更難控制，先回診討論。",0]],
+  card:null, lesson:"不自行停藥；記錄副作用，回診和醫師討論。"},
+
+ {loc:"謝家客廳・夜裡", bg:"homeNight", title:"焦慮的夜裡", cast:["xiuqin","mingxuan"], variants:{mingxuan:"anxious"},
+  lines:[["narrator","半夜兩點，明軒在客廳走來走去，說睡不著、覺得有人在看他。你心跳很快，手心都是汗。"],
+         ["mingxuan","媽，我好怕……他們是不是又要來了？"]],
+  q:"這樣的夜裡，你先怎麼做？",
+  opts:[["「不要亂想，回去睡覺！」大聲制止。",0,"爭辯和責備只會讓他更害怕。先確保安全、降低刺激，溫和陪伴，再聯繫專業團隊討論。",-1],
+        ["先陪他坐下、放慢呼吸，確認沒有立即危險，再聯繫心衛中心或主治團隊；有立即危險撥 110 或 119。",2,"正確。先安撫、不爭辯，聯繫心衛中心或主治團隊；若有立即傷害自己或他人的危險，撥 110 或 119。你自己快撐不住時，1925 安心專線 24 小時有人接。",0],
+        ["把門鎖起來，讓他一個人在客廳冷靜。",1,"獨自面對恐懼只會更慌。陪伴、降低刺激、聯繫團隊，才是安全的做法。",0]],
+  card:"safety", lesson:"危機夜先陪伴確保安全，聯繫團隊；立即危險撥 110／119，撐不住打 1925。"},
+
+ {loc:"謝家餐桌", bg:"home", title:"秀琴放假一天", cast:["xiuqin","gegan"],
+  lines:[["narrator","那一夜之後，志明來追蹤計畫。你這幾個月幾乎沒睡過整覺，腰也開始痠了。"],
+         ["gegan","秀琴，明軒的喘息額度還沒用。我們排居家喘息陪他一天，你去看醫生、睡個午覺，好不好？"]],
+  q:"喘息安排，你怎麼決定？",
+  opts:[["「我走了他怎麼辦？不用了。」",0,"你倒下，明軒更沒人陪。喘息就是讓照顧者休息的服務，先短時間試，你會發現他被陪得很好。",-1],
+        ["排居家喘息先試一天，交班清單寫好吃藥時間與安撫方法。",2,"正確。明軒第 3 級喘息每年 32,340 元，可安排居家或日間照顧喘息；媽媽休息一天不是放下他，是讓照顧走得久。",1],
+        ["「那我去旅行一個月，全部交給你們。」",1,"休息要循序漸進。先從一天開始，讓明軒和服務人員熟悉，之後再慢慢拉長。",0]],
+  card:"respite", lesson:"喘息每年 32,340 元（2–6 級）或 48,510 元（7–8 級）；媽媽休息，不是放下他。"},
+
+ {loc:"家庭照顧者支持據點", bg:"office", title:"原來不只我一個", cast:["xiuqin","mingxuan"],
+  lines:[["narrator","半年後，明軒自己搭車去社區復健中心，藥盒也自己排好了。今天你第一次走進家庭照顧者支持團體，門口明軒陪你站著。"],
+         ["mingxuan","媽，妳進去吧。我去中心上課，下課我們一起回家。"]],
+  q:"走到這一步，你下一步怎麼安排？",
+  opts:[["「都穩定了，服務和團體都不用再去了。」",0,"穩定是資源一起支撐的結果。持續回診、復健與支持團體，狀況改變時找個管調整，才不會又回到原點。",-1],
+        ["走進支持團體，持續回診與復健；狀況改變時聯繫個管調整計畫、必要時復評。",2,"完整的上軌道：明軒有生活節奏，你也有同伴。家庭照顧者專線 0800-507272 與支持服務據點，都是你的後援。",1],
+        ["「我還是守著他就好，不用認識別人。」",1,"照顧者的孤單最傷人。聽聽別人的故事，你會發現原來不只你一個人走這條路。",0]],
+  card:"support", lesson:"他有節奏、你有同伴；持續支持，狀況改變找個管。"}
+],
+
+homeCareWorker: [
+ {loc:"林家門口", bg:"street", title:"接班第一天", cast:["xiaowen","afen"],
+  lines:[["narrator","你入行三個月，今天接手林阿嬤的居家服務。阿嬤中風出院回家第二個月，服務已上軌道；學姊阿芬在門口交班給你。"],
+         ["afen","小雯，阿嬤的目標是自己洗澡、走到巷口。計畫和交班紀錄都在這裡，她怕生，你慢慢來。"]],
+  q:"第一次進林家前，你先做什麼？",
+  opts:[["直接敲門進去，服務做了再說。",0,"沒看計畫就進門，容易做錯項目、漏掉注意事項。先看交班，進門才穩。",-1],
+        ["先看照顧計畫與交班紀錄，確認服務項目、阿嬤的目標與注意事項，再敲門自我介紹。",2,"正確。排班找居家督導、計畫調整找個管、專業問題找醫事人員；你先搞懂自己的位置和今天的任務，服務就穩了一半。",0],
+        ["請阿芬陪你做完今天，你在旁邊看就好。",1,"跟班學習很好，但你已經是正式派案的居服員。看完交班、自己進門，遇到問題再回報督導。",0]],
+  card:"who", lesson:"先看交班再進門：項目、目標、注意事項都確認。"},
+
+ {loc:"林家客廳", bg:"home", title:"阿嬤說頭暈", cast:["xiaowen","ama"],
+  lines:[["narrator","服務進行到陪同活動，阿嬤扶著助行器站起來，忽然臉色發白，手緊抓著握把。"],
+         ["ama","小雯，我頭有點暈……先不要走好不好？"]],
+  q:"阿嬤頭暈，你先怎麼做？",
+  opts:[["「再走幾步就到椅子了，撐一下。」繼續陪走。",0,"頭暈時繼續走最容易跌倒。先停下來、扶她坐穩，確認狀況再說。",-1],
+        ["立刻停下、扶阿嬤坐穩休息，詢問症狀，記錄並通報居督、聯繫家屬；胸痛、呼吸喘或意識不清立刻撥 119。",2,"正確的現場判斷：先確保安全，再通報。頭暈可能是身體警訊，不要硬把服務做完。",0],
+        ["倒杯熱水給她喝，休息一下就繼續服務。",1,"休息是對的，但還要記錄、通報，讓督導和家屬知道，必要時就醫評估，不要自己判斷沒事。",0]],
+  card:"safety", lesson:"頭暈先停下坐穩、記錄通報；胸痛呼吸喘意識不清撥 119。"},
+
+ {loc:"林家浴室", bg:"bath", title:"她想自己擰毛巾", cast:["xiaowen","ama"],
+  lines:[["narrator","幾週後，阿嬤扶著扶手洗澡，自己拿起毛巾慢慢擰，水一滴一滴落下來。你的手抬起來，又放了下去。"],
+         ["ama","小雯，妳不要幫我，我自己擰。雖然慢，可是我做得到。"]],
+  q:"阿嬤想自己來，你怎麼做？",
+  opts:[["「我幫妳比較快。」接過毛巾全部做完。",0,"全部代勞，能力會退步，目標也達不到。居服員的專業，是陪她自己來。",-1],
+        ["在旁邊守著安全，讓她自己擰、自己洗，適時提醒步驟，做完一起確認。",2,"這就是自立支援：你扶一點、她做多一點。服務時間花在陪練上，阿嬤的進步才留得下來。",1],
+        ["那我去外面等，洗好叫我。",1,"尊重自主很好，但浴室是跌倒高風險的地方，要在看得到、扶得到的位置守著。",0]],
+  card:null, lesson:"陪她自己來、不全代勞；守著安全，就是專業。"},
+
+ {loc:"林家門口", bg:"street", title:"想加時陪散步", cast:["xiaowen","xiaoling"],
+  lines:[["xiaoling","小雯，媽媽最近喜歡去廟口坐坐。妳下班後私下多陪她一小時，我直接付現金給妳，好嗎？"],
+         ["xiaowen","小玲，我先把今天的服務做完，妳的需求我記下來。"]],
+  q:"家屬想私下加時付現金，你怎麼回應？",
+  opts:[["「好啊，一小時我收便宜一點。」私下答應。",0,"私下服務沒有紀錄與保險，出事責任說不清，也違反單位規定。費用與排班都要透過單位。",-1],
+        ["說明加時可透過單位申請自費加購、依明細收費，你先回報居督安排。",2,"溫和而清楚。額度內一般戶自付 16%，超出計畫的加時透過單位申請自費服務，明細清楚、服務有保障。",0],
+        ["「不行，那不是我的工作。」轉身離開。",1,"界線是對的，但給家屬一條路——找居督申請加購，關係才維護得住。",0]],
+  card:"copay", lesson:"加時透過單位申請、明細收費；不私下收現金。"},
+
+ {loc:"林家浴室", bg:"bath", title:"助行器高度不對", cast:["xiaowen","ama"],
+  lines:[["narrator","今天阿嬤扶助行器站起來，肩膀聳得高高的，握把好像太低了。你扶著她，腰也開始痠。"],
+         ["ama","小雯，這台助行器最近怪怪的，我扶起來不順手。"]],
+  q:"輔具高度不對，你怎麼做？",
+  opts:[["拿工具自己把助行器調高，馬上就能用。",0,"輔具規格與高度要經評估確認，自己改裝有安全風險。記錄回報，協調專業人員調整。",-1],
+        ["記錄狀況回報居督，請治療師或輔具單位確認高度與規格，調整前先用安全的方式陪同。",2,"正確。輔具經評估核定（第三包三年 4 萬元額度），高度對，阿嬤敢用力，你的腰也受保護。",0],
+        ["「忍一下就好，習慣就順手了。」",1,"不順手的輔具會讓她不敢走、你扶得更吃力。回報調整，是對兩個人的保護。",0]],
+  card:"aids", lesson:"輔具不對就回報調整，不自己改裝、不硬撐。"},
+
+ {loc:"單位休息室", bg:"office", title:"下班還在想個案", cast:["xiaowen","afen"],
+  lines:[["narrator","這週連續幾個個案情緒都很重，你回家還一直想著阿嬤頭暈那天，睡也睡不好。休息室裡，阿芬遞給你一杯熱茶。"],
+         ["afen","小雯，妳最近臉色不太好。照顧別人的人，也要有人接住喔。"]],
+  q:"自己的情緒快滿出來，你怎麼做？",
+  opts:[["「沒事，居服員本來就辛苦。」忍著不說。",0,"情緒累積是離職與職業傷害的常見原因。說出來、調整負荷，才做得久。",-1],
+        ["跟居督談這週的負荷與排班，找學姊聊聊；情緒快撐不住時打 1925 安心專線。",2,"正確。督導可以調整派案與休息，同儕支持也很重要；1925 安心專線 24 小時有人接。把自己照顧好，是專業的一部分。",1],
+        ["下班後去個案家多陪一會兒，心裡比較踏實。",1,"放不下個案的心情可以理解，但界線要守住。把擔心寫進紀錄、交給團隊，你才能真正休息。",0]],
+  card:"support", lesson:"情緒說出來、找督導與同儕；撐不住打 1925。"},
+
+ {loc:"林家客廳", bg:"home", title:"小玲放假那兩天", cast:["xiaowen","xiaoling"],
+  lines:[["narrator","小玲排了兩天假去旅行，居家喘息由你接手。她出門前，把一張交班清單交給你，手還是有點抖。"],
+         ["xiaoling","小雯，藥盒、夜裡如廁、她喜歡的豆漿都寫在這裡。媽媽就拜託妳了。"]],
+  q:"喘息服務交班，你先確認什麼？",
+  opts:[["「放心去玩，我都熟了。」清單收起來不用看。",0,"再熟也要對清單：吃藥時間、夜間狀況、緊急聯絡人，漏一項都可能出問題。",-1],
+        ["逐項確認交班清單與緊急聯絡人，服務後確實記錄狀況給小玲和居督。",2,"正確。林阿嬤第 5 級喘息每年 32,340 元，居家喘息讓小玲安心放假；你照清單服務、寫好紀錄，家屬才放得下心。",0],
+        ["「妳不在我壓力好大，還是不要去了。」",1,"家屬放假是喘息的目的。把你的擔心告訴居督，確認支援方式，不要讓家屬不敢休息。",0]],
+  card:"respite", lesson:"喘息交班逐項確認、確實記錄，家屬才放得下心。"},
+
+ {loc:"巷口豆漿攤", bg:"street", title:"她自己買到豆漿了", cast:["xiaowen","ama"],
+  lines:[["narrator","幾個月後，阿嬤扶著助行器走到巷口，自己跟老闆說要一杯溫豆漿。你站在旁邊，把這一幕記進觀察本。"],
+         ["ama","小雯，妳看，我自己走到了。以前我連洗澡都要人扶呢。"]],
+  q:"阿嬤明顯進步，你的下一步是？",
+  opts:[["「進步了就不用服務了。」建議全部停掉。",0,"進步是服務與練習的成果。計畫要依現在的功能調整，不是直接停掉；狀況改變由個管評估。",-1],
+        ["把具體觀察回報居督，轉給個管評估調整計畫：陪走距離、練習目標一起更新。",2,"完整的收尾：你的觀察本寫著走幾步、扶幾次、食慾如何，個管就能把計畫調得更貼近阿嬤現在的生活。",0],
+        ["默默替她高興就好，不用記錄。",1,"進步不記錄，團隊就不知道。寫下來，下一個目標才訂得出來。",0]],
+  card:"reassess", lesson:"觀察寫具體、回報調整計畫；進步要被記錄下來。"}
 ]
 
 };
@@ -2573,6 +2890,36 @@ dietitian:[
  ["thought","我聽見電鍋跳起來的聲音，看見小玲靠著流理台掉淚。我知道她不是沒用，是太累了。"],
  ["thought","我陪小玲看著體重計數字又少一公斤，把紀錄寫好，帶去回診給醫師看。"],
  ["thought","我看阿嬤吃完一碗飯，胃口回來了。吃得下，復健才有力氣，路也走得遠，我替她高興。"]
+],
+disabilityFamily:[
+ ["thought","我把鑑定表攤在桌上，一格一格看。出院回家兩個月了，我請的長假一天天減少，我得把申請的路先搞清楚。"],
+ ["thought","我看建宏把手放在膝蓋上，有點不好意思。我握住他的手，決定把夜裡如廁的事也老實說出來。"],
+ ["thought","我看著志明把明細一項一項列出來，數字不再是一團霧。我先搞懂自付多少，心裡才有底。"],
+ ["thought","我蹲下來量浴室門寬，輪椅的輪子就卡在門檻前。先評估再改造，我不要再抱他進浴室了。"],
+ ["thought","我站在門口看建宏推著輪椅，復健的路還很長。我先把車約好，他才去得了。"],
+ ["thought","我聽建宏說自己是拖油瓶，心裡一酸。我不跟他爭辯，先陪他把巷口那段路練起來。"],
+ ["thought","我把月曆上的上班日圈起來，也把休息日圈起來。我回辦公室之前，要先把喘息排好。"],
+ ["thought","我看建宏提著蛋餅推輪椅回來，眼睛有點熱。半年前我以為日子回不來了，原來是一格一格排回來的。"]
+],
+mentalHealthFamily:[
+ ["thought","我看明軒坐在沙發邊搓著衣角。出院回家一個月了，我最想知道的是：他這樣，有沒有人能陪我們一起顧。"],
+ ["thought","我把提醒吃藥、作息顛倒這些小事一件一件說出來。說出來不丟臉，我是來幫他爭取協助的。"],
+ ["thought","我把三支電話寫在同一張紙上，貼上冰箱門。原來不用我一個人當總機，我肩膀鬆了一點。"],
+ ["thought","我站在社區復健中心門口，看明軒探頭往裡看。他說想試上看看，我心裡的石頭放下一半。"],
+ ["thought","我看著藥袋，又看明軒抖著的手。我陪他把副作用記下來，回診好好跟醫師說，不自己停藥。"],
+ ["thought","我聽見客廳走來走去的腳步聲，心跳得很快。我先陪他坐下，再照著寫好的順序聯繫團隊。"],
+ ["thought","我看著牆上那幅太陽掛畫，幾個月沒睡過整覺了。我排一天喘息去看醫生、睡午覺，這不是放下他。"],
+ ["thought","我站在支持團體門口，明軒陪我站著。原來這條路不只我一個人走，我想進去聽聽大家的故事。"]
+],
+homeCareWorker:[
+ ["thought","我站在林家門口，深吸一口氣。入行三個月，第一次自己接手別人的個案，我手心有點出汗，心裡一直想：阿嬤會不會不習慣我？"],
+ ["thought","我看阿嬤臉色發白、手緊抓握把，心裡一緊。我先扶她坐穩，其他的等一下再說。"],
+ ["thought","我看阿嬤自己擰毛巾，水一滴一滴落下來。我忍住沒有接手，她做得到，我守著就好。"],
+ ["thought","我聽小玲說私下付現金，心裡有點為難。她是真的需要幫忙，我也怕一句話說錯，就傷了剛建立起來的信任。"],
+ ["thought","我扶著阿嬤，感覺助行器高度不對，我的腰也痠了。我記錄回報，不自己改裝、不硬撐。"],
+ ["thought","我捧著阿芬遞來的熱茶，眼眶有點熱。下班還一直想個案，我要跟督導談談，把自己也照顧好。"],
+ ["thought","我把小玲的交班清單逐項看完，藥盒、夜裡如廁都確認好。她放假這兩天，我讓她安心。"],
+ ["thought","我站在豆漿攤旁，看阿嬤自己說要一杯溫豆漿。我把這一幕寫進觀察本，她的進步要被看見。"]
 ]
 
 };
@@ -2660,7 +3007,19 @@ const ENDINGS = {
   dietitian:{heading:"子瑄陪阿嬤把胃口找回來", story:"你算出熱量與蛋白質缺口，配合吞嚥質地調整餐點，教小玲簡化備餐，也擋下營養品亂買。阿嬤吃得下、吃得夠，復健才有力氣。",
   echo:"開頭桌上只有半碗白粥配醬瓜，阿嬤吃兩口就放下湯匙；現在她自己吃完一碗飯，還去巷口雜貨店買雞蛋。胃口回來了，日子也回來了。",
   thanks:"阿嬤說：「子瑄，謝謝妳沒有逼我多吃，是把食物變得好吃又好吞。我現在吃得下了。」",
-  step:"明天幫長輩的餐盤加一份蛋白質——一顆蛋、一杯豆漿或一塊豆腐；體重持續下降，先記錄、回診問醫師。"}
+  step:"明天幫長輩的餐盤加一份蛋白質——一顆蛋、一杯豆漿或一塊豆腐；體重持續下降，先記錄、回診問醫師。"},
+  disabilityFamily:{heading:"雅雯把日子一格一格排回來了", story:"你從鑑定表開始，跑完身障鑑定與長照評估，排計畫、改浴室、約交通、排喘息，也陪建宏訂下自己買早餐的目標。何家的日子，重新上軌道了。",
+  echo:"開頭你攤著鑑定表問：「填完這張表，是不是就有人來幫忙了？」現在建宏自己推輪椅去巷口買早餐，你也回辦公室上班。原來日子不是等回來的，是一格一格排回來的。",
+  thanks:"建宏說：「雅雯，謝謝妳沒有把我當病人顧，是陪我把生活拿回來。明天早餐，還是我買。」",
+  step:"明天把下一次喘息和復健交通先約好，寫進月曆；再陪建宏訂一個這個月的小目標。"},
+  mentalHealthFamily:{heading:"秀琴陪明軒，慢慢找回節奏", story:"你打了 1966、陪他評估、認識社區復健中心，熬過焦慮的夜裡，也終於給自己放了假、走進支持團體。明軒有生活節奏，你也有同伴了。",
+  echo:"開頭明軒問你：「我這樣也能申請長照嗎？」現在他自己搭車去社區復健中心，你走進支持團體。答案是能——而且這條路，你們不用自己走。",
+  thanks:"明軒說：「媽，謝謝妳那天夜裡沒有罵我，是陪我坐下來。現在我比較不怕了，妳也要好好休息。」",
+  step:"明天把夜裡求助順序再看一次，確認心衛中心與門診電話都在冰箱門上；再給自己排一個下午的休息。"},
+  homeCareWorker:{heading:"小雯陪阿嬤走到巷口了", story:"你從交班紀錄開始，學會現場判斷、守住界線、回報輔具與觀察，也把自己的情緒照顧好。阿嬤自己買到豆漿，你也成為能被託付的居服員。",
+  echo:"開頭你站在林家門口，把交班紀錄看了一遍又一遍，怕自己做不好；現在阿嬤扶著助行器自己買豆漿，你的觀察本寫滿她的進步。穩，是一趟一趟服務走出來的。",
+  thanks:"阿嬤說：「小雯，謝謝妳沒有全部幫我做完。妳在旁邊守著，我就敢自己來。」",
+  step:"明天進門前先看交班紀錄，服務後把一個具體觀察寫下來；下班後，留十分鐘給自己散步曬太陽。"}
 
 };
 
@@ -2679,6 +3038,24 @@ function bgSVG(theme){
     <rect x="-78" y="-122" width="40" height="40" fill="#fdf3d8" stroke="#0e6b62" stroke-width="5"/>
     <rect x="40" y="-122" width="40" height="40" fill="#fdf3d8" stroke="#0e6b62" stroke-width="5"/></g>`;
   let mid = "";
+  if(theme==="homeNight"){
+    return `<svg class="bg" viewBox="0 0 960 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect width="960" height="460" fill="#2f3b4c"/>
+      <rect x="90" y="62" width="250" height="190" rx="14" fill="#16233a" stroke="#101a29" stroke-width="7"/>
+      <path d="M215 62v190M90 157h250" stroke="#101a29" stroke-width="6"/>
+      <circle cx="282" cy="106" r="23" fill="#f7e8b8"/><circle cx="294" cy="99" r="20" fill="#16233a"/>
+      <g fill="#f7e8b8"><circle cx="130" cy="96" r="3.4"/><circle cx="172" cy="128" r="2.6"/><circle cx="126" cy="196" r="2.8"/>
+      <circle cx="258" cy="188" r="3"/><circle cx="308" cy="150" r="2.4"/><circle cx="190" cy="84" r="2.4"/></g>
+      <path d="M90 252 Q170 214 260 244 T430 244 L430 252Z" fill="#101a29"/>
+      <rect x="600" y="80" width="150" height="110" rx="10" fill="#3a4658" stroke="#101a29" stroke-width="6"/>
+      <circle cx="675" cy="122" r="24" fill="#8a6a58"/><path d="M632 172 q43-30 86 0" stroke="#1f4d4a" stroke-width="8" fill="none"/>
+      <circle cx="838" cy="268" r="86" fill="#f7c948" opacity=".14"/>
+      <path d="M818 300 l20-58 20 58Z" fill="#e9a13b"/><rect x="834" y="300" width="8" height="72" fill="#101a29"/>
+      <rect x="560" y="300" width="330" height="92" rx="26" fill="#1f4d4a"/>
+      <rect x="536" y="330" width="52" height="72" rx="20" fill="#173c3a"/><rect x="862" y="330" width="52" height="72" rx="20" fill="#173c3a"/>
+      <rect x="600" y="318" width="86" height="56" rx="14" fill="#6b5a48"/><rect x="760" y="318" width="86" height="56" rx="14" fill="#5d4a52"/>
+      <rect y="392" width="960" height="68" fill="#4a3d2e"/><path d="M0 392h960" stroke="#382e22" stroke-width="5"/></svg>`;
+  }
   if(theme==="home"||theme==="bath"){
     const wall = theme==="bath" ? "#cfe8e4" : "#f6e3c8";
     mid = `<rect width="960" height="460" fill="${wall}"/>
@@ -2871,28 +3248,34 @@ function show(id){
   ["#home","#game","#end"].forEach(s=>$(s).classList.toggle("hidden", s!==id));
   window.scrollTo({top:0, behavior:"instant"});
 }
-/* 選項順序每局打亂：最佳選項（原第 2 個）的位置在 A/B/C 之間平衡分布，不固定在 B */
-function makeOptionOrders(total){
+/* 選項順序每局打亂：最佳選項（分數最高者，不假設它在資料裡的位置）的位置在 A/B/C 之間平衡分布 */
+function makeOptionOrders(scenes){
+  const total = scenes.length;
   const positions = [];
   while(positions.length < total){
     const trio = [0,1,2];
     for(let i=trio.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [trio[i],trio[j]] = [trio[j],trio[i]]; }
     positions.push(...trio);
   }
-  return positions.slice(0,total).map(bestPos=>{
-    const rest = Math.random() < .5 ? [0,2] : [2,0];
+  return positions.slice(0,total).map((bestPos, sceneIdx)=>{
+    const opts = scenes[sceneIdx].opts;
+    let bestIdx = 0;
+    opts.forEach((o,i)=>{ if(o[1] > opts[bestIdx][1]) bestIdx = i; });
+    const rest = opts.map((_,i)=>i).filter(i=>i!==bestIdx);
+    if(Math.random() < .5) rest.reverse();
     const order = [];
-    for(let pos=0; pos<3; pos++) order.push(pos===bestPos ? 1 : rest.shift());
+    for(let pos=0; pos<opts.length; pos++) order.push(pos===bestPos ? bestIdx : rest.shift());
     return order;
   });
 }
 function startGame(roleId){
   const role = ROLES.find(r=>r.id===roleId);
+  if(!role) return false;
   G = {role, scene:0, line:0, know:0, trust:5, energy:7, log:[], lessons:[], best:0,
        cards:new Set(), cardTotal:STORIES[role.id].filter(sc=>sc.card).length,
-       optionOrders:makeOptionOrders(STORIES[role.id].length)};
+       optionOrders:makeOptionOrders(STORIES[role.id])};
   $("#hud-avatar").innerHTML = avatarSVG(CHARS[role.char]);
-  $("#hud-role").textContent = {case:"個案",family:"家屬",dementiaFamily:"失智家屬",caregiver:"照顧服務員",supervisor:"居家督導",casemgr:"個管人員",medical:"醫事人員",physician:"醫師",tcm:"中醫師",pt:"物理治療師",slp:"語言治療師",nurse:"護理師",psychologist:"心理師",pharmacist:"藥師",respiratory:"呼吸治療師",dietitian:"營養師",assessor:"照管專員",discharge:"出院準備小組",dementiaMgr:"失智共照個管師"}[role.id];
+  $("#hud-role").textContent = {case:"個案",family:"家屬",dementiaFamily:"失智家屬",disabilityFamily:"身障家屬",mentalHealthFamily:"精神障礙家屬",caregiver:"照顧服務員",homeCareWorker:"居服員",supervisor:"居家督導",casemgr:"個管人員",medical:"醫事人員",physician:"醫師",tcm:"中醫師",pt:"物理治療師",slp:"語言治療師",nurse:"護理師",psychologist:"心理師",pharmacist:"藥師",respiratory:"呼吸治療師",dietitian:"營養師",assessor:"照管專員",discharge:"出院準備小組",dementiaMgr:"失智共照個管師"}[role.id];
   $("#hud-name").textContent = role.name;
   show("#game");
   renderScene();
@@ -2928,7 +3311,7 @@ function renderActors(sc, speakerId){
     const c = CHARS[id], speaking = id===speakerId;
     const isYou = id===G.role.char;
     return `<div class="actor ${pos[i]} ${speaking?"speaking":"dim"}${isYou?" has-you":""}">
-      ${avatarSVG(c,true)}
+      ${avatarSVG(c,true, sc.variants ? sc.variants[id] : undefined)}
       ${isYou?`<span class="you-flag">你・${c.name}</span>`:""}
       <span class="nametag">${c.name} <small>${c.title}</small></span></div>`;
   }).join("");
@@ -3005,7 +3388,9 @@ function choose(sc, idx, pos){
   const trustDelta = score===2 ? 2 : score===1 ? 1 : -1;
   G.know += knowGain;
   G.trust = Math.max(0, Math.min(20, G.trust + trustDelta));
-  G.energy = Math.max(0, Math.min(10, G.energy + (energyDelta||0)));
+  const energyBefore = G.energy;
+  G.energy = Math.max(0, Math.min(9, G.energy + (energyDelta||0)));
+  const energyApplied = G.energy - energyBefore; /* 已到上限 9 時不再顯示 +1，回饋與實際體力一致 */
   if(score===2) G.best++;
   G.lessons.push(sc.lesson);
   G.log.push({who:`你的選擇（${["A","B","C"][pos]}）`, text, cls:"choice-log"});
@@ -3032,7 +3417,7 @@ function choose(sc, idx, pos){
   const deltas = [
     knowGain ? `★ 知識 +${knowGain}` : `★ 知識 +0`,
     `♥ 信任 ${trustDelta>0?"+":""}${trustDelta}`,
-    energyDelta ? `● 體力 ${energyDelta>0?"+":""}${energyDelta}` : ""
+    energyApplied ? `● 體力 ${energyApplied>0?"+":""}${energyApplied}` : ""
   ].filter(Boolean).map(d=>`<span>${d}</span>`).join("");
 
   const fbBox = $("#feedback");
@@ -3103,7 +3488,7 @@ function endGame(){
   }else cardsAll.classList.add("hidden");
   const allDone = $("#end-all");
   if(finished.size===ROLES.length){
-    allDone.textContent = "十九種身分全部完成，你是真正的長照好厝邊！";
+    allDone.textContent = "二十二種身分全部完成，你是真正的長照好厝邊！";
     allDone.classList.remove("hidden");
   }else allDone.classList.add("hidden");
 }
@@ -3122,6 +3507,18 @@ $("#btn-copy").addEventListener("click", async ()=>{
   }
 });
 renderCards();
+
+/* 網址參數預選身分：game.html?role=nurse 直接以該身分開場（供首頁角色小測驗連結）。
+   代碼不存在或讀不到參數時，正常顯示身分選擇頁，不報錯。 */
+(function preselectRoleFromQuery(){
+  try{
+    const wanted = new URLSearchParams(window.location.search).get("role");
+    if(!wanted) return;
+    const role = ROLES.find(r=>r.id===wanted)
+              || ROLES.find(r=>r.id.toLowerCase()===String(wanted).trim().toLowerCase());
+    if(role) startGame(role.id);
+  }catch(e){ /* 參數讀取失敗就留在身分選擇頁 */ }
+})();
 </script>
 </body>
 </html>
