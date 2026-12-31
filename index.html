@@ -1950,6 +1950,26 @@
     }
     .to-top[hidden] { display: none; }
 
+    /* ============================================================
+       手機浮動按鈕防遮擋（2026-12-31）：只在 ≤640px 生效，電腦版不動
+       問題：68px 機器人按鈕＋下方「問小幫手」標籤、52px 回到頂部按鈕，
+       在手機上會蓋住捲到角落的文字（CMS 表最右欄、計算機底部說明、
+       快速入口卡片右側）。做法：兩個按鈕都縮小、拿掉機器人按鈕下方
+       標籤（縮短垂直佔位）、#botBubble／#tourBar 跟著上移、頁尾與
+       計算機頁底部留白加大（最底部內容能捲到按鈕上方）、錨點跳轉
+       留出底部安全距離（搜尋自動展開跳轉時目標不落在按鈕區）。
+       ============================================================ */
+    @media (max-width: 640px) {
+      html { scroll-padding-bottom: 96px; }
+      #botFab { width: 52px; height: 52px; font-size: 1.6rem; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+      #botFab::after { display: none; }
+      #botBubble { bottom: calc(72px + env(safe-area-inset-bottom, 0px)); right: 10px; }
+      #tourBar { bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+      .to-top { width: 44px; height: 44px; font-size: 1.2rem; left: calc(10px + env(safe-area-inset-left, 0px)); bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+      .footer { padding-bottom: calc(140px + env(safe-area-inset-bottom, 0px)); }
+      .calc-page-view { padding: 24px 0 96px; }
+    }
+
     @media (min-width: 640px) {
       .faq-hero h1 { font-size: 2.1rem; }
       .faq-item summary { padding: 18px 22px; }
