@@ -2384,6 +2384,212 @@
       </div>
     </section>
 
+<!-- 角色小測驗專區（2026-12-31 新增，僅改暫存檔，未上線） -->
+<style>
+.rq-quiz{background:#FEFAEF;padding:40px 16px 48px;color:#5A3E2B;}
+.rq-quiz *{box-sizing:border-box;}
+.rq-inner{max-width:760px;margin:0 auto;background:#fff;border:1px solid #F0E2C8;border-radius:20px;padding:28px 24px;box-shadow:0 8px 24px rgba(90,62,43,.08);}
+.rq-eyebrow{color:#F57C00;font-weight:700;letter-spacing:.05em;margin:0 0 8px;font-size:.95rem;text-align:center;}
+.rq-quiz h2{color:#5A3E2B;text-align:center;font-size:1.7rem;line-height:1.4;margin:0 0 8px;}
+.rq-sub{text-align:center;color:#7A5C44;line-height:1.7;margin:0 0 20px;font-size:1rem;}
+.rq-progress{display:flex;align-items:center;gap:10px;margin:0 0 18px;}
+.rq-bar{flex:1;height:8px;background:#F5EAD3;border-radius:99px;overflow:hidden;}
+.rq-bar i{display:block;height:100%;width:25%;background:#F57C00;border-radius:99px;transition:width .3s ease;}
+.rq-count{font-size:.9rem;color:#7A5C44;white-space:nowrap;}
+.rq-q{font-size:1.15rem;font-weight:700;line-height:1.6;margin:0 0 14px;color:#5A3E2B;}
+.rq-opts{display:grid;gap:10px;}
+.rq-opt{display:block;width:100%;text-align:left;background:#FFFDF6;border:2px solid #EADFC8;border-radius:14px;padding:14px 16px;font-size:1rem;line-height:1.6;color:#5A3E2B;cursor:pointer;font-family:inherit;}
+.rq-opt:hover{border-color:#F57C00;background:#FFF7ED;}
+.rq-opt:focus-visible{outline:3px solid #F57C00;outline-offset:2px;}
+.rq-back{background:none;border:none;color:#B07A3F;cursor:pointer;font-size:.95rem;padding:8px 0 0;margin-top:4px;text-decoration:underline;font-family:inherit;}
+.rq-skip{text-align:center;margin:18px 0 0;font-size:.95rem;color:#7A5C44;}
+.rq-skip a{color:#B07A3F;}
+.rq-result{text-align:center;}
+.rq-result .rq-label{color:#F57C00;font-weight:700;margin:0 0 4px;}
+.rq-role{font-size:1.45rem;font-weight:800;line-height:1.4;margin:0 0 2px;color:#5A3E2B;}
+.rq-name{font-size:1.05rem;color:#7A5C44;margin:0 0 4px;}
+.rq-desc{line-height:1.8;text-align:left;background:#FEFAEF;border:1px solid #F0E2C8;border-radius:12px;padding:14px 16px;margin:14px 0;color:#5A3E2B;}
+.rq-tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 20px;padding:0;list-style:none;}
+.rq-tags li{background:#FFF3E0;color:#8A4B00;border-radius:99px;padding:4px 12px;font-size:.88rem;}
+.rq-play{display:inline-block;background:#F57C00;color:#fff;font-weight:700;text-decoration:none;padding:13px 28px;border-radius:99px;font-size:1.05rem;line-height:1.4;}
+.rq-play:hover{background:#E65100;color:#fff;}
+.rq-alt{display:block;margin-top:14px;color:#B07A3F;font-size:.95rem;}
+.rq-reset{display:block;margin:16px auto 0;background:none;border:1px solid #EADFC8;border-radius:99px;padding:8px 20px;color:#7A5C44;cursor:pointer;font-size:.95rem;font-family:inherit;}
+.rq-reset:hover{border-color:#F57C00;color:#F57C00;}
+@media (max-width:640px){
+  .rq-quiz{padding:28px 12px 36px;}
+  .rq-inner{padding:22px 16px;}
+  .rq-quiz h2{font-size:1.45rem;}
+  .rq-q{font-size:1.05rem;}
+  .rq-play{display:block;text-align:center;}
+  .rq-role{font-size:1.3rem;}
+}
+</style>
+<section class="rq-quiz" id="role-quiz" aria-label="角色小測驗">
+  <div class="rq-inner">
+    <p class="rq-eyebrow">🎮 照顧之路大冒險</p>
+    <h2>測測你是哪種照顧者？</h2>
+    <p class="rq-sub">四個問題，約 40 秒。測完幫你挑一個最適合的遊戲身分，直接開始玩——邊玩邊認識長照。</p>
+
+    <div id="rq-quiz-body">
+      <div class="rq-progress" aria-hidden="true"><div class="rq-bar"><i id="rq-bar"></i></div><span class="rq-count" id="rq-count">第 1 題 / 共 4 題</span></div>
+
+      <div class="rq-step" data-step="1">
+        <p class="rq-q">第 1 題：你最近最常遇到的是哪一種狀況？</p>
+        <div class="rq-opts">
+          <button class="rq-opt" type="button" data-q="1" data-a="q1a">長輩剛出院回家，家裡一片混亂，不知道第一步該找誰</button>
+          <button class="rq-opt" type="button" data-q="1" data-a="q1b">長輩開始忘東忘西、半夜起來走動，我很怕他走出門回不了家</button>
+          <button class="rq-opt" type="button" data-q="1" data-a="q1c">家人坐上輪椅，或是生病之後，生活全變了，要重新安排</button>
+        </div>
+      </div>
+
+      <div class="rq-step" data-step="2" hidden>
+        <p class="rq-q">第 2 題：你現在最想先搞懂什麼？</p>
+        <div class="rq-opts">
+          <button class="rq-opt" type="button" data-q="2" data-a="q2a">申請流程、補助額度，到底要先找誰</button>
+          <button class="rq-opt" type="button" data-q="2" data-a="q2b">每天照顧的實際做法：洗澡、吃飯、走路、翻身</button>
+          <button class="rq-opt" type="button" data-q="2" data-a="q2c">長輩的身體和心情：吃藥、營養、情緒、睡不好</button>
+        </div>
+        <button class="rq-back" type="button" data-back="1">← 回上一題</button>
+      </div>
+
+      <div class="rq-step" data-step="3" hidden>
+        <p class="rq-q">第 3 題：你喜歡怎麼開始玩？</p>
+        <div class="rq-opts">
+          <button class="rq-opt" type="button" data-q="3" data-a="q3a">跟著一個家庭的故事走，邊玩邊學</button>
+          <button class="rq-opt" type="button" data-q="3" data-a="q3b">站在第一線人員的角度，看看他們怎麼做決定</button>
+          <button class="rq-opt" type="button" data-q="3" data-a="q3c">直接挑戰專業判斷，看看自己會怎麼做</button>
+        </div>
+        <button class="rq-back" type="button" data-back="2">← 回上一題</button>
+      </div>
+
+      <div class="rq-step" data-step="4" hidden>
+        <p class="rq-q">第 4 題：如果可以先體驗一種幫忙，你最想先試試哪一種？</p>
+        <div class="rq-opts">
+          <button class="rq-opt" type="button" data-q="4" data-a="q4a">每天有人來家裡，幫忙洗澡、做飯，陪長輩走走</button>
+          <button class="rq-opt" type="button" data-q="4" data-a="q4b">有人陪長輩練走路、練說話，把身體慢慢調回來</button>
+          <button class="rq-opt" type="button" data-q="4" data-a="q4c">有人把吃藥、吃飯、睡覺和心情，還有申請流程一次顧好</button>
+        </div>
+        <button class="rq-back" type="button" data-back="3">← 回上一題</button>
+      </div>
+
+      <div class="rq-result" id="rq-result" hidden>
+        <p class="rq-label">✨ 最適合你的身分是</p>
+        <p class="rq-role" id="rq-role-title"></p>
+        <p class="rq-name" id="rq-role-name"></p>
+        <p class="rq-desc" id="rq-role-desc"></p>
+        <ul class="rq-tags" id="rq-role-tags"></ul>
+        <a class="rq-play" id="rq-play" href="game.html">用這個身分開始玩 →</a>
+        <a class="rq-alt" href="game.html">看看其他 21 種身分</a>
+        <button class="rq-reset" type="button" id="rq-reset">重新測一次</button>
+      </div>
+
+      <p class="rq-skip">不想測驗？<a href="game.html">直接去選身分，22 種身分任你挑 →</a></p>
+    </div>
+    <noscript><p style="text-align:center;"><a href="game.html" style="color:#F57C00;">直接去選身分，開始玩照顧之路大冒險 →</a></p></noscript>
+  </div>
+</section>
+<script>
+(function(){
+  "use strict";
+  /* 身分資料：標題、姓名、說明與標籤皆取自遊戲檔 ROLES 的實際描述（僅縮寫，未編造）。 */
+  var RQ_ROLES = [
+    {id:"case",title:"長照使用者・個案",name:"林玉蘭阿嬤",desc:"中風出院後左邊手腳沒力，洗澡都要人扶。最怕變成家人的負擔，也怕被送去住機構。",tags:["認識評估","四包錢","防詐騙"]},
+    {id:"family",title:"長照使用者・家屬",name:"林小玲（女兒）",desc:"48 歲，上有媽媽、下有孩子，還要上班。電話一支接一支，只想知道：到底要先找誰？",tags:["1966 入口","多重窗口","喘息服務"]},
+    {id:"dementiaFamily",title:"長照使用者・失智家屬",name:"王淑芬（太太）",desc:"68 歲，先生開始忘東忘西、半夜起來找東西。最怕他走出門回不了家，也怕自己先倒下。",tags:["失智確診","共照中心","走失安全"]},
+    {id:"disabilityFamily",title:"長照使用者・身障家屬",name:"何雅雯（太太）",desc:"46 歲，先生車禍出院後坐上輪椅。身障鑑定、長照評估、輔具、交通接送，只想把日子一格一格排回來。",tags:["身障鑑定","輔具無障礙","交通接送"]},
+    {id:"mentalHealthFamily",title:"長照使用者・精神障礙家屬",name:"謝秀琴（媽媽）",desc:"63 歲，兒子出院回家一個月，慢慢找回生活節奏。最想知道：他這樣，能申請長照嗎？",tags:["長照收案","社區復健","危機求助"]},
+    {id:"caregiver",title:"從業人員・照顧服務員",name:"阿芬",desc:"每天到林家協助洗澡、備餐、陪走路。是離阿嬤最近的人，也最常遇到「順便幫一下」的為難。",tags:["服務界線","異常通報","自立支援"]},
+    {id:"homeCareWorker",title:"從業人員・居服員",name:"吳小雯（新進居服員）",desc:"剛入行三個月，今天接手林阿嬤的居家服務。想把每一趟服務做穩，也把自己照顧好。",tags:["到宅判斷","家屬配合","情緒照顧"]},
+    {id:"supervisor",title:"從業人員・居家督導",name:"李美惠",desc:"負責派案、排班、督導照服員。家屬的要求、人員的請假、服務的品質，全部先到她這裡。",tags:["派案排班","客訴處理","跨單位溝通"]},
+    {id:"casemgr",title:"從業人員・個管人員",name:"王志明",desc:"A 單位個案管理員，負責把額度變成一份真的能用的照顧計畫，再媒合各單位一起合作。",tags:["擬計畫","額度規劃","追蹤復評"]},
+    {id:"medical",title:"從業人員・醫事人員",name:"周子庭（職能治療師）",desc:"提供專業服務，目標不是「幫她做完」，而是讓阿嬤一步步自己來。",tags:["復能目標","輔具建議","居家安全"]},
+    {id:"physician",title:"從業人員・醫師",name:"高醫師（神經內科）",desc:"林阿嬤的主治醫師。家屬最想問的一句話是「她還會好嗎？」",tags:["病情說明","開立醫囑","轉介長照"]},
+    {id:"tcm",title:"從業人員・中醫師",name:"沈醫師",desc:"用針灸與中藥陪阿嬤調理睡眠、食慾與僵硬的左手。調理是輔助，西藥不能停。",tags:["針灸調理","中西醫配合","偏方防詐"]},
+    {id:"pt",title:"從業人員・物理治療師",name:"郭家豪",desc:"陪阿嬤從椅子站起來、扶著助行器走到巷口。讓她敢走、走得穩、不跌倒。",tags:["步行訓練","助行器指導","跌倒預防"]},
+    {id:"slp",title:"從業人員・語言治療師",name:"黃思穎",desc:"阿嬤喝水會嗆、講話含糊。評估吞嚥、調整食物質地，也陪她把想說的話慢慢說出來。",tags:["吞嚥評估","食物質地","溝通練習"]},
+    {id:"nurse",title:"從業人員・護理師",name:"張雅筑",desc:"到宅做護理指導：藥盒怎麼分、皮膚怎麼顧、傷口怎麼看。家屬半夜慌張時，第一個想到的就是她。",tags:["用藥提醒","皮膚傷口","異常警訊"]},
+    {id:"psychologist",title:"從業人員・心理師",name:"蘇郁婷",desc:"陪阿嬤面對「我沒用了」的低落，也陪小玲把眼淚和壓力說出口。工具不是藥，是傾聽、理解與一起想辦法。",tags:["情緒支持","壓力調適","家庭溝通"]},
+    {id:"pharmacist",title:"從業人員・藥師",name:"蔡承恩",desc:"林家桌上攤著三家醫院的藥袋、鄰居送的藥膏和一堆保健食品。要把藥整理清楚，讓阿嬤吃對藥、不重複、不衝突。",tags:["用藥安全","多重用藥整理","服藥提醒"]},
+    {id:"respiratory",title:"從業人員・呼吸治療師",name:"鄭宜蓁",desc:"阿嬤中風後咳痰咳不出來，夜裡打鼾又呼吸暫停。陪她把痰咳出來、把氧氣用對，讓她呼吸順、睡得穩。",tags:["呼吸照護","咳痰與氧氣","睡眠呼吸"]},
+    {id:"dietitian",title:"從業人員・營養師",name:"劉子瑄",desc:"阿嬤吃得少、體重一直掉，小玲每天煮粥煮到懷疑人生。要讓她吃得下、吃得夠、吃得安全，才有力氣復健。",tags:["吞嚥飲食","營養補充","備餐建議"]},
+    {id:"assessor",title:"從業人員・照管專員",name:"陳怡君",desc:"在縣市照顧管理中心工作，到宅評估功能、核定等級與額度。是長照的守門人，也是很多家庭遇到的第一個人。",tags:["CMS 評估","核定等級","公平把關"]},
+    {id:"discharge",title:"從業人員・醫院出院準備小組",name:"許雅婷",desc:"在醫院裡陪病人與家屬準備回家：盤點照顧需求、轉介長照、教會照護技巧，讓出院不是把問題丟回家。",tags:["出院銜接","家庭會議","照護衛教"]},
+    {id:"dementiaMgr",title:"從業人員・失智共照中心個管師",name:"吳佳蓉",desc:"陪疑似失智的家庭完成確診，連結社區據點與長照服務，在每個階段陪照顧者一起想辦法。",tags:["協助確診","連結據點","照顧者支持"]}
+  ];
+  /* 計分：每題選項給相關身分加分；同分時按 RQ_PRIORITY 順序取先者（情境相關的身分優先）。
+     2026-12-31 加第 4 題：第 4 題把「到宅幫忙／復健調理／藥食心情＋流程」三種味道分開，
+     再微調前 3 題配分（題目文字不動），讓 22 種身分在 81 條路徑中都測得到。 */
+  var RQ_SCORE = {
+    q1a:{family:2,discharge:2,"case":1,assessor:1,casemgr:1},
+    q1b:{dementiaFamily:3,dementiaMgr:2,"case":1},
+    q1c:{disabilityFamily:2,mentalHealthFamily:1,medical:1,family:1,respiratory:1},
+    q2a:{assessor:2,casemgr:2,discharge:1,dementiaMgr:1,supervisor:1},
+    q2b:{caregiver:3,homeCareWorker:2,pt:2,nurse:1,medical:1,slp:1,dietitian:2,respiratory:1},
+    q2c:{physician:2,pharmacist:2,dietitian:2,psychologist:2,slp:1,respiratory:2,tcm:1,nurse:1,mentalHealthFamily:2},
+    q3a:{family:3,"case":2,dementiaFamily:2,disabilityFamily:2,mentalHealthFamily:2},
+    q3b:{supervisor:3,casemgr:2,homeCareWorker:2,caregiver:2,assessor:1,discharge:1,dementiaMgr:1,medical:1},
+    q3c:{physician:2,pt:2,nurse:2,slp:1,pharmacist:1,tcm:2,respiratory:1,dietitian:1,psychologist:2,medical:1},
+    q4a:{homeCareWorker:3,caregiver:1,nurse:4,"case":4,supervisor:1},
+    q4b:{pt:3,slp:4,tcm:3,medical:3,respiratory:2,physician:2},
+    q4c:{pharmacist:4,dietitian:4,psychologist:3,assessor:4,respiratory:4,discharge:3,tcm:1,nurse:1}
+  };
+  var RQ_PRIORITY = ["dementiaFamily","disabilityFamily","discharge","dementiaMgr","mentalHealthFamily","assessor","supervisor","casemgr","caregiver","homeCareWorker","physician","tcm","pt","slp","nurse","psychologist","pharmacist","respiratory","dietitian","medical","family","case"];
+  var answers = {};
+  var bar = document.getElementById("rq-bar");
+  var count = document.getElementById("rq-count");
+  function showStep(n){
+    var steps = document.querySelectorAll("#role-quiz .rq-step");
+    for(var i=0;i<steps.length;i++){ steps[i].hidden = (steps[i].getAttribute("data-step") !== String(n)); }
+    document.getElementById("rq-result").hidden = true;
+    if(bar) bar.style.width = (n===1?"25%":n===2?"50%":n===3?"75%":"100%");
+    if(count) count.textContent = "第 " + n + " 題 / 共 4 題";
+  }
+  function pickRole(){
+    var scores = {};
+    RQ_ROLES.forEach(function(r){ scores[r.id]=0; });
+    Object.keys(answers).forEach(function(k){
+      var pts = RQ_SCORE[answers[k]] || {};
+      Object.keys(pts).forEach(function(id){ if(scores.hasOwnProperty(id)) scores[id]+=pts[id]; });
+    });
+    var best=null, bestScore=-1;
+    RQ_PRIORITY.forEach(function(id){
+      if(scores[id]>bestScore){ bestScore=scores[id]; best=id; }
+    });
+    for(var i=0;i<RQ_ROLES.length;i++){ if(RQ_ROLES[i].id===best) return RQ_ROLES[i]; }
+    return RQ_ROLES[1];
+  }
+  function showResult(){
+    var role = pickRole();
+    document.querySelectorAll("#role-quiz .rq-step").forEach(function(s){ s.hidden=true; });
+    document.getElementById("rq-role-title").textContent = role.title;
+    document.getElementById("rq-role-name").textContent = role.name;
+    document.getElementById("rq-role-desc").textContent = role.desc;
+    var tags = document.getElementById("rq-role-tags");
+    tags.innerHTML = "";
+    role.tags.forEach(function(t){ var li=document.createElement("li"); li.textContent=t; tags.appendChild(li); });
+    document.getElementById("rq-play").setAttribute("href","game.html?role="+role.id);
+    if(bar) bar.style.width = "100%";
+    if(count) count.textContent = "完成！";
+    var res = document.getElementById("rq-result");
+    res.hidden = false;
+    if(typeof res.scrollIntoView === "function"){ res.scrollIntoView({behavior:"smooth",block:"nearest"}); }
+  }
+  document.querySelectorAll("#role-quiz .rq-opt").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      answers["q"+btn.getAttribute("data-q")] = btn.getAttribute("data-a");
+      var q = parseInt(btn.getAttribute("data-q"),10);
+      if(q<4){ showStep(q+1); } else { showResult(); }
+    });
+  });
+  document.querySelectorAll("#role-quiz .rq-back").forEach(function(btn){
+    btn.addEventListener("click", function(){ showStep(parseInt(btn.getAttribute("data-back"),10)); });
+  });
+  document.getElementById("rq-reset").addEventListener("click", function(){ answers={}; showStep(1); });
+})();
+</script>
+
+
     <section class="about-section" id="about">
       <div class="container">
 
