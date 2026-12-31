@@ -1915,6 +1915,32 @@
     .faq-sources ul { margin: 0 0 12px 1.2em; font-size: .95rem; line-height: 1.9; }
     .faq-sources a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; word-break: break-word; }
 
+    /* 首頁收合區塊（文字多的地方預設收合，點開看全文） */
+    .collapse-block { background:#fff; border:1.5px solid var(--border-color); border-radius:16px; margin:16px 0; overflow:hidden; }
+    .collapse-block > summary { display:flex; align-items:center; gap:10px; min-height:52px; padding:12px 18px; cursor:pointer; list-style:none; background:var(--accent-soft); font-weight:800; font-size:1.05rem; line-height:1.5; color:#7c2d12; touch-action:manipulation; }
+    .collapse-block > summary::-webkit-details-marker { display:none; }
+    .collapse-block > summary::marker { content:""; }
+    .collapse-block > summary:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+    .collapse-block .cb-title { flex:1; }
+    .collapse-block .cb-hint { flex-shrink:0; font-size:.92rem; font-weight:700; color:var(--accent); white-space:nowrap; }
+    .collapse-block .cb-hint-close { display:none; }
+    .collapse-block[open] .cb-hint-open { display:none; }
+    .collapse-block[open] .cb-hint-close { display:inline; }
+    .collapse-block > summary::after { content:"＋"; font-size:1.4rem; line-height:1.2; color:var(--accent); flex-shrink:0; }
+    .collapse-block[open] > summary::after { content:"－"; }
+    .collapse-block[open] > summary { background:#ffedd5; }
+    .collapse-block .collapse-body { padding:16px 18px 20px; }
+    .collapse-block .collapse-body > :first-child { margin-top:0; }
+    .collapse-block .collapse-body > :last-child { margin-bottom:0; }
+    /* 卡片內的收合（最新消息、錦囊） */
+    .card .collapse-block { margin:12px 0 0; border-radius:12px; }
+    .card .collapse-block > summary { min-height:48px; padding:10px 14px; font-size:1rem; }
+    /* faq-sources 卡片改成收合時：外框留給 details，內距由 summary/body 承接 */
+    details.faq-sources { padding:0; }
+    details.faq-sources > summary { border-radius:16px 16px 0 0; }
+    details.faq-sources .collapse-body { padding:0 20px 16px; }
+    details.faq-sources .collapse-body ol, details.faq-sources .collapse-body ul { margin:0 0 12px 1.2em; font-size:.95rem; line-height:1.9; }
+
     /* 回到頂端 */
     .to-top {
       position: fixed; left: calc(14px + env(safe-area-inset-left, 0px)); bottom: calc(14px + env(safe-area-inset-bottom, 0px));
@@ -2622,6 +2648,9 @@
           </div>
 
           <div class="about-story">
+            <details id="cb-about-story" class="collapse-block">
+              <summary aria-expanded="false"><span class="cb-title">📖 我們的故事</span><span class="cb-hint cb-hint-open">展開看更多</span><span class="cb-hint cb-hint-close">收起來</span></summary>
+              <div class="collapse-body">
             <div class="intro-quote-card">
               <p>在長照的領域裡，我們面對的不僅僅是失能或老化的身體，而是一個個<strong>真實的人生與家庭</strong>。無論您是剛踏入長照領域、準備與我們並肩作戰的專業夥伴，還是正為家人尋找資源、感到徬徨的家屬，我都希望聽見您的分享，並能給予適合您的專屬建議。</p>
               <p>長照不只是單向的「照顧」，更是<strong>雙向的「支持」</strong>。我們致力於成為每個家庭與助人工作者最穩健的後盾。</p>
@@ -2629,15 +2658,22 @@
             <p class="profile-bio">
               一位具物理治療學系與社工學分班背景的 90 後男性，擁有近十年長照實務經驗。專長包括居家運動與復能指導、長照四包錢運用建議、長照照顧相關議題與資源連結。目前亦擔任照顧實務指導員及《病人自主權利法》領航 36 班核心講師。
             </p>
+              </div>
+            </details>
           </div>
         </div>
 
         <div class="philosophy-banner">
           <h4>核心理念</h4>
           <div class="motto">「以人為本，專業賦能，重建生活的平衡與尊嚴」</div>
+          <details id="cb-about-values" class="collapse-block">
+            <summary aria-expanded="false"><span class="cb-title">核心理念說明</span><span class="cb-hint cb-hint-open">展開看更多</span><span class="cb-hint cb-hint-close">收起來</span></summary>
+            <div class="collapse-body">
           <p>
             相信每一位長者，都應享有在熟悉的社區中，安心且有尊嚴地安老的權利。服務模式結合了<strong>社會工作的溫暖與同理</strong>，以及<strong>物理治療的專業復能觀點</strong>。不僅關注個案所「失去」的能力，更著重發掘其「仍然能夠做到」的潛能；不僅協助分擔家屬的照顧壓力，更專注於維持並提升長輩的生活功能，使照顧歷程得以走得更長遠、更穩健。
           </p>
+            </div>
+          </details>
         </div>
 
         <div class="about-head" style="margin-bottom: 24px;">
@@ -2770,9 +2806,14 @@
               <h3>住進機構的補助變多了，一年最高 18 萬元</h3>
               <p><small>發布日期：2026-09-10（衛生福利部長期照顧司，行政院院會報告）</small></p>
               <p>機構補助變多了，每月最多 1 萬 5,000 元、一年最多 18 萬，115 年起算。認列改成按月算，住滿一半以上就算一個月。115 年度已在 12 月 16 日截止，116 年度留意衛福部公告。</p>
+<details id="cb-news-1" class="collapse-block">
+              <summary aria-expanded="false"><span class="cb-title">完整內容</span><span class="cb-hint cb-hint-open">展開看完整內容</span><span class="cb-hint cb-hint-close">收起來</span></summary>
+              <div class="collapse-body">
               <p>補助從 115 年 1 月 1 日起算，每月最高從 1 萬元提高到 1 萬 5,000 元。適用對象是入住住宿式機構的中、重度失能者，也就是長照需要等級 4 級以上（長照需要等級是評估後把失能程度分 2 到 8 級，級數越高、補助越多），或持有中度以上身心障礙證明的人。入住身心障礙機構的中度以上身心障礙者，每月再加碼補助 5,000 元住宿費用。</p>
               <p>下一步：已經住進機構、還沒申請的家人，打 1966 或問入住機構所在地的縣市政府（衛生局或社會局），確認 116 年度的申請時間。</p>
               <p>來源：<a href="https://www.mohw.gov.tw/cp-16-87895-1.html" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:700; text-decoration:underline; text-underline-offset:3px;">衛福部｜住宿式服務機構使用者補助調增（2026-09-10）</a>；受理期限見<a href="https://health.gov.taipei/News.aspx?n=37BFC96DA0FD8DC4&sms=023036305F3D58E6" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:700; text-decoration:underline; text-underline-offset:3px;">臺北市政府衛生局</a>、<a href="https://longcare.hsinchu.gov.tw/News_Content.aspx?n=3539&s=350639" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:700; text-decoration:underline; text-underline-offset:3px;">新竹縣政府</a>公告。</p>
+              </div>
+            </details>
             </div>
           </div>
         </article>
@@ -2784,9 +2825,14 @@
               <h3>長照升級成 3.0 版，失智不限年齡、出院接長照目標 2 天</h3>
               <p><small>發布日期：2026-01-01 起實施（行政院 2025-12-31 核定）</small></p>
               <p>長照升級成 3.0 版了：失智不再限 50 歲以上，幾歲都可以申請；出院後接長照的目標是 2 天內接上；出院後復健照護的病人也納入服務；符合條件者，健保給付預立醫療諮商費，終生一次。</p>
+<details id="cb-news-2" class="collapse-block">
+              <summary aria-expanded="false"><span class="cb-title">完整內容</span><span class="cb-hint cb-hint-open">展開看完整內容</span><span class="cb-hint cb-hint-close">收起來</span></summary>
+              <div class="collapse-body">
               <p>預立醫療諮商（ACP）是事先和醫師談好，萬一以後不能自己決定時，要不要急救、插管這些醫療決定，先寫下來。出院後接長照「2 天」是 115 年的目標，不是保證每個人都 2 天就接上。</p>
               <p>下一步：不確定家人符不符合新制，撥打 1966 問，專員會依長輩的狀況告訴你。</p>
               <p>來源：<a href="https://www.president.gov.tw/File/Doc/c3cb3e93-e0a2-4a51-be70-4a06809abbf4" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:700; text-decoration:underline; text-underline-offset:3px;">總統府｜長照 3.0 總綱簡報（行政院 2025-12-31 核定）</a></p>
+              </div>
+            </details>
             </div>
           </div>
         </article>
@@ -2798,9 +2844,14 @@
               <h3>聰明的輔具不用買了，用租的、3 年最高補 6 萬</h3>
               <p><small>發布日期：2026-04-08（衛生福利部）</small></p>
               <p>115 年 7 月 1 日起已上路，聰明的輔具不用買了，用租的就好：移位、移動、沐浴排泄、居家照顧床、安全看視這 5 類，3 年最高補助 6 萬元（含居家無障礙改善最高 2 萬元）。首批通過審議 17 件、4 大類（移位類首批未上架）。記得智慧輔具和傳統輔具只能二選一，不是兩邊都領。</p>
+<details id="cb-news-3" class="collapse-block">
+              <summary aria-expanded="false"><span class="cb-title">完整內容</span><span class="cb-hint cb-hint-open">展開看完整內容</span><span class="cb-hint cb-hint-close">收起來</span></summary>
+              <div class="collapse-body">
               <p>智慧輔具是指有感應、會自己調整的輔具，例如會自動翻身的氣墊床、會提醒的安全看視設備。以前輔具要自己買，3 年最多補 4 萬元；現在多了「用租的」選擇，壞了、需求變了還能換。</p>
               <p>下一步：先撥 1966 申請長照評估，通過後再到戶籍所在地的輔具資源中心試用、租借，買之前先試用才不會買錯。</p>
               <p>來源：<a href="https://www.fyh.mohw.gov.tw/?aid=301&pid=0&page_name=detail&iid=3026" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:700; text-decoration:underline; text-underline-offset:3px;">衛福部豐原醫院轉載衛福部新聞稿（2026-04-08）</a></p>
+              </div>
+            </details>
             </div>
           </div>
         </article>
@@ -2830,6 +2881,9 @@
             <div class="card-content">
               <h3>失智十大警訊</h3>
               <p>爸爸媽媽最近常常忘東忘西，是老了還是失智？對照這 10 個警訊，有 2 個以上就該帶去檢查。</p>
+<details id="cb-dementia-signs" class="collapse-block">
+              <summary aria-expanded="false"><span class="cb-title">10 個警訊</span><span class="cb-hint cb-hint-open">展開看</span><span class="cb-hint cb-hint-close">收起來</span></summary>
+              <div class="collapse-body">
               <ol>
                 <li>記憶力減退到影響生活</li>
                 <li>計劃事情或解決問題有困難</li>
@@ -2844,6 +2898,8 @@
               </ol>
               <p>下一步：有 2 項以上符合，帶長輩到失智共照中心（全台 133 處，114 年統計）或打 1966 詢問。</p>
               <p><small>來源：台灣失智症協會「失智症十大警訊」；詳細內容以後再補。</small></p>
+              </div>
+            </details>
             </div>
           </div>
         </article>
@@ -2854,6 +2910,9 @@
             <div class="card-content">
               <h3>信託</h3>
               <p>怕爸媽的錢被騙走、或以後沒人幫忙管錢？安養信託可以先把錢交給銀行照顧。</p>
+<details id="cb-trust" class="collapse-block">
+              <summary aria-expanded="false"><span class="cb-title">信託 6 個重點</span><span class="cb-hint cb-hint-open">展開看</span><span class="cb-hint cb-hint-close">收起來</span></summary>
+              <div class="collapse-body">
               <ul>
                 <li>安養信託是什麼：把錢交給銀行（受託人），照約定好的方式付給爸媽（受益人）當生活費</li>
                 <li>三個角色：委託人（出錢的人）、受託人（管錢的銀行）、受益人（領錢的爸媽）</li>
@@ -2864,6 +2923,8 @@
               </ul>
               <p>下一步：想了解安養信託，先問往來銀行信託部，或問律師；不要只看廣告就簽約。</p>
               <p>詳細內容待專業確認後補充。</p>
+              </div>
+            </details>
             </div>
           </div>
         </article>
@@ -2874,6 +2935,9 @@
             <div class="card-content">
               <h3>遺囑</h3>
               <p>趁爸媽還清楚的時候，把心意寫下來，才不會以後家人為了錢吵架。</p>
+<details id="cb-will" class="collapse-block">
+              <summary aria-expanded="false"><span class="cb-title">遺囑 5 個重點</span><span class="cb-hint cb-hint-open">展開看</span><span class="cb-hint cb-hint-close">收起來</span></summary>
+              <div class="collapse-body">
               <ul>
                 <li>預立遺囑：趁頭腦清楚時，先寫好財產要怎麼分</li>
                 <li>自書遺囑和公證遺囑：自己寫的，和去公證處公證的，效力不一樣</li>
@@ -2883,6 +2947,8 @@
               </ul>
               <p>下一步：想立遺囑，先問律師或公證人，不要自己上網抄範本就簽。</p>
               <p>詳細內容待專業確認後補充。</p>
+              </div>
+            </details>
             </div>
           </div>
         </article>
@@ -2957,8 +3023,9 @@
         </div>
       </details>
 
-      <div class="faq-sources">
-        <h2>被騙了，第一時間怎麼辦？</h2>
+      <details id="cb-fraud-first-steps" class="faq-sources collapse-block">
+        <summary aria-expanded="false"><span class="cb-title">被騙了，第一時間怎麼辦？</span><span class="cb-hint cb-hint-open">展開看 5 步</span><span class="cb-hint cb-hint-close">收起來</span></summary>
+        <div class="collapse-body">
         <ol>
           <li>立刻打 165 反詐騙專線或 110 報案：把對方的電話、帳號、對話紀錄都留下來，不要刪掉。</li>
           <li>打給銀行，要求止付、圈存：錢還沒被領走，就有機會追回來；越快打越好。</li>
@@ -2966,10 +3033,12 @@
           <li>不要自責：被騙不是笨，詐騙集團是專業的；先處理錢，再處理心情。</li>
           <li>告訴家人：讓家人知道發生什麼事，一起處理，不要自己扛。</li>
         </ol>
-      </div>
+        </div>
+      </details>
 
-      <div class="faq-sources">
-        <h2>求助管道一覽表</h2>
+      <details id="cb-fraud-help" class="faq-sources collapse-block">
+        <summary aria-expanded="false"><span class="cb-title">求助管道一覽表</span><span class="cb-hint cb-hint-open">展開看</span><span class="cb-hint cb-hint-close">收起來</span></summary>
+        <div class="collapse-body">
         <div class="tbl-wrap">
           <table class="fq-table">
             <thead>
@@ -2988,7 +3057,8 @@
           </table>
         </div>
         <p class="fq-note">資料來源：內政部警政署 165《常見詐騙手法話術解析與預防策略》、刑事局 165 打詐儀錶板、衛生福利部食品藥物管理署。</p>
-      </div>
+        </div>
+      </details>
     </section>
 
     <section class="container" id="transfer" style="scroll-margin-top:90px;">
@@ -2998,8 +3068,9 @@
       <p style="color:var(--text-muted); line-height:1.8; margin-bottom:20px;">移位就是把長輩從一個地方移到另一個地方（床到輪椅、輪椅到馬桶）。健側是好的一邊，患側是沒力氣、生病的那一邊。姿勢性低血壓是突然站起來血壓掉下來、頭暈。</p>
       <p style="color:var(--text-muted); line-height:1.8; margin-bottom:20px;">輪椅移位、上下床與助行器的詳細步驟（含王耀森示範影片），見<a href="javascript:void(0);" onclick="navigateTo('home', '#transfer-aids');return false;" style="color:var(--primary); font-weight:700; text-decoration:underline; text-underline-offset:3px;">「照顧技巧」第 6 篇：輪椅移位、上下床與助行器怎麼用？</a>。</p>
 
-      <div class="faq-sources">
-        <h2>6 個步驟</h2>
+      <details id="cb-transfer-steps" class="faq-sources collapse-block">
+        <summary aria-expanded="false"><span class="cb-title">6 個步驟</span><span class="cb-hint cb-hint-open">展開看</span><span class="cb-hint cb-hint-close">收起來</span></summary>
+        <div class="collapse-body">
         <ol>
           <li><strong>先看長輩今天的狀況：</strong>問他有沒有頭暈、不舒服，看看精神好不好；剛跌倒、有骨折疑慮、完全沒辦法出力，千萬不要自己搬，先請醫護人員評估。</li>
           <li><strong>把環境準備好：</strong>輪椅推到長輩好的一邊（健側），和床呈 45 度角，煞車鎖住、腳踏板收起來；移位路線淨空，地上不要有雜物、電線。</li>
@@ -3008,10 +3079,12 @@
           <li><strong>說好口令，一起站起來：</strong>數「一、二、三」再一起用力，長輩用好的一邊出力，你把他往前、往上帶；不要拉他的手臂、腋下或脖子，也不要扭腰。</li>
           <li><strong>小步轉向，慢慢坐下：</strong>以長輩好的一邊的腳為支點，小步轉向輪椅，感覺座面碰到腿後再慢慢坐下；坐好後放下腳踏板、確認坐姿端正、輪椅煞車鎖住。</li>
         </ol>
-      </div>
+        </div>
+      </details>
 
-      <div class="faq-sources">
-        <h2>安全提醒</h2>
+      <details id="cb-transfer-safety" class="faq-sources collapse-block">
+        <summary aria-expanded="false"><span class="cb-title">安全提醒</span><span class="cb-hint cb-hint-open">展開看</span><span class="cb-hint cb-hint-close">收起來</span></summary>
+        <div class="collapse-body">
         <ul>
           <li><strong>補充：45 度角還是零度角？（參考劉貞志物理治療師）</strong>不是所有情況都要 45 度角。扶手無法拆卸時用 45 度角，需要轉身、跨過扶手的空間；扶手、踏板都能拆卸時，輪椅可以和床平行（零度角）、盡量靠近床邊，轉位距離更短、不用多餘轉身、照顧者更好協助。重點不是推翻 45 度角，而是理解為什麼要夾 45 度角：協助轉位前先確認扶手能拆嗎？踏板能移開嗎？輪椅能更靠近床邊嗎？找到適合的方法，轉位可以更輕鬆。</li>
           <li><strong>不要硬抱：</strong>能用輔具（移位腰帶、移位板、移位滑墊、移位機）就不要直接把人抱起來；體型差距大、長輩完全無法承重，不要單人搬。</li>
@@ -3019,9 +3092,15 @@
           <li><strong>選方法：</strong>長輩能坐就用坐姿平移或坐姿站立，不能坐就用仰躺平移或移位機（衛福部社家署「移轉人生」4 大移位方法：坐姿平移法、坐姿站立法、仰躺平移法、移位機轉移法）。</li>
           <li><strong>下一步：</strong>第一次移位前，請先問長輩的治療師或護理人員，教一次再自己做；也可以打 1966 問輔具資源中心，借移位輔具來試用。</li>
         </ul>
-      </div>
+        </div>
+      </details>
 
-      <p class="fq-note" style="margin-top:16px;">內容整理自臺北醫學大學附設醫院、聖馬爾定醫院、高雄榮民總醫院衛教單與衛福部社家署「移轉人生」；每個長輩狀況不同，第一次操作請先請治療師或護理人員教一次。來源：<a href="https://www.tmuh.org.tw/UploadFile/HE/M118.pdf" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:700; text-decoration:underline; text-underline-offset:3px;">臺北醫學大學附設醫院「如何協助上下床」</a>、<a href="https://flw.stm.org.tw/healthedu/pdfdata/FB0BE942-103B-49F0-B724-7511EB68BA9B.pdf" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:700; text-decoration:underline; text-underline-offset:3px;">聖馬爾定醫院「安全移位」</a>、<a href="https://wwwfs.vghks.gov.tw/Download.ashx?u=LzAwMS9rbXVoRlMvMTAwL3JlbGZpbGUvMTQzMjcvNjE1My%2flgY%2fnmbHmgqPogIXnmoTnp7vkvY3ms5UucGRm&n=5YGP55mx5oKj6ICF55qE56e75L2N5rOVLnBkZg%3d%3d&icon=.pdf" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:700; text-decoration:underline; text-underline-offset:3px;">高雄榮民總醫院「偏癱患者的移位法」</a>、<a href="https://www.healthnews.com.tw/article/58422" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:700; text-decoration:underline; text-underline-offset:3px;">衛福部社家署「移轉人生」4 大移位方法（健康醫療網轉載）</a>。</p>
+      <details id="cb-transfer-sources" class="collapse-block">
+        <summary aria-expanded="false"><span class="cb-title">📚 資料來源</span><span class="cb-hint cb-hint-open">展開看</span><span class="cb-hint cb-hint-close">收起來</span></summary>
+        <div class="collapse-body">
+      <p class="fq-note" style="margin-top:0;">內容整理自臺北醫學大學附設醫院、聖馬爾定醫院、高雄榮民總醫院衛教單與衛福部社家署「移轉人生」；每個長輩狀況不同，第一次操作請先請治療師或護理人員教一次。來源：<a href="https://www.tmuh.org.tw/UploadFile/HE/M118.pdf" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:700; text-decoration:underline; text-underline-offset:3px;">臺北醫學大學附設醫院「如何協助上下床」</a>、<a href="https://flw.stm.org.tw/healthedu/pdfdata/FB0BE942-103B-49F0-B724-7511EB68BA9B.pdf" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:700; text-decoration:underline; text-underline-offset:3px;">聖馬爾定醫院「安全移位」</a>、<a href="https://wwwfs.vghks.gov.tw/Download.ashx?u=LzAwMS9rbXVoRlMvMTAwL3JlbGZpbGUvMTQzMjcvNjE1My%2flgY%2fnmbHmgqPogIXnmoTnp7vkvY3ms5UucGRm&n=5YGP55mx5oKj6ICF55qE56e75L2N5rOVLnBkZg%3d%3d&icon=.pdf" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:700; text-decoration:underline; text-underline-offset:3px;">高雄榮民總醫院「偏癱患者的移位法」</a>、<a href="https://www.healthnews.com.tw/article/58422" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:700; text-decoration:underline; text-underline-offset:3px;">衛福部社家署「移轉人生」4 大移位方法（健康醫療網轉載）</a>。</p>
+        </div>
+      </details>
     </section>
 
     <section class="container" id="care-skills" style="scroll-margin-top:90px;">
@@ -4353,11 +4432,13 @@
         </div>
       </div>
 
-      <section class="faq-sources" aria-labelledby="faqSrcTitle">
-        <h2 id="faqSrcTitle">📚 資料來源與使用說明</h2>
+      <details id="cb-faq-sources" class="faq-sources collapse-block" aria-labelledby="faqSrcTitle">
+        <summary aria-expanded="false"><span class="cb-title" id="faqSrcTitle">📚 資料來源與使用說明</span><span class="cb-hint cb-hint-open">展開看</span><span class="cb-hint cb-hint-close">收起來</span></summary>
+        <div class="collapse-body">
         <ul><li><a href="https://www.mohw.gov.tw/cp-16-87895-1.html" target="_blank" rel="noopener noreferrer">衛福部｜住宿式服務機構使用者補助調增（2026-09-10）</a></li><li><a href="https://mohw.gov.tw/cp-2704-85945-1.html" target="_blank" rel="noopener noreferrer">衛福部｜互助喘息服務試辦計畫（2026-03-27）</a></li><li><a href="https://www.mohw.gov.tw/dl-98964-d574c151-e601-47c6-a4c7-1e7b677e074e.html" target="_blank" rel="noopener noreferrer">衛福部｜115-116 年度出院準備銜接長照服務計畫作業須知（115 年 1 月）</a></li><li><a href="https://udn.com/news/story/7266/9641893" target="_blank" rel="noopener noreferrer">聯合報｜失智、PAC 病人納入長照 3.0（2026-07-21）</a></li><li><a href="https://udn.com/news/story/7266/9309228" target="_blank" rel="noopener noreferrer">聯合報｜長照喘息服務核心不變，聘僱外籍看護也能使用</a></li><li><a href="https://www.tnha.com.tw/notes/ltc-3-0-director-six-points" target="_blank" rel="noopener noreferrer">台灣護理之家協會｜長照 3.0 政策六大重點：司長論壇分享紀錄</a></li><li><a href="https://health.tvbs.com.tw/nutrition/364734" target="_blank" rel="noopener noreferrer">TVBS 健康｜長照 3.0 與 2.0 差在哪？四包錢怎麼用（2026-07-29）</a></li><li><a href="https://ksph.kcg.gov.tw/longcare/lc05-01_1140724.pdf" target="_blank" rel="noopener noreferrer">高雄市立凱旋醫院｜長照服務說明：CMS 額度與部分負擔（114 年 6 月）</a></li></ul>
         <p class="fq-note">※ 本頁為資訊整理，不構成個案核定、醫療或法律意見。各縣市作業細節可能不同，請以 <a href="tel:1966">1966</a> 與照管中心核定為準。發現資訊有誤，歡迎<a href="#" onclick="openContactModal();return false;">聯絡我們</a>更正。</p>
-      </section>
+        </div>
+      </details>
 
       <div class="no-print" style="text-align:center; margin-top:28px;">
         <button class="footer-contact-link" type="button" onclick="openContactModal()"><span>💬</span> 沒有找到答案？免費諮詢</button>
@@ -4610,6 +4691,22 @@
       }
     }
 
+    /* 跳轉前先展開目標上層關閉的 details（特別是 .collapse-block）：
+       搜尋結果或錨點跳轉的目標若藏在收合區塊裡，先打開再捲動，
+       否則只會捲到關著的區塊、看不到內容。照顧技巧與 FAQ 原有的自動展開不受影響。 */
+    function expandAncestorDetails(el) {
+      if (!el) return;
+      var node = el;
+      while (node) {
+        if (node.tagName === 'DETAILS' && !node.open) {
+          node.open = true;
+          var s = node.querySelector('summary');
+          if (s) s.setAttribute('aria-expanded', 'true');
+        }
+        node = node.parentElement;
+      }
+    }
+
     function navigateTo(view, hash, silent) {
       const homeView = document.getElementById('homeView');
       const calcView = document.getElementById('calcView');
@@ -4654,7 +4751,7 @@
         homeView.style.display = 'block';
         if (hash) {
           const target = document.querySelector(hash);
-          if (target) target.scrollIntoView({ behavior: 'smooth' });
+          if (target) { expandAncestorDetails(target); target.scrollIntoView({ behavior: 'smooth' }); }
         } else {
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }
@@ -6511,6 +6608,47 @@
           } });
       });
 
+      // (E) 首頁收合區塊 .collapse-block（14 個，預設關閉；內文直接取自區塊全文）
+      // 標題取自 summary；三則新聞的 summary 都是「完整內容」，改用新聞標題區分。
+      // 每筆 go() 走 navigateTo 帶該區塊 id，navigateTo 內的 expandAncestorDetails
+      // 會先打開收合區塊再捲動；唯一不在首頁的是 FAQ 頁底的資料來源說明，
+      // 先 navigateTo('faq') 再以 setTimeout 打開並捲動（同 A3 的寫法）。
+      const COLLAPSE_ENTRIES = [
+        { id: 'cb-about-story', view: 'home', title: '我們的故事', sub: '關於我們', kw: '關於我們 故事 督導 物理治療 社工' },
+        { id: 'cb-about-values', view: 'home', title: '核心理念說明', sub: '關於我們', kw: '關於我們 核心理念 同理 自立 賦能 價值' },
+        { id: 'cb-news-1', view: 'home', title: '住進機構的補助變多了，一年最高 18 萬元（完整內容）', sub: '最新消息', kw: '最新消息 住宿補助 機構補助 15000 18萬' },
+        { id: 'cb-news-2', view: 'home', title: '長照升級成 3.0 版，失智不限年齡、出院接長照目標 2 天（完整內容）', sub: '最新消息', kw: '最新消息 長照3.0 失智 ACP 預立醫療 出院準備' },
+        { id: 'cb-news-3', view: 'home', title: '聰明的輔具不用買了，用租的、3 年最高補 6 萬（完整內容）', sub: '最新消息', kw: '最新消息 智慧輔具 租賃 輔具 6萬' },
+        { id: 'cb-dementia-signs', view: 'home', title: '失智十大警訊：10 個警訊', sub: '照顧實用錦囊', kw: '照顧實用錦囊 失智 警訊 健忘 迷路 失智共照中心' },
+        { id: 'cb-trust', view: 'home', title: '信託 6 個重點', sub: '照顧實用錦囊', kw: '照顧實用錦囊 信託 安養信託 贈與稅 監察人 遺囑信託 保險金信託' },
+        { id: 'cb-will', view: 'home', title: '遺囑 5 個重點', sub: '照顧實用錦囊', kw: '照顧實用錦囊 遺囑 自書遺囑 公證遺囑 見證人 特留分 遺囑信託' },
+        { id: 'cb-fraud-first-steps', view: 'home', title: '被騙了，第一時間怎麼辦？', sub: '防詐提醒', kw: '防詐提醒 詐騙 165 報案 止付 圈存 匯錢' },
+        { id: 'cb-fraud-help', view: 'home', title: '求助管道一覽表', sub: '防詐提醒', kw: '防詐提醒 求助管道 165 110 1966 0800-507272 1950 1919' },
+        { id: 'cb-transfer-steps', view: 'home', title: '移位技巧：6 個步驟', sub: '移位技巧', kw: '移位技巧 輪椅 移位 轉位 健側 45度角 姿勢性低血壓' },
+        { id: 'cb-transfer-safety', view: 'home', title: '移位技巧：安全提醒', sub: '移位技巧', kw: '移位技巧 輪椅 移位 轉位 45度角 零度角 扶手 踏板' },
+        { id: 'cb-transfer-sources', view: 'home', title: '移位技巧：資料來源', sub: '移位技巧', kw: '移位技巧 資料來源 衛教單 移轉人生' },
+        { id: 'cb-faq-sources', view: 'faq', title: '常見問題 FAQ：資料來源與使用說明', sub: '常見問題 FAQ', kw: 'FAQ 資料來源 衛福部 長照3.0 出院準備 互助喘息' }
+      ];
+      COLLAPSE_ENTRIES.forEach(function (ce) {
+        const el = document.getElementById(ce.id);
+        if (!el) return;
+        const body = (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 4000);
+        out.push({ title: ce.title, sub: ce.sub, body: body, kw: ce.kw,
+          go: (function (id, view) {
+            return function () {
+              if (view === 'faq') {
+                navigateTo('faq');
+                setTimeout(function () {
+                  const d = document.getElementById(id);
+                  if (d) { expandAncestorDetails(d); d.scrollIntoView({ behavior: 'smooth', block: 'start' }); flashEl(d); }
+                }, 150);
+              } else {
+                navigateTo('home', '#' + id);
+              }
+            };
+          })(ce.id, ce.view) });
+      });
+
       return out;
     }
 
@@ -6989,6 +7127,18 @@
         }
       })();
     });
+  </script>
+  <script>
+    /* 首頁收合區塊：同步 summary 的 aria-expanded（details 原生開合，鍵盤可用） */
+    (function () {
+      document.querySelectorAll('details.collapse-block').forEach(function (d) {
+        var s = d.querySelector('summary');
+        if (!s) return;
+        var sync = function () { s.setAttribute('aria-expanded', d.open ? 'true' : 'false'); };
+        sync();
+        d.addEventListener('toggle', sync);
+      });
+    })();
   </script>
 </body>
 </html>
